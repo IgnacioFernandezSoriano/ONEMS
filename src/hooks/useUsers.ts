@@ -43,7 +43,9 @@ export function useUsers() {
       setLoading(true)
       const { data, error } = await supabase
         .from('profiles')
-        .select('*, account:accounts(*)')
+        // FK explícita: account_user_role (perfil↔cuenta) crea un 2º camino y la
+        // API respondía 300 "ambiguo", dejando la lista vacía.
+        .select('*, account:accounts!profiles_account_id_fkey(*)')
         .order('created_at', { ascending: false })
 
       if (error) throw error
