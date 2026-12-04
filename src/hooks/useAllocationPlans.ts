@@ -46,6 +46,7 @@ export function useAllocationPlans() {
   const [carriers, setCarriers] = useState<Carrier[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [cities, setCities] = useState<City[]>([])
+  const [regions, setRegions] = useState<Array<{ id: string; name: string }>>([])
   const [nodes, setNodes] = useState<Node[]>([])
   // Nodes that have an active (or temporarily unavailable) panelist: the generator only uses these.
   const [panelistNodeIds, setPanelistNodeIds] = useState<string[]>([])
@@ -212,6 +213,16 @@ export function useAllocationPlans() {
 
       if (citiesError) throw citiesError
       setCities(citiesData || [])
+
+      // Fetch regions (only for grouping cities in the generator's city filter)
+      const regionsQuery = supabase.from('regions').select('id, name')
+      const { data: regionsData, error: regionsError } = await (
+        effectiveAccountId ? regionsQuery.eq('account_id', effectiveAccountId) : regionsQuery
+      ).order('name')
+      if (isStale()) return
+
+      if (regionsError) throw regionsError
+      setRegions(regionsData || [])
 
       // Fetch nodes
       const { data: nodesData, error: nodesError } = await scopeToAccount(
@@ -474,6 +485,7 @@ export function useAllocationPlans() {
     carriers,
     products,
     cities,
+    regions,
     nodes,
     panelistNodeIds,
     nonWorkingDays,

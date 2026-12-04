@@ -10,7 +10,9 @@ import {
   type CityDistributionMatrix,
   summarizeGeneration,
   type SeasonalDistribution,
+  type CityFilterMode,
 } from '@/lib/allocationPlanCalculator'
+import { CitySelector } from './CitySelector'
 import { effectivePolicy, type DatePolicy } from '@/lib/workingDays'
 import type { Capture } from '@/lib/carrierCapture'
 import { resolveCapture } from '@/lib/carrierLink/generatorCapture'
@@ -22,6 +24,8 @@ interface AllocationPlanGeneratorFormProps {
   carriers: Carrier[]
   products: Product[]
   cities: City[]
+  /** Account regions, to select the cities of a region at once in the city filter. */
+  regions: Array<{ id: string; name: string }>
   nodes: Node[]
   /** Nodes with an active panelist; the rest are left out of the plan. */
   panelistNodeIds: string[]
@@ -48,6 +52,7 @@ export function AllocationPlanGeneratorForm({
   carriers,
   products,
   cities,
+  regions,
   nodes,
   panelistNodeIds,
   nonWorkingDays,
@@ -86,7 +91,21 @@ export function AllocationPlanGeneratorForm({
     pobox: number
     dropped: number
     poboxUncovered: number
+    redistributed: string[]
+    filter: { mode: CityFilterMode; count: number } | null
   } | null>(null)
+
+  // City filter: which cities and what to do with them (no city selected = every route, as before).
+  const [cityFilterIds, setCityFilterIds] = useState<Set<string>>(new Set())
+  const [cityFilterMode, setCityFilterMode] = useState<CityFilterMode>('only_between')
+  // Same eligibility as the generator: active city with at least one node that has a panelist.
+  const selectableCities = useMemo(() => {
+    const withPanelist = new Set(panelistNodeIds)
+    const cityIds = new Set(nodes.filter((n) => n.status === 'active' && withPanelist.has(n.id)).map((n) => n.city_id))
+    return cities.filter((c) => c.status === 'active' && cityIds.has(c.id))
+  }, [cities, nodes, panelistNodeIds])
+  // Same fallback as the calculator when a city has no class.
+  const classOf = (c: City): 'A' | 'B' | 'C' => c.classification ?? 'B'
 
   // ---- Forma de captura (solo con carrierLink). Panelistas = el flujo de siempre, sin cambios.
   const [chosenCapture, setChosenCapture] = useState<Capture>('panelists')
@@ -231,6 +250,10 @@ export function AllocationPlanGeneratorForm({
         cityPolicies.map((c) => [c.id, effectivePolicy(account, c)] as const)
       )
       const warnings = { dropped_sample: 0, pobox_uncovered: 0 }
+      let redistributed: string[] = []
+      // Only cities still offered by the selector count (a stale id would otherwise act as a filter).
+      const filterIds = selectableCities.filter((c) => cityFilterIds.has(c.id)).map((c) => c.id)
+      const cityFilter = filterIds.length > 0 ? { mode: cityFilterMode, cityIds: filterIds } : null
 
       const entries = generateAllocationPlan({
         totalSamples: parseInt(formData.total_samples),
@@ -250,9 +273,11 @@ export function AllocationPlanGeneratorForm({
         pobox: accountEffective.pobox,
         cityPolicies: cityEffective,
         unavailabilityByNode,
-        onWarning: ({ code, count }) => {
+        onWarning: ({ code, count, detail }) => {
           if (code === 'dropped_sample' || code === 'pobox_uncovered') warnings[code] += count
+          if (code === 'matrix_redistributed') redistributed = detail ?? []
         },
+        cityFilter,
       })
 
       const planData = {
@@ -287,6 +312,8 @@ export function AllocationPlanGeneratorForm({
         pobox: summarizeGeneration(entries).pobox,
         dropped: warnings.dropped_sample,
         poboxUncovered: warnings.pobox_uncovered,
+        redistributed,
+        filter: cityFilter ? { mode: cityFilter.mode, count: cityFilter.cityIds.length } : null,
       })
 
       // Reset form
@@ -301,10 +328,16 @@ export function AllocationPlanGeneratorForm({
       setMatrix({})
       setSeasonal({})
       setUseSeasonalDist(false)
+      setCityFilterIds(new Set())
+      setCityFilterMode('only_between')
 
       alert(t('hc.allocation_plan_generator_form.plan_generated', { count: details.length }))
     } catch (error: any) {
-      alert(t('hc.allocation_plan_generator_form.error_message', { message: error.message }))
+      if (error?.message === 'NO_VALID_ROUTES') {
+        alert(t('allocation_generator.city_filter.no_valid_routes'))
+      } else {
+        alert(t('hc.allocation_plan_generator_form.error_message', { message: error.message }))
+      }
     } finally {
       setLoading(false)
     }
@@ -599,6 +632,18 @@ export function AllocationPlanGeneratorForm({
         </div>
       </div>
 
+      {!clMode && (
+        <CitySelector
+          cities={selectableCities}
+          regions={regions}
+          classOf={classOf}
+          selected={cityFilterIds}
+          onChange={setCityFilterIds}
+          mode={cityFilterMode}
+          onModeChange={setCityFilterMode}
+        />
+      )}
+
       {/* City Distribution Matrix */}
       <div className="border rounded-lg p-4">
         <div className="flex justify-between items-center mb-3">
@@ -753,6 +798,21 @@ export function AllocationPlanGeneratorForm({
               days: notice.days.map((d) => t(`lb2.day_short.${d}`)).join(', '),
             })}
           </p>
+          {notice.filter && (
+            <p>
+              {t('allocation_generator.city_filter.filter_summary', {
+                mode: t(`allocation_generator.city_filter.mode_${notice.filter.mode}`),
+                count: notice.filter.count,
+              })}
+            </p>
+          )}
+          {notice.redistributed.length > 0 && (
+            <p className="text-amber-800">
+              {t('allocation_generator.city_filter.redistributed', {
+                routes: notice.redistributed.map((k) => `${k[0]}→${k[1]}`).join(', '),
+              })}
+            </p>
+          )}
           {notice.pobox > 0 && <p>{t('allocation_generator.pobox_added', { count: notice.pobox })}</p>}
           {notice.dropped > 0 && (
             <p className="text-amber-800">{t('allocation_generator.warning_dropped', { count: notice.dropped })}</p>
