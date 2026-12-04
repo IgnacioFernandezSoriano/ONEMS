@@ -13,6 +13,7 @@ import {
   type CityFilterMode,
 } from '@/lib/allocationPlanCalculator'
 import { CitySelector } from './CitySelector'
+import { keepSelectable } from '@/lib/citySelection'
 import { effectivePolicy, type DatePolicy } from '@/lib/workingDays'
 import type { Capture } from '@/lib/carrierCapture'
 import { resolveCapture } from '@/lib/carrierLink/generatorCapture'
@@ -104,6 +105,12 @@ export function AllocationPlanGeneratorForm({
     const cityIds = new Set(nodes.filter((n) => n.status === 'active' && withPanelist.has(n.id)).map((n) => n.city_id))
     return cities.filter((c) => c.status === 'active' && cityIds.has(c.id))
   }, [cities, nodes, panelistNodeIds])
+  // Drop ids that are no longer selectable (account switch, city without panelist), so the counter, the
+  // chips and the "no city selected" hint always match the filter that will really be applied.
+  const effectiveCityFilterIds = useMemo(
+    () => keepSelectable(cityFilterIds, selectableCities),
+    [cityFilterIds, selectableCities]
+  )
   // Same fallback as the calculator when a city has no class.
   const classOf = (c: City): 'A' | 'B' | 'C' => c.classification ?? 'B'
 
@@ -252,7 +259,7 @@ export function AllocationPlanGeneratorForm({
       const warnings = { dropped_sample: 0, pobox_uncovered: 0 }
       let redistributed: string[] = []
       // Only cities still offered by the selector count (a stale id would otherwise act as a filter).
-      const filterIds = selectableCities.filter((c) => cityFilterIds.has(c.id)).map((c) => c.id)
+      const filterIds = [...effectiveCityFilterIds]
       const cityFilter = filterIds.length > 0 ? { mode: cityFilterMode, cityIds: filterIds } : null
 
       const entries = generateAllocationPlan({
@@ -637,7 +644,7 @@ export function AllocationPlanGeneratorForm({
           cities={selectableCities}
           regions={regions}
           classOf={classOf}
-          selected={cityFilterIds}
+          selected={effectiveCityFilterIds}
           onChange={setCityFilterIds}
           mode={cityFilterMode}
           onModeChange={setCityFilterMode}

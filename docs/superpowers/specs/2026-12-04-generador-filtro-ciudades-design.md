@@ -40,7 +40,7 @@ Selector "inteligente":
 - Cambios en BD, edge functions o n8n.
 
 ## Restricciones
-- Todo texto nuevo en los 4 idiomas (`src/locales/en|es|fr|ar`).
+- Todo texto nuevo en los 5 idiomas (`public/locales/{en,es,fr,ar,pt}.csv`).
 - `npm run lint` y `npm run build` deben pasar.
 - Rama nueva desde `develop`; nada a `main` sin avisar antes de qué verán Kenya/Senegal.
 

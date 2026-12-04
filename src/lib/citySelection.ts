@@ -13,3 +13,8 @@ export function matchCities<T extends { name: string; code: string }>(cities: T[
   if (!q) return cities
   return cities.filter(c => normalizeSearch(c.name).includes(q) || normalizeSearch(c.code).includes(q))
 }
+
+/** The selected ids that are still among the selectable cities (e.g. after switching account). */
+export function keepSelectable(selected: Set<string>, cities: Array<{ id: string }>): Set<string> {
+  return new Set(cities.filter(c => selected.has(c.id)).map(c => c.id))
+}

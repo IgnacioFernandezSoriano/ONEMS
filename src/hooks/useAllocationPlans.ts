@@ -221,7 +221,8 @@ export function useAllocationPlans() {
       ).order('name')
       if (isStale()) return
 
-      if (regionsError) throw regionsError
+      // Regions only feed the "by region" shortcut: a failure must not block the generator.
+      if (regionsError) console.error('Error loading regions:', regionsError)
       setRegions(regionsData || [])
 
       // Fetch nodes
