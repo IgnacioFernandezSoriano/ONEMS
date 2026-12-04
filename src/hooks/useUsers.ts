@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import type { ProfileWithAccount, Profile, Role } from '@/lib/types'
+import { useEffectiveAccountId } from './useEffectiveAccountId'
 
 /**
  * Reglas de cambio de rol. Espejo de las políticas RLS de `public.profiles`
@@ -32,8 +33,11 @@ function assertRoleChangeAllowed(
   throw new Error('You do not have permission to change roles')
 }
 
-export function useUsers() {
+export function useUsers(options: { allAccounts?: boolean } = {}) {
   const { profile } = useAuth()
+  const selectedAccountId = useEffectiveAccountId()
+  // "All Users" (superadmin) ve todas las cuentas; "Users", solo la elegida.
+  const effectiveAccountId = options.allAccounts ? null : selectedAccountId
   const [users, setUsers] = useState<ProfileWithAccount[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -41,13 +45,16 @@ export function useUsers() {
   const fetchUsers = async () => {
     try {
       setLoading(true)
-      const { data, error } = await supabase
+      let query = supabase
         .from('profiles')
         // FK explícita: account_user_role (perfil↔cuenta) crea un 2º camino y la
         // API respondía 300 "ambiguo", dejando la lista vacía.
         .select('*, account:accounts!profiles_account_id_fkey(*)')
         .order('created_at', { ascending: false })
+      // Solo la cuenta elegida (superadmin sin cuenta elegida: todas).
+      if (effectiveAccountId) query = query.eq('account_id', effectiveAccountId)
 
+      const { data, error } = await query
       if (error) throw error
       setUsers(data || [])
     } catch (err) {
@@ -59,7 +66,8 @@ export function useUsers() {
 
   useEffect(() => {
     fetchUsers()
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [effectiveAccountId])
 
   const createUser = async (userData: {
     email: string
