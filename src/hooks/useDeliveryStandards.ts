@@ -100,6 +100,7 @@ export function useDeliveryStandards() {
       p_product_ids: productIds && productIds.length > 0 ? productIds : null,
       p_origin_city_ids: originCityIds && originCityIds.length > 0 ? originCityIds : null,
       p_destination_city_ids: destinationCityIds && destinationCityIds.length > 0 ? destinationCityIds : null,
+      p_account_id: effectiveAccountId ?? null,
     })
 
     if (error) throw error
