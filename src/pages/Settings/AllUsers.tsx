@@ -10,7 +10,7 @@ import type { ProfileWithAccount } from '@/lib/types'
 
 export function AllUsers() {
   const { t } = useTranslation()
-  const { users, loading, createUser, updateUser, deleteUser, resetPassword } = useUsers()
+  const { users, loading, createUser, updateUser, deleteUser, resetPassword } = useUsers({ allAccounts: true })
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<ProfileWithAccount | undefined>()
 
