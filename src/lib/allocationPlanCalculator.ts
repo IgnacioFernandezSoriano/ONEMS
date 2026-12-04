@@ -58,7 +58,13 @@ export interface AllocationPlanParams {
    */
   cityPolicies?: Map<string, { datePolicy: DatePolicy; pobox: boolean }>
   /** Called once per kind of problem: 'dropped_sample' (no valid day/node) and 'pobox_uncovered' (POBOX day left empty). */
-  onWarning?: (w: { code: string; count: number }) => void
+  onWarning?: (w: { code: string; count: number; detail?: string[] }) => void
+  /**
+   * Optional route filter by city. Empty `cityIds` = no filter. With a filter, the share of matrix routes
+   * left without valid city pairs is spread over the others ('matrix_redistributed' warning, detail = keys)
+   * and, if no pair is left at all, generation throws Error('NO_VALID_ROUTES').
+   */
+  cityFilter?: CityFilter | null
   /**
    * Optional restriction (Carrier Link): only these nodes may SEND. Omitted = every usable node may send
    * (today's behaviour). Not applied by POBOX, which Carrier Link does not use.
@@ -82,6 +88,30 @@ export interface AllocationEntry {
 }
 
 /** How many entries were generated, and how many of them were added by POBOX. */
+/** How the selected cities restrict routes: only between them, all except between them, or none of them. */
+export type CityFilterMode = 'only_between' | 'except_between' | 'exclude'
+
+export interface CityFilter {
+  mode: CityFilterMode
+  cityIds: string[]
+}
+
+/** Whether a city-to-city route passes the filter (no filter or no cities selected = every route). */
+export function isRouteAllowed(originCityId: string, destCityId: string, filter?: CityFilter | null): boolean {
+  if (!filter || filter.cityIds.length === 0) return true
+  const set = new Set(filter.cityIds)
+  const o = set.has(originCityId)
+  const d = set.has(destCityId)
+  switch (filter.mode) {
+    case 'only_between':
+      return o && d
+    case 'except_between':
+      return !(o && d)
+    case 'exclude':
+      return !o && !d
+  }
+}
+
 export function summarizeGeneration(entries: AllocationEntry[]): { total: number; pobox: number } {
   return { total: entries.length, pobox: entries.filter(e => e.generationSource === 'pobox').length }
 }
@@ -199,6 +229,7 @@ export function generateAllocationPlan(params: AllocationPlanParams): Allocation
     originNodeIds,
     destinationNodeIds,
     rng,
+    cityFilter,
   } = params
 
   // Only nodes with an active panelist can send or receive (a node without anyone produces impossible shipments).
@@ -240,7 +271,8 @@ export function generateAllocationPlan(params: AllocationPlanParams): Allocation
   const entries: AllocationEntry[] = []
 
   // PASO 1: Aplicar matriz A-B-C para obtener rutas ciudad-ciudad
-  const cityRoutes = generateCityRoutes(totalSamples, cities, usableNodes, cityDistributionMatrix, roles)
+  const { routes: cityRoutes, redistributed } =
+    generateCityRoutes(totalSamples, cities, usableNodes, cityDistributionMatrix, roles, cityFilter)
 
   // PASO 2: Para cada ruta ciudad-ciudad, distribuir temporalmente y por nodos
   for (const route of cityRoutes) {
@@ -252,12 +284,15 @@ export function generateAllocationPlan(params: AllocationPlanParams): Allocation
     console.warn(`allocationPlanCalculator: ${code} x${count}`)
     onWarning?.({ code, count })
   }
+  if (redistributed.length > 0) {
+    onWarning?.({ code: 'matrix_redistributed', count: redistributed.length, detail: [...redistributed] })
+  }
   warn('dropped_sample', ctx.dropped)
 
   // PASO 3: POBOX, sobre los envíos recién generados (antes de guardar).
   const poboxCityIds = new Set(cities.filter(c => policyOf(ctx, c.id).pobox).map(c => c.id))
   if (poboxCityIds.size > 0) {
-    warn('pobox_uncovered', applyPobox(entries, weeks, cities, usableNodes, ctx.unavailability, poboxCityIds))
+    warn('pobox_uncovered', applyPobox(entries, weeks, cities, usableNodes, ctx.unavailability, poboxCityIds, cityFilter))
   }
 
   return entries
@@ -332,8 +367,9 @@ function generateCityRoutes(
   cities: City[],
   nodes: Node[],
   matrix: CityDistributionMatrix,
-  roles: NodeRoles
-): CityPairRoute[] {
+  roles: NodeRoles,
+  filter?: CityFilter | null
+): { routes: CityPairRoute[]; redistributed: Array<keyof CityDistributionMatrix> } {
   const routes: CityPairRoute[] = []
 
   // Agrupar nodos por ciudad
@@ -387,46 +423,62 @@ function generateCityRoutes(
     { originClass: 'C', destClass: 'C', matrixKey: 'CC' },
   ]
 
+  // Pass 1: valid city pairs of every matrix route with a percentage.
+  const candidates: Array<{ key: keyof CityDistributionMatrix; percentage: number; pairs: Array<{ origin: City; dest: City }> }> = []
   for (const matrixRoute of matrixRoutes) {
     const percentage = matrix[matrixRoute.matrixKey]
-    if (percentage === 0) continue
-
-    const totalForThisRoute = Math.round(totalSamples * (percentage / 100))
-    if (totalForThisRoute === 0) continue
+    if (!percentage) continue
 
     const originCities = (citiesByClass.get(matrixRoute.originClass) || [])
       .filter(c => !roles.origin || nodesByCity.get(c.id)!.some(n => canSend(roles, n)))
     const destCities = (citiesByClass.get(matrixRoute.destClass) || [])
       .filter(c => !roles.destination || nodesByCity.get(c.id)!.some(n => canReceive(roles, n)))
 
-    if (originCities.length === 0 || destCities.length === 0) {
-      console.warn(`Skipping route ${matrixRoute.originClass}→${matrixRoute.destClass}: ` +
-        `originCities=${originCities.length}, destCities=${destCities.length}`)
-      continue
-    }
-
-    console.log(`Processing route ${matrixRoute.originClass}→${matrixRoute.destClass}: ` +
-      `${totalForThisRoute} samples (${percentage}%)`)
-
-    // Crear pares de ciudades (excluyendo misma ciudad)
+    // Crear pares de ciudades (excluyendo misma ciudad y los que el filtro de ciudades no permite)
     const cityPairs: Array<{ origin: City; dest: City }> = []
     for (const originCity of originCities) {
       for (const destCity of destCities) {
-        if (originCity.id !== destCity.id) {
-          // Cualquier ciudad puede enviar a cualquier otra ciudad diferente
+        if (originCity.id !== destCity.id && isRouteAllowed(originCity.id, destCity.id, filter)) {
           cityPairs.push({ origin: originCity, dest: destCity })
         }
       }
     }
 
     if (cityPairs.length === 0) {
-      console.warn(`No valid city pairs for ${matrixRoute.originClass}→${matrixRoute.destClass}: ` +
-        `originCities=${originCities.map(c => c.name).join(',')}, ` +
-        `destCities=${destCities.map(c => c.name).join(',')}`)
-      continue
+      console.warn(`No valid city pairs for ${matrixRoute.originClass}→${matrixRoute.destClass}`)
     }
+    candidates.push({ key: matrixRoute.matrixKey, percentage, pairs: cityPairs })
+  }
 
-    console.log(`Found ${cityPairs.length} city pairs for ${matrixRoute.originClass}→${matrixRoute.destClass}`)
+  // Pass 2: samples per matrix route.
+  const filterActive = !!filter && filter.cityIds.length > 0
+  const surviving = candidates.filter(c => c.pairs.length > 0)
+  const redistributed = filterActive ? candidates.filter(c => c.pairs.length === 0).map(c => c.key) : []
+  if (filterActive && candidates.length > 0 && surviving.length === 0) {
+    throw new Error('NO_VALID_ROUTES')
+  }
+  const samplesByKey = new Map<keyof CityDistributionMatrix, number>()
+  if (filterActive) {
+    // The percentages of routes left without pairs are spread proportionally over the others, and the
+    // rounding uses the largest remainder so the total still equals totalSamples.
+    const sum = surviving.reduce((s, c) => s + c.percentage, 0)
+    const exact = surviving.map(c => (totalSamples * c.percentage) / sum)
+    const floors = exact.map(Math.floor)
+    let left = totalSamples - floors.reduce((s, n) => s + n, 0)
+    exact
+      .map((v, i) => ({ i, rem: v - floors[i] }))
+      .sort((a, b) => b.rem - a.rem || a.i - b.i)
+      .forEach(({ i }) => { if (left > 0) { floors[i]++; left-- } })
+    surviving.forEach((c, i) => samplesByKey.set(c.key, floors[i]))
+  } else {
+    // No filter: today's behaviour (each route rounded on its own; routes without pairs are skipped).
+    surviving.forEach(c => samplesByKey.set(c.key, Math.round(totalSamples * (c.percentage / 100))))
+  }
+
+  for (const { key, pairs: cityPairs } of surviving) {
+    const totalForThisRoute = samplesByKey.get(key) ?? 0
+    if (totalForThisRoute === 0) continue
+    console.log(`Processing route ${key}: ${totalForThisRoute} samples over ${cityPairs.length} city pairs`)
 
     // Distribuir muestras equitativamente entre pares de ciudades
     const samplesPerPair = Math.floor(totalForThisRoute / cityPairs.length)
@@ -447,7 +499,7 @@ function generateCityRoutes(
   }
 
   console.log(`Total routes generated: ${routes.length}, total samples: ${routes.reduce((sum, r) => sum + r.samples, 0)}`)
-  return routes
+  return { routes, redistributed }
 }
 
 /**
@@ -654,7 +706,8 @@ function applyPobox(
   cities: City[],
   usableNodes: Node[],
   unavailability: Map<string, Set<string>>,
-  poboxCityIds: Set<string>
+  poboxCityIds: Set<string>,
+  filter?: CityFilter | null
 ): number {
   const activeNodes = usableNodes.filter(n => n.status === 'active')
   const cityOfNode = new Map(activeNodes.map(n => [n.id, n.city_id]))
@@ -664,8 +717,10 @@ function applyPobox(
     nodesByCity.get(n.city_id)!.push(n)
   }
   const poboxCities = cities.filter(c => c.status === 'active' && nodesByCity.has(c.id))
-  // Only these cities must ship every day; the others still serve as destinations.
-  const coveredCities = poboxCities.filter(c => poboxCityIds.has(c.id))
+  // Only these cities must ship every day; the others still serve as destinations. A city the city filter
+  // leaves without any allowed destination does not take part in the plan, so it is not covered either.
+  const coveredCities = poboxCities.filter(c =>
+    poboxCityIds.has(c.id) && poboxCities.some(d => d.id !== c.id && isRouteAllowed(c.id, d.id, filter)))
 
   const weekOfKey = new Map<string, number>()
   weeks.forEach((w, wi) => w.days.forEach(d => weekOfKey.set(localDateKey(d), wi)))
@@ -744,7 +799,7 @@ function applyPobox(
   let uncovered = 0
   for (const city of coveredCities) {
     const cityNodes = nodesByCity.get(city.id)!
-    const otherCities = poboxCities.map(c => c.id).filter(id => id !== city.id)
+    const otherCities = poboxCities.map(c => c.id).filter(id => id !== city.id && isRouteAllowed(city.id, id, filter))
     const paired = otherCities.filter(id => pairedDestCities.get(city.id)?.has(id))
 
     for (let wi = 0; wi < weeks.length; wi++) {

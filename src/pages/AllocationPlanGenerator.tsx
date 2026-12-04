@@ -53,6 +53,7 @@ export function AllocationPlanGenerator() {
     workingDows,
     accountPolicy,
     cityPolicies,
+    regions,
     unavailabilityByNode,
     loading,
     createPlan,
@@ -357,6 +358,7 @@ export function AllocationPlanGenerator() {
               carriers={generatorCarriers(carriers, { flagOn: carrierLinkOn, clAvailable: clOn })}
               products={products}
               cities={cities}
+              regions={regions}
               nodes={nodes}
               panelistNodeIds={panelistNodeIds}
               nonWorkingDays={nonWorkingDays}

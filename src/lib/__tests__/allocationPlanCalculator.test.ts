@@ -3,6 +3,7 @@ import {
   generateAllocationPlan,
   summarizeGeneration,
   autoFillMatrix,
+  isRouteAllowed,
   type AllocationPlanParams,
   type AllocationEntry,
 } from '../allocationPlanCalculator'
@@ -190,5 +191,84 @@ describe('generateAllocationPlan', () => {
     expect(entries).toHaveLength(10)
     expect(entries.every(e => WEEK2.includes(keyOf(e)))).toBe(true)
     expect(warnings).toEqual([{ code: 'dropped_sample', count: 10 }])
+  })
+})
+
+describe('cityFilter', () => {
+  beforeAll(() => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+  })
+  afterAll(() => {
+    vi.restoreAllMocks()
+  })
+
+  // A (A), B (B), C (B), D (A)
+  const CITIES4 = [city('A', 'A'), city('B', 'B'), city('C', 'B'), city('D', 'A')]
+  const NODES4 = [...NODES, node('C1', 'C'), node('D1', 'D')]
+  const cityOfNode: Record<string, string> = { A1: 'A', A2: 'A', B1: 'B', B2: 'B', C1: 'C', D1: 'D' }
+  const pair = (e: AllocationEntry) => [cityOfNode[e.originNodeId], cityOfNode[e.destinationNodeId]]
+
+  it('isRouteAllowed por modo', () => {
+    const only = { mode: 'only_between' as const, cityIds: ['A', 'B'] }
+    const except = { mode: 'except_between' as const, cityIds: ['A', 'B'] }
+    const excl = { mode: 'exclude' as const, cityIds: ['A'] }
+    expect(isRouteAllowed('A', 'B', only)).toBe(true)
+    expect(isRouteAllowed('A', 'C', only)).toBe(false)
+    expect(isRouteAllowed('A', 'B', except)).toBe(false)
+    expect(isRouteAllowed('A', 'C', except)).toBe(true)
+    expect(isRouteAllowed('A', 'C', excl)).toBe(false)
+    expect(isRouteAllowed('B', 'C', excl)).toBe(true)
+    expect(isRouteAllowed('A', 'B', { mode: 'only_between', cityIds: [] })).toBe(true)
+    expect(isRouteAllowed('A', 'B', undefined)).toBe(true)
+    expect(isRouteAllowed('A', 'B', null)).toBe(true)
+  })
+
+  it("'only_between' [A,B] con AB=100: solo envios A->B, 20 en total", () => {
+    const entries = generateAllocationPlan(base({
+      cities: CITIES4, nodes: NODES4, cityFilter: { mode: 'only_between', cityIds: ['A', 'B'] },
+    }))
+    expect(entries).toHaveLength(20)
+    for (const e of entries) expect(pair(e)).toEqual(['A', 'B'])
+  })
+
+  it("'except_between' [A,D] con AA=50 AB=50: ningun par interno, AA se reparte y se avisa", () => {
+    const onWarning = vi.fn()
+    const entries = generateAllocationPlan(base({
+      cities: CITIES4, nodes: NODES4,
+      cityDistributionMatrix: autoFillMatrix({ AA: 50, AB: 50, AC: 0, BA: 0, BB: 0, BC: 0, CA: 0, CB: 0, CC: 0 }),
+      cityFilter: { mode: 'except_between', cityIds: ['A', 'D'] },
+      onWarning,
+    }))
+    expect(entries).toHaveLength(20)
+    for (const e of entries) {
+      const [o, d] = pair(e)
+      expect(['A', 'D'].includes(o) && ['A', 'D'].includes(d)).toBe(false)
+    }
+    expect(onWarning).toHaveBeenCalledWith({ code: 'matrix_redistributed', count: 1, detail: ['AA'] })
+  })
+
+  it("'exclude' [B]: ningun envio toca B", () => {
+    const entries = generateAllocationPlan(base({
+      cities: CITIES4, nodes: NODES4, cityFilter: { mode: 'exclude', cityIds: ['B'] },
+    }))
+    expect(entries.length).toBeGreaterThan(0)
+    for (const e of entries) expect(pair(e)).not.toContain('B')
+  })
+
+  it("'only_between' con una sola ciudad: error NO_VALID_ROUTES", () => {
+    expect(() => generateAllocationPlan(base({
+      cities: CITIES4, nodes: NODES4, cityFilter: { mode: 'only_between', cityIds: ['A'] },
+    }))).toThrow('NO_VALID_ROUTES')
+  })
+
+  it("POBOX con 'only_between' [A,B]: C no envia ni recibe nada", () => {
+    const entries = generateAllocationPlan(base({
+      cities: CITIES4, nodes: NODES4, pobox: true,
+      cityFilter: { mode: 'only_between', cityIds: ['A', 'B'] },
+    }))
+    expect(entries.length).toBeGreaterThan(0)
+    for (const e of entries) expect(pair(e)).not.toContain('C')
+    for (const e of entries) expect(pair(e)).not.toContain('D')
   })
 })
