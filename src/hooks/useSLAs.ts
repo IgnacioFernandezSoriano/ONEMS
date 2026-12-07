@@ -5,6 +5,7 @@ import type { PostalCenter } from '@/lib/types_postal_centers'
 import type { Carrier, Product } from '@/lib/types'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '@/lib/latestRequest'
+import { runInChunks } from '@/lib/inChunks'
 
 export function useSLAs() {
   const effectiveAccountId = useEffectiveAccountId()
@@ -298,12 +299,7 @@ export function useSLAs() {
     ids: string[],
     data: Partial<SLAFormData>
   ) => {
-    const { error } = await supabase
-      .from('slas')
-      .update(data)
-      .in('id', ids)
-
-    if (error) throw error
+    await runInChunks(ids, part => supabase.from('slas').update(data).in('id', part))
     await fetchAll()
   }
 
@@ -319,11 +315,8 @@ export function useSLAs() {
 
   const deleteMultiple = async (ids: string[]) => {
     // Soft delete: set deleted_at timestamp
-    const { error } = await supabase
-      .from('slas')
-      .update({ deleted_at: new Date().toISOString() })
-      .in('id', ids)
-    if (error) throw error
+    const deletedAt = new Date().toISOString()
+    await runInChunks(ids, part => supabase.from('slas').update({ deleted_at: deletedAt }).in('id', part))
     await fetchAll()
   }
 
