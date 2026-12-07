@@ -3,6 +3,8 @@ import { supabase } from '@/lib/supabase'
 import type { DeliveryStandardWithDetails, Carrier, Product, City } from '@/lib/types'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '@/lib/latestRequest'
+import { fetchAllPages } from '@/lib/fetchAllPages'
+import { runInChunks } from '@/lib/inChunks'
 
 export function useDeliveryStandards() {
   const effectiveAccountId = useEffectiveAccountId()
@@ -20,42 +22,44 @@ export function useDeliveryStandards() {
       setLoading(true)
       setError(null)
 
-      // Build queries with account filter if needed
-      let standardsQuery = supabase
-        .from('delivery_standards')
-        .select(`
+      // Standards are read in pages: a single query stops at 1000 rows (PostgREST max_rows).
+      const standardsPage = (from: number, to: number) => {
+        let q = supabase
+          .from('delivery_standards')
+          .select(`
           *,
           carrier:carriers(*),
           product:products(*),
           origin_city:cities!delivery_standards_origin_city_id_fkey(*),
           destination_city:cities!delivery_standards_destination_city_id_fkey(*)
         `)
+        if (effectiveAccountId) q = q.eq('account_id', effectiveAccountId)
+        return q.order('created_at', { ascending: false }).order('id').range(from, to)
+      }
 
       let carriersQuery = supabase.from('carriers').select('*').eq('status', 'active')
       let productsQuery = supabase.from('products').select('*').eq('status', 'active')
       let citiesQuery = supabase.from('cities').select('*').eq('status', 'active')
 
       if (effectiveAccountId) {
-        standardsQuery = standardsQuery.eq('account_id', effectiveAccountId)
         carriersQuery = carriersQuery.eq('account_id', effectiveAccountId)
         productsQuery = productsQuery.eq('account_id', effectiveAccountId)
         citiesQuery = citiesQuery.eq('account_id', effectiveAccountId)
       }
 
-      const [standardsRes, carriersRes, productsRes, citiesRes] = await Promise.all([
-        standardsQuery.order('created_at', { ascending: false }),
+      const [standardsData, carriersRes, productsRes, citiesRes] = await Promise.all([
+        fetchAllPages<DeliveryStandardWithDetails>(standardsPage),
         carriersQuery.order('name'),
         productsQuery.order('code'),
         citiesQuery.order('name'),
       ])
 
       if (isStale()) return
-      if (standardsRes.error) throw standardsRes.error
       if (carriersRes.error) throw carriersRes.error
       if (productsRes.error) throw productsRes.error
       if (citiesRes.error) throw citiesRes.error
 
-      setStandards(standardsRes.data || [])
+      setStandards(standardsData)
       setCarriers(carriersRes.data || [])
       setProducts(productsRes.data || [])
       setCities(citiesRes.data || [])
@@ -137,12 +141,8 @@ export function useDeliveryStandards() {
       cl_last_mile_time?: number
     }
   ) => {
-    const { error } = await supabase
-      .from('delivery_standards')
-      .update(data)
-      .in('id', ids)
-
-    if (error) throw error
+    // In batches: ~1000 ids in one URL is rejected with "400 Bad Request".
+    await runInChunks(ids, part => supabase.from('delivery_standards').update(data).in('id', part))
     await fetchAll()
   }
 
@@ -153,8 +153,7 @@ export function useDeliveryStandards() {
   }
 
   const deleteMultiple = async (ids: string[]) => {
-    const { error } = await supabase.from('delivery_standards').delete().in('id', ids)
-    if (error) throw error
+    await runInChunks(ids, part => supabase.from('delivery_standards').delete().in('id', part))
     await fetchAll()
   }
 
