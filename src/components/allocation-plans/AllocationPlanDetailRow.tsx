@@ -5,6 +5,7 @@ import { RegisterReceptionModal } from './RegisterReceptionModal'
 import { getISOWeekFromDate } from '@/utils/weekUtils'
 
 import { useTranslation } from '@/hooks/useTranslation';
+import { ensureCurrent } from '@/lib/activeMasters';
 interface Props {
   detail: AllocationPlanDetailWithRelations
   nodes: any[]
@@ -46,8 +47,11 @@ export function AllocationPlanDetailRow({
   const isNonEditable = isDeferred || ['sent', 'received', 'cancelled', 'invalid'].includes(detail.status) || isCompleted
   const canEdit = !isNonEditable && !readOnly
 
-  const originNodes = detail.origin_city_id ? getNodesByCity(detail.origin_city_id) : []
-  const destinationNodes = detail.destination_city_id ? getNodesByCity(detail.destination_city_id) : []
+  // Solo nodos activos; el nodo ya asignado se mantiene visible (marcado) aunque esté inactivo
+  const originOpts = ensureCurrent(detail.origin_city_id ? getNodesByCity(detail.origin_city_id) : [], detail.origin_node)
+  const destinationOpts = ensureCurrent(detail.destination_city_id ? getNodesByCity(detail.destination_city_id) : [], detail.destination_node)
+  const originNodes = originOpts.options
+  const destinationNodes = destinationOpts.options
   
   // Lookup panelists by node_id if names are not populated in the database
   const originPanelist = panelists.find(p => p.node_id === detail.origin_node_id)
@@ -125,7 +129,7 @@ export function AllocationPlanDetailRow({
           >
             {originNodes.map((node) => (
               <option key={node.id} value={node.id}>
-                {node.auto_id}
+                {node.auto_id}{node.id === originOpts.inactiveId ? ` (${t('common.inactive')})` : ''}
               </option>
             ))}
           </select>
@@ -156,7 +160,7 @@ export function AllocationPlanDetailRow({
           >
             {destinationNodes.map((node) => (
               <option key={node.id} value={node.id}>
-                {node.auto_id}
+                {node.auto_id}{node.id === destinationOpts.inactiveId ? ` (${t('common.inactive')})` : ''}
               </option>
             ))}
           </select>

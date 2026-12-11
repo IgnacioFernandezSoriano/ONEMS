@@ -223,6 +223,8 @@ export function CarriersTree({
                     </svg>
                   </button>
                   {!readOnly && (<>
+                  {/* Transportista inactivo: no se pueden crear productos nuevos */}
+                  {carrier.status === 'active' && (
                   <button
                     onClick={() =>
                       setModal({
@@ -239,6 +241,7 @@ export function CarriersTree({
                               </svg>
                               {t('hc.carriers_tree.product_btn')}
                             </button>
+                  )}
                   <button
                     onClick={() =>
                       setModal({

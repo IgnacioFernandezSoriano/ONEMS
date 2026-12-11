@@ -3,6 +3,7 @@ import { useTranslation } from '@/hooks/useTranslation'
 import type { SLAFormData, SLAType } from '@/lib/types_slas'
 import type { PostalCenter } from '@/lib/types_postal_centers'
 import type { Carrier, Product } from '@/lib/types'
+import { withCurrent } from '@/lib/activeMasters'
 
 interface SLAFormProps {
   postalCenters: PostalCenter[]
@@ -16,6 +17,11 @@ interface SLAFormProps {
 export function SLAForm({ postalCenters, carriers, products, initialData, onSubmit, onCancel }: SLAFormProps) {
   const { t } = useTranslation()
   const [loading, setLoading] = useState(false)
+  // Opciones: solo activos, salvo el valor ya guardado (se muestra marcado "(inactivo)")
+  const pcOpts = withCurrent(postalCenters, [initialData?.postal_center_id, initialData?.from_postal_center_id, initialData?.to_postal_center_id])
+  const carrierOpts = withCurrent(carriers, initialData?.carrier_id)
+  const productOpts = withCurrent(products, initialData?.product_id)
+  const inactiveMark = (set: Set<string>, id: string) => (set.has(id) ? ` (${t('common.inactive')})` : '')
   // Initialize time value and unit from initialData
   const initTimeValue = initialData?.expected_time_minutes 
     ? initialData.expected_time_minutes / (24 * 60) // Convert to days
@@ -93,8 +99,8 @@ export function SLAForm({ postalCenters, carriers, products, initialData, onSubm
             required
           >
             <option value="">{t('common.select')}</option>
-            {postalCenters.map(pc => (
-              <option key={pc.id} value={pc.id}>{pc.name}</option>
+            {pcOpts.options.map(pc => (
+              <option key={pc.id} value={pc.id}>{pc.name}{inactiveMark(pcOpts.inactiveIds, pc.id)}</option>
             ))}
           </select>
           <p className="mt-1 text-sm text-gray-500">
@@ -117,8 +123,8 @@ export function SLAForm({ postalCenters, carriers, products, initialData, onSubm
               required
             >
               <option value="">{t('common.select')}</option>
-              {postalCenters.map(pc => (
-                <option key={pc.id} value={pc.id}>{pc.name}</option>
+              {pcOpts.options.map(pc => (
+                <option key={pc.id} value={pc.id}>{pc.name}{inactiveMark(pcOpts.inactiveIds, pc.id)}</option>
               ))}
             </select>
           </div>
@@ -134,10 +140,10 @@ export function SLAForm({ postalCenters, carriers, products, initialData, onSubm
               required
             >
               <option value="">{t('common.select')}</option>
-              {postalCenters
+              {pcOpts.options
                 .filter(pc => pc.id !== formData.from_postal_center_id)
                 .map(pc => (
-                  <option key={pc.id} value={pc.id}>{pc.name}</option>
+                  <option key={pc.id} value={pc.id}>{pc.name}{inactiveMark(pcOpts.inactiveIds, pc.id)}</option>
                 ))}
             </select>
           </div>
@@ -155,8 +161,8 @@ export function SLAForm({ postalCenters, carriers, products, initialData, onSubm
           className="w-full px-3 py-2 border border-gray-300 rounded-md"
         >
           <option value="">{t('common.select')}</option>
-          {carriers.map(c => (
-            <option key={c.id} value={c.id}>{c.name}</option>
+          {carrierOpts.options.map(c => (
+            <option key={c.id} value={c.id}>{c.name}{inactiveMark(carrierOpts.inactiveIds, c.id)}</option>
           ))}
         </select>
       </div>
@@ -172,10 +178,10 @@ export function SLAForm({ postalCenters, carriers, products, initialData, onSubm
           className="w-full px-3 py-2 border border-gray-300 rounded-md"
         >
           <option value="">{t('common.select')}</option>
-          {products
+          {productOpts.options
             .filter(p => !formData.carrier_id || p.carrier_id === formData.carrier_id)
             .map(p => (
-              <option key={p.id} value={p.id}>{p.code} - {p.description}</option>
+              <option key={p.id} value={p.id}>{p.code} - {p.description}{inactiveMark(productOpts.inactiveIds, p.id)}</option>
             ))}
         </select>
       </div>

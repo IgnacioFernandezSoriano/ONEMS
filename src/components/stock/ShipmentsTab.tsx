@@ -3,6 +3,7 @@ import { Package, Search, Filter, RotateCcw, Send, Trash2, AlertCircle, CheckCir
 import { useStockManagement } from '../../hooks/useStockManagement'
 import { useProposedShipments } from '../../hooks/useProposedShipments'
 import { useMaterialCatalog } from '../../hooks/useMaterialCatalog'
+import { usableOnly } from '../../lib/activeMasters'
 import { SmartTooltip } from '../common/SmartTooltip'
 import { downloadCSV, generatePackingListPDF, printPDF } from '../../lib/exportUtils'
 import EditShipmentItemModal from './EditShipmentItemModal'
@@ -466,7 +467,7 @@ export default function ShipmentsTab({ readOnly = false }: { readOnly?: boolean 
                   className="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
                   <option value="">{t('stock.all_materials')}</option>
-                  {materials.map(m => (
+                  {usableOnly(materials).map(m => (
                     <option key={m.id} value={m.id}>{m.code} - {m.name}</option>
                   ))}
                 </select>
@@ -644,7 +645,7 @@ export default function ShipmentsTab({ readOnly = false }: { readOnly?: boolean 
                 className="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               >
                 <option value="">{t('stock.all_materials')}</option>
-                {materials.map(m => (
+                {usableOnly(materials).map(m => (
                   <option key={m.id} value={m.id}>{m.code} - {m.name}</option>
                 ))}
               </select>

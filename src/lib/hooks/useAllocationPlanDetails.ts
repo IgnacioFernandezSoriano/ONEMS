@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { AllocationPlanDetailWithRelations } from '@/lib/types'
 import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId'
 import { notifyDeferredSamplesChanged } from '@/hooks/useDeferredSamples'
 import { useLatestRequest } from '@/lib/latestRequest'
 import { scopeToAccount } from '@/lib/accountScope'
+import { PARENT_STATUS, usableOnly } from '@/lib/activeMasters'
 
 // Columnas reales de allocation_plan_details que el cliente puede cambiar. Los parches de la UI pueden traer
 // campos enriquecidos (plan, origin_node, carrier_id, origin_city_id...) que plan_action_update rechazaría.
@@ -78,11 +79,13 @@ export function useAllocationPlanDetails() {
       const scoped = (q: any) => scopeToAccount(q, effectiveAccountId)
       const [plansRes, carriersRes, productsRes, citiesRes, nodesRes, panelistsRes] = await Promise.all([
         scoped(supabase.from('allocation_plans').select('id, plan_name, carrier_id, product_id').eq('status', 'active')).order('plan_name'),
-        scoped(supabase.from('carriers').select('id, code, name').eq('status', 'active')).order('name'),
-        scoped(supabase.from('products').select('id, code, description').eq('status', 'active')).order('description'),
-        scoped(supabase.from('cities').select('id, code, name').eq('status', 'active')).order('name'),
-        scoped(supabase.from('nodes').select('id, auto_id, city_id').eq('status', 'active')).order('auto_id'),
-        scoped(supabase.from('panelists').select('id, panelist_code, name, node_id')).order('name'),
+        // Maestros completos (también inactivos) para poder mostrar los envíos ya planificados; las listas de
+        // opciones que devuelve el hook solo llevan los utilizables (activos y con padre activo).
+        scoped(supabase.from('carriers').select('id, code, name, status')).order('name'),
+        scoped(supabase.from('products').select(`id, code, description, carrier_id, status, ${PARENT_STATUS.products}`)).order('description'),
+        scoped(supabase.from('cities').select(`id, code, name, status, ${PARENT_STATUS.cities}`)).order('name'),
+        scoped(supabase.from('nodes').select(`id, auto_id, city_id, status, ${PARENT_STATUS.nodes}`)).order('auto_id'),
+        scoped(supabase.from('panelists').select('id, panelist_code, name, node_id, status')).order('name'),
       ])
 
       if (isStale()) return
@@ -234,8 +237,16 @@ export function useAllocationPlanDetails() {
     }
   }
 
+  // Opciones de gestión: solo maestros utilizables; panelistas dados de baja fuera (los temporalmente no
+  // disponibles siguen, como en el generador)
+  const activeCarriers = useMemo(() => usableOnly(carriers), [carriers])
+  const activeProducts = useMemo(() => usableOnly(products), [products])
+  const activeCities = useMemo(() => usableOnly(cities), [cities])
+  const activeNodes = useMemo(() => usableOnly(nodes), [nodes])
+  const activePanelists = useMemo(() => panelists.filter((p) => p.status !== 'inactive'), [panelists])
+
   const getNodesByCity = (cityId: string) => {
-    return nodes.filter((node) => node.city_id === cityId)
+    return activeNodes.filter((node) => node.city_id === cityId)
   }
 
   const createDetail = async (newDetail: any) => {
@@ -409,11 +420,11 @@ export function useAllocationPlanDetails() {
   return {
     details,
     plans,
-    carriers,
-    products,
-    cities,
-    nodes,
-    panelists,
+    carriers: activeCarriers,
+    products: activeProducts,
+    cities: activeCities,
+    nodes: activeNodes,
+    panelists: activePanelists,
     loading,
     error,
     updateDetail,

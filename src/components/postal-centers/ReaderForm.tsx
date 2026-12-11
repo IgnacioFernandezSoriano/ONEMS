@@ -4,6 +4,7 @@ import type { Reader, ReaderFormData } from '@/lib/types_postal_centers'
 import { useTranslation } from '@/hooks/useTranslation'
 import { useAccountConfig } from '@/hooks/useAccountConfig'
 import { usePostalCenters } from '@/hooks/usePostalCenters'
+import { withCurrent } from '@/lib/activeMasters'
 
 interface ReaderFormProps {
   accountId: string
@@ -16,6 +17,8 @@ export function ReaderForm({ accountId, reader, onSubmit, onCancel }: ReaderForm
   const { t } = useTranslation()
   const { config } = useAccountConfig()
   const { postalCenters } = usePostalCenters()
+  // Solo centros activos; el centro actual del lector se mantiene visible (marcado) aunque esté inactivo
+  const pcOpts = withCurrent(postalCenters, reader?.postal_center_id)
   const [formData, setFormData] = useState<ReaderFormData>({
     reader_id: '',
     name: '',
@@ -140,9 +143,9 @@ export function ReaderForm({ accountId, reader, onSubmit, onCancel }: ReaderForm
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">{t('readers.unassigned')}</option>
-          {postalCenters.map((center) => (
+          {pcOpts.options.map((center) => (
             <option key={center.id} value={center.id}>
-              {center.name}
+              {center.name}{pcOpts.inactiveIds.has(center.id) ? ` (${t('common.inactive')})` : ''}
             </option>
           ))}
         </select>

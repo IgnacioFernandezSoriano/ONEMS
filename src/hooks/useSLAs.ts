@@ -6,6 +6,7 @@ import type { Carrier, Product } from '@/lib/types'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '@/lib/latestRequest'
 import { runInChunks } from '@/lib/inChunks'
+import { PARENT_STATUS } from '@/lib/activeMasters'
 
 export function useSLAs() {
   const effectiveAccountId = useEffectiveAccountId()
@@ -36,7 +37,7 @@ export function useSLAs() {
       let postalCentersQuery = supabase
         .from('postal_centers')
         .select('*')
-        .eq('is_active', true)
+        // Incluye inactivos: al editar un SLA se ve su centro marcado "(inactivo)"; las opciones filtran (activeMasters)
         .is('deleted_at', null)
 
       let carriersQuery = supabase
@@ -45,7 +46,7 @@ export function useSLAs() {
 
       let productsQuery = supabase
         .from('products')
-        .select('*')
+        .select(`*, ${PARENT_STATUS.products}`)
 
       if (effectiveAccountId) {
         slasQuery = slasQuery.eq('account_id', effectiveAccountId)

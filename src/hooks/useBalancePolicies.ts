@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '../lib/latestRequest'
 import { effectivePolicy, type DatePolicy } from '../lib/workingDays'
+import { isUsable, PARENT_STATUS } from '../lib/activeMasters'
 
 export interface AccountBalancePolicy {
   date_policy: DatePolicy
@@ -24,6 +25,8 @@ export interface PoboxProductShare {
   pct: number
   /** Muestras POBOX no canceladas que ya tiene el producto */
   pobox_count: number
+  /** Producto (o su transportista) inactivo: solo aparece si aún tiene %, para poder quitárselo */
+  inactive?: boolean
 }
 
 const DEFAULT_ACCOUNT_POLICY: AccountBalancePolicy = { date_policy: 'daily', pobox_enabled: false }
@@ -47,10 +50,25 @@ export function useBalancePolicies() {
     }
     setLoading(true)
     // Reparto de POBOX por producto (no bloquea el resto si la RPC aun no existe)
-    supabase.rpc('rpc_get_pobox_product_shares', { p_account_id: accountId }).then(({ data, error }) => {
+    Promise.all([
+      supabase.rpc('rpc_get_pobox_product_shares', { p_account_id: accountId }),
+      supabase.from('products').select(`id, status, ${PARENT_STATUS.products}`).eq('account_id', accountId),
+    ]).then(([{ data, error }, prods]) => {
       if (isStale()) return
       if (error) console.warn('[useBalancePolicies] rpc_get_pobox_product_shares no disponible:', error)
-      setPoboxShares(error ? [] : ((data as PoboxProductShare[] | null) ?? []))
+      const shares = error ? [] : ((data as PoboxProductShare[] | null) ?? [])
+      if (prods.error) {
+        setPoboxShares(shares)
+        return
+      }
+      // Productos inactivos (o de transportista inactivo) fuera del reparto, salvo que aún tengan % guardado:
+      // entonces se muestran marcados para poder quitárselo.
+      const usable = new Set((prods.data ?? []).filter(isUsable).map((p) => (p as { id: string }).id))
+      setPoboxShares(
+        shares
+          .map((s) => ({ ...s, inactive: !usable.has(s.product_id) }))
+          .filter((s) => !s.inactive || s.pct > 0)
+      )
     })
     try {
       // La politica de cuenta se lee por RPC: el SELECT de account_config (RLS) no deja ver la fila a un
