@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react'
 import { Search, Filter, RotateCcw, Download } from 'lucide-react'
 import { useStockManagement } from '../../hooks/useStockManagement'
 import { useMaterialCatalog } from '../../hooks/useMaterialCatalog'
+import { usableOnly } from '../../lib/activeMasters'
 import { SmartTooltip } from '../common/SmartTooltip'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
@@ -147,7 +148,7 @@ export default function RegulatorStockTab({ readOnly = false }: { readOnly?: boo
               className="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             >
               <option value="">{t('stock.all_materials')}</option>
-              {materials.map(m => (
+              {usableOnly(materials).map(m => (
                 <option key={m.id} value={m.id}>{m.code} - {m.name}</option>
               ))}
             </select>

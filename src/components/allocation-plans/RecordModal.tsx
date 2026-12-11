@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { getISOWeekFromDate } from '@/utils/weekUtils'
 
 import { useTranslation } from '@/hooks/useTranslation';
+import { ensureCurrent } from '@/lib/activeMasters';
 interface RecordModalProps {
   isOpen: boolean
   onClose: () => void
@@ -129,8 +130,18 @@ export function RecordModal({
 
   if (!isOpen) return null
 
-  const originNodes = formData.origin_city_id ? getNodesByCity(formData.origin_city_id) : []
-  const destinationNodes = formData.destination_city_id ? getNodesByCity(formData.destination_city_id) : []
+  // Opciones: solo maestros activos; al editar, el valor guardado se mantiene visible marcado "(inactivo)"
+  const er = editRecord as any
+  const keepIf = (cur: any, id: string) => (cur && cur.id === id ? cur : null)
+  const carrierOpts = ensureCurrent(carriers, keepIf(er?.carrier, formData.carrier_id))
+  const productOpts = ensureCurrent(products, keepIf(er?.product, formData.product_id))
+  const originCityOpts = ensureCurrent(cities, keepIf(er?.origin_city, formData.origin_city_id))
+  const destCityOpts = ensureCurrent(cities, keepIf(er?.destination_city, formData.destination_city_id))
+  const originNodeOpts = ensureCurrent(formData.origin_city_id ? getNodesByCity(formData.origin_city_id) : [], keepIf(er?.origin_node, formData.origin_node_id))
+  const destNodeOpts = ensureCurrent(formData.destination_city_id ? getNodesByCity(formData.destination_city_id) : [], keepIf(er?.destination_node, formData.destination_node_id))
+  const originNodes = originNodeOpts.options
+  const destinationNodes = destNodeOpts.options
+  const mark = (o: { inactiveId: string | null }, id: string) => (o.inactiveId === id ? ` (${t('common.inactive')})` : '')
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -180,8 +191,8 @@ export function RecordModal({
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('allocation_plans.select_carrier')}</option>
-                  {carriers.map(carrier => (
-                    <option key={carrier.id} value={carrier.id}>{carrier.name}</option>
+                  {carrierOpts.options.map(carrier => (
+                    <option key={carrier.id} value={carrier.id}>{carrier.name}{mark(carrierOpts, carrier.id)}</option>
                   ))}
                 </select>
               </div>
@@ -197,8 +208,8 @@ export function RecordModal({
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('allocation_plans.select_product')}</option>
-                  {products.map(product => (
-                    <option key={product.id} value={product.id}>{product.description}</option>
+                  {productOpts.options.map(product => (
+                    <option key={product.id} value={product.id}>{product.description}{mark(productOpts, product.id)}</option>
                   ))}
                 </select>
               </div>
@@ -217,8 +228,8 @@ export function RecordModal({
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('allocation_plans.select_city')}</option>
-                  {cities.map(city => (
-                    <option key={city.id} value={city.id}>{city.name}</option>
+                  {originCityOpts.options.map(city => (
+                    <option key={city.id} value={city.id}>{city.name}{mark(originCityOpts, city.id)}</option>
                   ))}
                 </select>
               </div>
@@ -236,7 +247,7 @@ export function RecordModal({
                 >
                   <option value="">{t('allocation_plans.select_node')}</option>
                   {originNodes.map(node => (
-                    <option key={node.id} value={node.id}>{node.auto_id}</option>
+                    <option key={node.id} value={node.id}>{node.auto_id}{mark(originNodeOpts, node.id)}</option>
                   ))}
                 </select>
               </div>
@@ -255,8 +266,8 @@ export function RecordModal({
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('allocation_plans.select_city')}</option>
-                  {cities.map(city => (
-                    <option key={city.id} value={city.id}>{city.name}</option>
+                  {destCityOpts.options.map(city => (
+                    <option key={city.id} value={city.id}>{city.name}{mark(destCityOpts, city.id)}</option>
                   ))}
                 </select>
               </div>
@@ -274,7 +285,7 @@ export function RecordModal({
                 >
                   <option value="">{t('allocation_plans.select_node')}</option>
                   {destinationNodes.map(node => (
-                    <option key={node.id} value={node.id}>{node.auto_id}</option>
+                    <option key={node.id} value={node.id}>{node.auto_id}{mark(destNodeOpts, node.id)}</option>
                   ))}
                 </select>
               </div>

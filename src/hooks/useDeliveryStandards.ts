@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { DeliveryStandardWithDetails, Carrier, Product, City } from '@/lib/types'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '@/lib/latestRequest'
 import { fetchAllPages } from '@/lib/fetchAllPages'
 import { runInChunks } from '@/lib/inChunks'
+import { PARENT_STATUS, usableOnly } from '@/lib/activeMasters'
 
 export function useDeliveryStandards() {
   const effectiveAccountId = useEffectiveAccountId()
@@ -37,9 +38,11 @@ export function useDeliveryStandards() {
         return q.order('created_at', { ascending: false }).order('id').range(from, to)
       }
 
-      let carriersQuery = supabase.from('carriers').select('*').eq('status', 'active')
-      let productsQuery = supabase.from('products').select('*').eq('status', 'active')
-      let citiesQuery = supabase.from('cities').select('*').eq('status', 'active')
+      // Se cargan también los inactivos (con el estado del padre) para poder mostrar marcado el valor de un
+      // estándar ya guardado; las listas de opciones (carriers/products/cities) solo llevan los utilizables.
+      let carriersQuery = supabase.from('carriers').select('*')
+      let productsQuery = supabase.from('products').select(`*, ${PARENT_STATUS.products}`)
+      let citiesQuery = supabase.from('cities').select(`*, ${PARENT_STATUS.cities}`)
 
       if (effectiveAccountId) {
         carriersQuery = carriersQuery.eq('account_id', effectiveAccountId)
@@ -157,11 +160,18 @@ export function useDeliveryStandards() {
     await fetchAll()
   }
 
+  const activeCarriers = useMemo(() => usableOnly(carriers), [carriers])
+  const activeProducts = useMemo(() => usableOnly(products), [products])
+  const activeCities = useMemo(() => usableOnly(cities), [cities])
+
   return {
     standards,
-    carriers,
-    products,
-    cities,
+    carriers: activeCarriers,
+    products: activeProducts,
+    cities: activeCities,
+    allCarriers: carriers,
+    allProducts: products,
+    allCities: cities,
     loading,
     error,
     createStandard,

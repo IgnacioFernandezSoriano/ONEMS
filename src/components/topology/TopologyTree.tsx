@@ -178,6 +178,8 @@ export function TopologyTree({
                     </svg>
                   </button>
                   {!readOnly && (<>
+                  {/* Región inactiva: no se pueden crear ciudades nuevas en ella */}
+                  {region.status === 'active' && (
                   <button
                     onClick={() =>
                       setModal({
@@ -193,6 +195,7 @@ export function TopologyTree({
                     </svg>
                     {t('topology.city')}
                   </button>
+                  )}
                   <button
                     onClick={() =>
                       setModal({
@@ -286,6 +289,8 @@ export function TopologyTree({
                           {/* Action Buttons */}
                           <div className="flex items-center gap-2">
                             {!readOnly && (<>
+                            {/* Ciudad o región inactiva: no se pueden crear nodos nuevos */}
+                            {city.status === 'active' && region.status === 'active' && (
                             <button
                               onClick={() => onCreateNode({ city_id: city.id })}
                               className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
@@ -295,6 +300,7 @@ export function TopologyTree({
                               </svg>
                               {t('topology.node')}
                             </button>
+                            )}
                             <button
                               onClick={() =>
                                 setModal({

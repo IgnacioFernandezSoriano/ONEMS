@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { useTranslation } from '@/hooks/useTranslation'
 import type { GenerateCombinationsRequest } from '@/lib/types_slas'
+import { usableOnly } from '@/lib/activeMasters'
 import type { PostalCenter } from '@/lib/types_postal_centers'
 import type { SLAWithDetails } from '@/lib/types_slas'
 import type { Carrier, Product } from '@/lib/types'
@@ -22,14 +23,18 @@ interface GenerateCombinationsModalProps {
 }
 
 export function GenerateCombinationsModal({ 
-  postalCenters,
-  carriers,
-  products,
+  postalCenters: allPostalCenters,
+  carriers: allCarriers,
+  products: allProducts,
   existingSLAs,
   onGenerate, 
   onClose 
 }: GenerateCombinationsModalProps) {
   const { t } = useTranslation()
+  // Nunca se generan SLAs para maestros inactivos (ni productos de un transportista inactivo)
+  const postalCenters = useMemo(() => usableOnly(allPostalCenters), [allPostalCenters])
+  const carriers = useMemo(() => usableOnly(allCarriers), [allCarriers])
+  const products = useMemo(() => usableOnly(allProducts), [allProducts])
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<{ inserted_count: number; skipped_count: number } | null>(null)
   const [timeValue, setTimeValue] = useState<number>(1)

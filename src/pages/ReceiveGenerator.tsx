@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import { useEffectiveAccountId } from '../hooks/useEffectiveAccountId'
 import { useLatestRequest } from '../lib/latestRequest'
+import { PARENT_STATUS, usableOnly } from '../lib/activeMasters'
 
 import { useTranslation } from '@/hooks/useTranslation';
 interface GeneratorConfig {
@@ -82,42 +83,44 @@ export default function ReceiveGenerator() {
       // Load products
       const { data: productsData } = await supabase
         .from('products')
-        .select('id, code, description')
+        .select(`id, code, description, status, ${PARENT_STATUS.products}`)
         .eq('account_id', accountId)
         .order('code')
       if (isStale()) return
 
-      setProducts(productsData || [])
+      // Solo maestros utilizables (activos y con padre activo)
+      setProducts(usableOnly(productsData))
 
       // Load carriers
       const { data: carriersData } = await supabase
         .from('carriers')
-        .select('id, name')
+        .select('id, name, status')
         .eq('account_id', accountId)
         .order('name')
       if (isStale()) return
 
-      setCarriers(carriersData || [])
+      setCarriers(usableOnly(carriersData))
 
       // Load cities
       const { data: citiesData } = await supabase
         .from('cities')
-        .select('id, name')
+        .select(`id, name, status, ${PARENT_STATUS.cities}`)
         .eq('account_id', accountId)
         .order('name')
       if (isStale()) return
 
-      setCities(citiesData || [])
+      setCities(usableOnly(citiesData))
 
       // Load nodes
       const { data: nodesData } = await supabase
         .from('nodes')
-        .select('id, auto_id, city_id')
+        .select(`id, auto_id, city_id, status, ${PARENT_STATUS.nodes}`)
         .eq('account_id', accountId)
         .order('auto_id')
       if (isStale()) return
 
-      setNodes(nodesData || [])
+      const usableNodes = usableOnly(nodesData)
+      setNodes(usableNodes)
 
       // Load panelists with city_id from nodes
       const { data: panelistsData } = await supabase
@@ -132,11 +135,13 @@ export default function ReceiveGenerator() {
           )
         `)
         .eq('account_id', accountId)
+        .eq('status', 'active')
         .order('name')
       if (isStale()) return
 
-      // Transform data to include city_id at root level
-      const panelistsWithCity = panelistsData?.map(p => ({
+      // Transform data to include city_id at root level (solo panelistas activos en nodos utilizables)
+      const usableNodeIds = new Set(usableNodes.map((n: { id: string }) => n.id))
+      const panelistsWithCity = panelistsData?.filter(p => usableNodeIds.has(p.node_id)).map(p => ({
         id: p.id,
         name: p.name,
         panelist_code: p.panelist_code,

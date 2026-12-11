@@ -12,6 +12,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useAccount } from '@/contexts/AccountContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLatestRequest } from '@/lib/latestRequest';
+import { isUsable, usableOnly, withCurrent } from '@/lib/activeMasters';
 import { PanelistHistoryButton } from '@/components/panelists/PanelistHistoryButton'
 
 export function Panelists() {
@@ -82,8 +83,8 @@ export function Panelists() {
     // Construir query base
     let query = supabase
       .from('nodes')
-      .select('*, city:cities(*)')
-      .eq('status', 'active')
+      // Incluye inactivos para poder mantener visible (marcado) el nodo actual al editar; se filtran abajo
+      .select('*, city:cities(*, parent_region:regions(status))')
     
     // Si hay una cuenta seleccionada (superadmin con cuenta específica), filtrar por ella
     if (effectiveAccountId) {
@@ -119,9 +120,12 @@ export function Panelists() {
     
     // Filtrar nodos disponibles (sin panelistas asignados)
     // Si se pasa currentNodeId (edición), incluir ese nodo aunque esté asignado
-    const availableNodes = nodesData.filter(node => 
-      !assignedNodeIds.has(node.id) || (currentNodeId && node.id === currentNodeId)
-    )
+    // Solo nodos utilizables (activos, con ciudad y región activas); el actual se mantiene aunque esté inactivo
+    const availableNodes = nodesData
+      .filter(node =>
+        (isUsable(node) && !assignedNodeIds.has(node.id)) || (currentNodeId && node.id === currentNodeId)
+      )
+      .map(node => ({ ...node, _inactive: !isUsable(node) }))
     
     setNodes(availableNodes as any)
   }
@@ -130,8 +134,8 @@ export function Panelists() {
     const isStale = beginCitiesLoad()
     let query = supabase
       .from('cities')
-      .select('*')
-      .eq('status', 'active')
+      // Incluye inactivas (con estado de la región) para mostrar marcada la ciudad actual al editar
+      .select('*, parent_region:regions(status)')
       .order('name')
     if (effectiveAccountId) {
       query = query.eq('account_id', effectiveAccountId)
@@ -140,6 +144,10 @@ export function Panelists() {
     if (isStale()) return
     if (data) setCities(data)
   }
+
+  // Opciones de ciudad: solo utilizables; en el formulario de edición se conserva la actual (marcada)
+  const activeCities = useMemo(() => usableOnly(cities), [cities])
+  const formCityOpts = withCurrent(cities as any[], editingPanelist?.city_id)
 
   // Filtered panelists
   const filteredPanelists = useMemo(() => {
@@ -516,7 +524,7 @@ export function Panelists() {
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                     >
                       <option value="">{t('common.all_cities')}</option>
-                      {cities.map(city => (
+                      {activeCities.map(city => (
                         <option key={city.id} value={city.id}>{city.name}</option>
                       ))}
                     </select>
@@ -935,8 +943,10 @@ export function Panelists() {
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 >
                   <option value="">{t('panelists.select_city', undefined, '— Select city —')}</option>
-                  {cities.map(city => (
-                    <option key={city.id} value={city.id}>{city.name}</option>
+                  {formCityOpts.options.map(city => (
+                    <option key={city.id} value={city.id}>
+                      {city.name}{formCityOpts.inactiveIds.has(city.id) ? ` (${t('common.inactive')})` : ''}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -970,7 +980,7 @@ export function Panelists() {
                   <option value="">{t('hc.panelists.opt_no_node')}</option>
                   {nodes.map((node: any) => (
                     <option key={node.id} value={node.id}>
-                      {node.auto_id} - {node.city?.name || ''}
+                      {node.auto_id} - {node.city?.name || ''}{node._inactive ? ` (${t('common.inactive')})` : ''}
                     </option>
                   ))}
                 </select>
