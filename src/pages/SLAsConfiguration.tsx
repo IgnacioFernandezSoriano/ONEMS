@@ -9,6 +9,7 @@ import type { SLAWithDetails } from '@/lib/types_slas'
 import { useTranslation } from '@/hooks/useTranslation'
 import { ReadOnlyBadge } from '@/components/common/ReadOnlyBadge'
 import { usePermissions } from '@/contexts/PermissionsContext'
+import { usableOnly } from '@/lib/activeMasters'
 
 export function SLAsConfiguration() {
   const { t } = useTranslation()
@@ -28,6 +29,10 @@ export function SLAsConfiguration() {
     deleteSLA,
     deleteMultiple,
   } = useSLAs()
+  // Desplegables de filtro: solo maestros activos (los nombres de la tabla usan las listas completas)
+  const activePostalCenters = useMemo(() => usableOnly(postalCenters), [postalCenters])
+  const activeCarriers = useMemo(() => usableOnly(carriers), [carriers])
+  const activeProducts = useMemo(() => usableOnly(products), [products])
 
   const [showGenerateModal, setShowGenerateModal] = useState(false)
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -264,7 +269,7 @@ export function SLAsConfiguration() {
                   disabled={filters.sla_type === 'distribution'}
                 >
                   <option value="">{t('common.all')}</option>
-                  {postalCenters.map(pc => (
+                  {activePostalCenters.map(pc => (
                     <option key={pc.id} value={pc.id}>{pc.name}</option>
                   ))}
                 </select>
@@ -284,7 +289,7 @@ export function SLAsConfiguration() {
                     disabled={filters.sla_type === 'operational'}
                   >
                     <option value="">{t('common.all')}</option>
-                    {postalCenters.map(pc => (
+                    {activePostalCenters.map(pc => (
                       <option key={pc.id} value={pc.id}>{pc.name}</option>
                     ))}
                   </select>
@@ -301,7 +306,7 @@ export function SLAsConfiguration() {
                     disabled={filters.sla_type === 'operational'}
                   >
                     <option value="">{t('common.all')}</option>
-                    {postalCenters.map(pc => (
+                    {activePostalCenters.map(pc => (
                       <option key={pc.id} value={pc.id}>{pc.name}</option>
                     ))}
                   </select>
@@ -319,7 +324,7 @@ export function SLAsConfiguration() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
               >
                 <option value="">{t('common.all')}</option>
-                {carriers.map(c => (
+                {activeCarriers.map(c => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
@@ -335,7 +340,7 @@ export function SLAsConfiguration() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
               >
                 <option value="">{t('common.all')}</option>
-                {products.map(p => (
+                {activeProducts.map(p => (
                   <option key={p.id} value={p.id}>{p.code}</option>
                 ))}
               </select>

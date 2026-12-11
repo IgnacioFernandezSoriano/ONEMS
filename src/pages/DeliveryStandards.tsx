@@ -19,6 +19,9 @@ export function DeliveryStandards() {
     carriers,
     products,
     cities,
+    allCarriers,
+    allProducts,
+    allCities,
     loading,
     error,
     createStandard,
@@ -1121,9 +1124,9 @@ export function DeliveryStandards() {
         title={t('hc.delivery_standards.create_title')}
       >
         <DeliveryStandardForm
-          carriers={carriers}
-          products={products}
-          cities={cities}
+          carriers={allCarriers}
+          products={allProducts}
+          cities={allCities}
           onSubmit={handleCreate}
           onCancel={() => setShowCreateModal(false)}
         />
@@ -1141,9 +1144,9 @@ export function DeliveryStandards() {
         {editingStandard && (
           <DeliveryStandardForm
             standard={editingStandard}
-            carriers={carriers}
-            products={products}
-            cities={cities}
+            carriers={allCarriers}
+            products={allProducts}
+            cities={allCities}
             onSubmit={handleEdit}
             onCancel={() => {
               setShowEditModal(false)

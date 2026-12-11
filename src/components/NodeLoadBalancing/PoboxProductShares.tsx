@@ -57,7 +57,10 @@ export function PoboxProductShares({ shares, onSave, locked = false, readOnly = 
             {shares.map((s) => (
               <tr key={s.product_id}>
                 <td className="py-1.5 pe-4">
-                  <div className="font-medium text-gray-900">{s.code}</div>
+                  <div className="font-medium text-gray-900">
+                    {s.code}
+                    {s.inactive && <span className="ms-1 text-xs font-normal text-red-600">({t('common.inactive')})</span>}
+                  </div>
                   {s.description && <div className="text-xs text-gray-500">{s.description}</div>}
                 </td>
                 <td className="py-1.5 pe-4 text-center">

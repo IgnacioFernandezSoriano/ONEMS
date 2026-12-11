@@ -3,6 +3,7 @@ import { X, MapPin, Calendar, FileText } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { usePostalCenters } from '@/hooks/usePostalCenters';
 import { useTranslation } from '@/hooks/useTranslation';
+import { withCurrent } from '@/lib/activeMasters';
 
 interface AssignReaderModalProps {
   readerId: string;
@@ -26,6 +27,8 @@ export function AssignReaderModal({
 }: AssignReaderModalProps) {
   const { t } = useTranslation();
   const { postalCenters } = usePostalCenters();
+  // Solo centros activos; el centro actual se mantiene visible (marcado) aunque esté inactivo
+  const pcOpts = withCurrent(postalCenters, currentCenterId);
   const [formData, setFormData] = useState({
     postal_center_id: currentCenterId || '',
     assigned_at: new Date().toISOString().slice(0, 16),
@@ -104,9 +107,9 @@ export function AssignReaderModal({
               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
             >
               <option value="">{t('readers_management.unassigned')}</option>
-              {postalCenters.map((center) => (
+              {pcOpts.options.map((center) => (
                 <option key={center.id} value={center.id}>
-                  {center.name} ({center.code})
+                  {center.name} ({center.code}){pcOpts.inactiveIds.has(center.id) ? ` (${t('common.inactive')})` : ''}
                 </option>
               ))}
             </select>

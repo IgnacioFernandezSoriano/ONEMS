@@ -3,6 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '@/lib/latestRequest'
 import { scopeToAccount } from '@/lib/accountScope'
+import { PARENT_STATUS, usableOnly } from '@/lib/activeMasters'
 import type {
   GeneratedAllocationPlan,
   GeneratedAllocationPlanDetail,
@@ -196,26 +197,28 @@ export function useAllocationPlans() {
 
       // Fetch products
       const { data: productsData, error: productsError } = await scopeToAccount(
-        supabase.from('products').select('*').eq('status', 'active'),
+        supabase.from('products').select(`*, ${PARENT_STATUS.products}`).eq('status', 'active'),
         effectiveAccountId,
       ).order('description')
       if (isStale()) return
 
       if (productsError) throw productsError
-      setProducts(productsData || [])
+      // Cascada: fuera los productos de un transportista inactivo
+      setProducts(usableOnly(productsData))
 
       // Fetch cities
       const { data: citiesData, error: citiesError } = await scopeToAccount(
-        supabase.from('cities').select('*').eq('status', 'active'),
+        supabase.from('cities').select(`*, ${PARENT_STATUS.cities}`).eq('status', 'active'),
         effectiveAccountId,
       ).order('name')
       if (isStale()) return
 
       if (citiesError) throw citiesError
-      setCities(citiesData || [])
+      // Cascada: fuera las ciudades de una región inactiva
+      setCities(usableOnly(citiesData))
 
       // Fetch regions (only for grouping cities in the generator's city filter)
-      const regionsQuery = supabase.from('regions').select('id, name')
+      const regionsQuery = supabase.from('regions').select('id, name').eq('status', 'active')
       const { data: regionsData, error: regionsError } = await (
         effectiveAccountId ? regionsQuery.eq('account_id', effectiveAccountId) : regionsQuery
       ).order('name')
@@ -227,13 +230,14 @@ export function useAllocationPlans() {
 
       // Fetch nodes
       const { data: nodesData, error: nodesError } = await scopeToAccount(
-        supabase.from('nodes').select('*').eq('status', 'active'),
+        supabase.from('nodes').select(`*, ${PARENT_STATUS.nodes}`).eq('status', 'active'),
         effectiveAccountId,
       ).order('auto_id')
       if (isStale()) return
 
       if (nodesError) throw nodesError
-      setNodes(nodesData || [])
+      // Cascada: fuera los nodos de una ciudad o región inactiva
+      setNodes(usableOnly(nodesData))
 
       // Panelists' nodes
       let panelistsQuery = supabase

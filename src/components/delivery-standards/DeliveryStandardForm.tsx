@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { parseEquivalenceInput } from '@/lib/carrierLink/equivalenceInput'
 import type { DeliveryStandard, Carrier, Product, City } from '@/lib/types'
+import { withCurrent } from '@/lib/activeMasters'
 
 import { useTranslation } from '@/hooks/useTranslation';
 interface DeliveryStandardFormProps {
@@ -14,13 +15,22 @@ interface DeliveryStandardFormProps {
 
 export function DeliveryStandardForm({
   standard,
-  carriers,
-  products,
-  cities,
+  carriers: allCarriers,
+  products: allProducts,
+  cities: allCities,
   onSubmit,
   onCancel,
 }: DeliveryStandardFormProps) {
   const { t } = useTranslation();
+  // Opciones: solo activos, salvo el valor ya guardado del estándar (se muestra marcado "(inactivo)")
+  const carrierOpts = withCurrent(allCarriers, standard?.carrier_id)
+  const productOpts = withCurrent(allProducts, standard?.product_id)
+  const cityOpts = withCurrent(allCities, [standard?.origin_city_id, standard?.destination_city_id])
+  const carriers = carrierOpts.options
+  const products = productOpts.options
+  const cities = cityOpts.options
+  const inactiveIds = new Set([...carrierOpts.inactiveIds, ...productOpts.inactiveIds, ...cityOpts.inactiveIds])
+  const mark = (id: string) => (inactiveIds.has(id) ? ` (${t('common.inactive')})` : '')
   const [formData, setFormData] = useState({
     carrier_id: standard?.carrier_id || '',
     product_id: standard?.product_id || '',
@@ -108,7 +118,7 @@ export function DeliveryStandardForm({
             <option value="">{t('hc.delivery_standard_form.select_carrier')}</option>
             {carriers.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.name} ({c.code})
+                {c.name} ({c.code}){mark(c.id)}
               </option>
             ))}
           </select>
@@ -126,7 +136,7 @@ export function DeliveryStandardForm({
             <option value="">{t('hc.delivery_standard_form.select_product')}</option>
             {availableProducts.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.description} ({p.code})
+                {p.description} ({p.code}){mark(p.id)}
               </option>
             ))}
           </select>
@@ -149,7 +159,7 @@ export function DeliveryStandardForm({
             <option value="">{t('hc.delivery_standard_form.select_origin')}</option>
             {cities.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.name} ({c.code})
+                {c.name} ({c.code}){mark(c.id)}
                 {c.classification && ` - ${t('hc.delivery_standard_form.type_value', { value: c.classification })}`}
               </option>
             ))}
@@ -170,7 +180,7 @@ export function DeliveryStandardForm({
               .filter((c) => c.id !== formData.origin_city_id)
               .map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} ({c.code})
+                  {c.name} ({c.code}){mark(c.id)}
                   {c.classification && ` - ${t('hc.delivery_standard_form.type_value', { value: c.classification })}`}
                 </option>
               ))}
