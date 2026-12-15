@@ -113,14 +113,14 @@ export function ProductAnalysisTable({
       'Tracking Number',
       'Origin',
       'Destination',
-      'Carrier',
+      'Operator',
       'Product',
-      'Sent At',
-      'Delivered At',
+      'Posted At',
+      'Received At',
       'Unit',
       'Business Time',
       'Standard Time',
-      'J+K Actual',
+      'Achieved D+n',
       'On Time',
       'Status'
     ];

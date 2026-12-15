@@ -351,7 +351,7 @@
             <span class="m-sbtn">Analyser le cas</span><span class="pin">1</span>
             <div class="m-note" style="margin-top:10px">
               <div class="m-muted"><b>PROBLÈME</b></div>
-              <div>Grace Wanjiru (Nairobi) a enregistré la réception de l&rsquo;étiquette 00012345, mais cet envoi était destiné à Mombasa.</div>
+              <div>Grace Wanjiru (Nairobi) a enregistré la réception de l&rsquo;étiquette 00012345, mais cet envoi-test était destiné à Mombasa.</div>
               <div class="m-muted" style="margin-top:6px"><b>CAUSE</b></div>
               <div>L&rsquo;enveloppe est arrivée à Nairobi au lieu de Mombasa. L&rsquo;étiquette est bien identifiée à l&rsquo;origine et à la destination.</div>
               <div class="m-muted" style="margin-top:6px"><b>SOLUTION</b></div>
@@ -375,7 +375,7 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Rubrique</th><th>Ce qu&rsquo;elle raconte</th></tr></thead>
         <tbody>
-          <tr><td>Plan</td><td>Ce qui était prévu pour l&rsquo;envoi.</td></tr>
+          <tr><td>Plan</td><td>Ce qui était prévu pour l&rsquo;envoi-test.</td></tr>
           <tr><td>Ce qui s&rsquo;est passé</td><td>Ce qui s&rsquo;est réellement produit.</td></tr>
           <tr><td>Comparaison</td><td>En quoi le plan et la réalité diffèrent.</td></tr>
           <tr><td>Causes</td><td>Chaque cause avec sa probabilité&nbsp;: <em>cause probable (probabilité&nbsp;: Élevée / Moyenne / Faible)</em> et la preuve sur laquelle elle s&rsquo;appuie.</td></tr>
@@ -525,7 +525,7 @@
 
     <section id="bot-r4">
       <h2>Correction R4&nbsp;: rediriger et enregistrer la réception</h2>
-      <p>Elle repose sur une règle&nbsp;: <strong>une étiquette bien identifiée à l&rsquo;origine et à la destination n&rsquo;est jamais perdue</strong>. Si un panéliste a enregistré une étiquette qui n&rsquo;était pas pour lui (celle d&rsquo;un envoi vers une autre ville) et que la ligne du plan est identifiée sans aucun doute, le bot propose le bouton <strong>✅ Appliquer</strong> sur la fiche.</p>
+      <p>Elle repose sur une règle&nbsp;: <strong>une étiquette bien identifiée à l&rsquo;origine et à la destination n&rsquo;est jamais perdue</strong>. Si un panéliste a enregistré une étiquette qui n&rsquo;était pas pour lui (celle d&rsquo;un envoi-test vers une autre ville) et que la ligne du plan est identifiée sans aucun doute, le bot propose le bouton <strong>✅ Appliquer</strong> sur la fiche.</p>
       <p>Si R4 n&rsquo;est pas possible dans ce cas, le bouton <strong>n&rsquo;apparaît pas</strong>. Elle ne s&rsquo;applique que depuis Telegram&nbsp;; pas dans ONEMS.</p>
       <div class="two">
         <ol class="steps">
@@ -594,7 +594,7 @@
         <tbody>
           <tr><td>E-mail du Panelist Manager</td><td>Gère les panélistes&nbsp;: reçoit les alertes d&rsquo;incidents, d&rsquo;absences et du bot.</td></tr>
           <tr><td>E-mail de l&rsquo;Account Manager</td><td>Chef de projet de ce compte. Reçoit les rapports d&rsquo;opération.</td></tr>
-          <tr><td>E-mail de l&rsquo;Allocation Plan Manager</td><td>Responsable du plan d&rsquo;allocation de ce compte&nbsp;; utilise le bot d&rsquo;analyse des cas.</td></tr>
+          <tr><td>E-mail de l&rsquo;Allocation Plan Manager</td><td>Responsable du plan de dépôt de ce compte&nbsp;; utilise le bot d&rsquo;analyse des cas.</td></tr>
         </tbody>
       </table></div>
       <ol class="steps">
@@ -617,7 +617,7 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Qui</th><th>Ce qu&rsquo;il reçoit</th></tr></thead>
         <tbody>
-          <tr><td>Panéliste qui a <strong>enregistré</strong> la réception (récepteur)</td><td>Très court&nbsp;: la cause, des remerciements et que <strong>«&nbsp;nous nous en occupons&nbsp;»</strong>. On ne lui demande jamais de garder ni de renvoyer l&rsquo;enveloppe.</td></tr>
+          <tr><td>Panéliste qui a <strong>enregistré</strong> la réception (destinataire)</td><td>Très court&nbsp;: la cause, des remerciements et que <strong>«&nbsp;nous nous en occupons&nbsp;»</strong>. On ne lui demande jamais de garder ni de renvoyer l&rsquo;enveloppe.</td></tr>
           <tr><td>Expéditeur</td><td>Pour l&rsquo;instant, il <strong>ne reçoit pas de message automatique</strong>. Le responsable des panélistes s&rsquo;en occupe, avec le rapport du panéliste.</td></tr>
           <tr><td>Destinataire</td><td>On ne lui écrit pas, sauf s&rsquo;il doit faire quelque chose.</td></tr>
         </tbody>

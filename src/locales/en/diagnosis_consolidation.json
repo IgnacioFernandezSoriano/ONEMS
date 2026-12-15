@@ -29,7 +29,7 @@
         "missing_entry": "Missing Entry",
         "exit_before_entry": "Exit Before Entry",
         "sla_violation": "SLA Violation",
-        "stuck_sample": "Stuck Sample",
+        "stuck_sample": "Stuck Test Item",
         "missroute": "Missroute",
         "duplicate_event": "Duplicate Event",
         "invalid_sequence": "Invalid Sequence"

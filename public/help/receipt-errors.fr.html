@@ -312,7 +312,7 @@
       <div class="grid">
         <div class="card"><h4>Aucun échec ne se perd</h4><p>Chaque réception avec un problème ouvre un <strong>cas</strong>&nbsp;: qui l&rsquo;a déclarée, quelle étiquette il a saisie, le motif et comment il s&rsquo;est terminé.</p></div>
         <div class="card"><h4>ONEMS corrige ce qui est sûr</h4><p>Un chiffre mal saisi ou une réception à un autre point de la même ville se corrigent seuls, avec la <strong>date de la première tentative</strong>.</p></div>
-        <div class="card"><h4>Ce qui ne vaut pas se compense</h4><p>Si la réception ne sert pas à la mesure, l&rsquo;envoi est annulé et passe en <strong>compensation</strong>&nbsp;: l&rsquo;équilibrage le reprogramme.</p></div>
+        <div class="card"><h4>Ce qui ne vaut pas se compense</h4><p>Si la réception ne sert pas à la mesure, l&rsquo;envoi-test est annulé et passe en <strong>compensation</strong>&nbsp;: l&rsquo;équilibrage le reprogramme.</p></div>
         <div class="card"><h4>Vous décidez du reste</h4><p>Les cas douteux attendent dans <strong>Décisions en attente</strong>, avec les boutons <em>Corriger</em> et <em>Compenser / Écarter</em>.</p></div>
       </div>
     </section>
@@ -322,7 +322,7 @@
       <div class="flow">
         <div class="node"><span class="tag">1 &middot; Telegram</span><b>Le panéliste déclare</b>Il envoie la photo ou le numéro de l&rsquo;étiquette du colis reçu.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Cherche l&rsquo;envoi</b>Si tout concorde, la réception est enregistrée et aucun cas n&rsquo;est ouvert.</div>
+        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Cherche l&rsquo;envoi-test</b>Si tout concorde, la réception est enregistrée et aucun cas n&rsquo;est ouvert.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">3 &middot; ONEMS</span><b>Classe le problème</b>Il corrige, compense, informe ou laisse le cas en attente.</div>
         <div class="arrow">&rarr;</div>
@@ -381,14 +381,14 @@
             <thead><tr><th>Date</th><th>Panéliste</th><th>Étiquette</th><th>Motif &#9432;</th><th>Statut</th><th>Tentatives</th><th>Responsable</th><th></th></tr></thead>
             <tbody>
               <tr><td>2026-11-03 10:42</td><td>Grace Wanjiru</td><td><code>00010813</code></td><td>Étiquette introuvable</td><td>En attente</td><td>2</td><td>-</td><td><span class="m-link">Corriger</span> &nbsp;<span class="m-muted">Compenser / Écarter</span></td></tr>
-              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Étiquette d&rsquo;un envoi pour une autre ville</td><td>À décider</td><td>1</td><td>-</td><td><span class="m-link">Corriger</span> &nbsp;<span class="m-muted">Compenser / Écarter</span></td></tr>
+              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Étiquette d&rsquo;un envoi-test pour une autre ville</td><td>À décider</td><td>1</td><td>-</td><td><span class="m-link">Corriger</span> &nbsp;<span class="m-muted">Compenser / Écarter</span></td></tr>
             </tbody>
           </table></div>
           <div class="m-h3" style="font-size:13px;margin-top:14px">Panélistes récidivistes (30 derniers jours)<span class="pin">4</span></div>
           <div class="m-card"><table>
             <thead><tr><th>Panéliste</th><th class="num">Échecs 7 jours</th><th class="num">Échecs 30 jours</th><th>Motif principal</th><th>Dernier avis</th><th></th></tr></thead>
             <tbody>
-              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Pas encore envoyée, annulée</td><td>2026-11-03</td><td><span class="m-link">Envoyer un avis</span></td></tr>
+              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Pas encore déposée, annulée</td><td>2026-11-03</td><td><span class="m-link">Envoyer un avis</span></td></tr>
               <tr><td>Mary Achieng</td><td class="num">1</td><td class="num">2</td><td>Boîte postale non consultée</td><td>Jamais</td><td><span class="m-link">Envoyer un avis</span></td></tr>
             </tbody>
           </table></div>
@@ -418,12 +418,12 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Statut</th><th>Signification</th><th>Faut-il agir&nbsp;?</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-yellow">En attente</span></td><td>L&rsquo;étiquette n&rsquo;est pas encore trouvée. ONEMS continue de chercher pendant quelques jours.</td><td>Vous pouvez attendre, ou corriger si vous savez déjà de quel envoi il s&rsquo;agit.</td></tr>
+          <tr><td><span class="badge b-yellow">En attente</span></td><td>L&rsquo;étiquette n&rsquo;est pas encore trouvée. ONEMS continue de chercher pendant quelques jours.</td><td>Vous pouvez attendre, ou corriger si vous savez déjà de quel envoi-test il s&rsquo;agit.</td></tr>
           <tr><td><span class="badge b-red">À décider</span></td><td>ONEMS ne peut pas savoir avec certitude ce qui s&rsquo;est passé.</td><td><strong>Oui</strong>&nbsp;: corriger ou clôturer.</td></tr>
-          <tr><td><span class="badge b-blue">Corrigé</span></td><td>La réception a été enregistrée sur le bon envoi, avec la date de la première tentative.</td><td>Non.</td></tr>
-          <tr><td><span class="badge b-purple">Compensé</span></td><td>La réception ne sert pas à la mesure&nbsp;: l&rsquo;envoi a été annulé et passe en compensation.</td><td>Non. L&rsquo;équilibrage le reprogramme.</td></tr>
-          <tr><td><span class="badge b-gray">Informatif</span></td><td>Sert uniquement de trace (déjà reçue, envoi annulé auparavant, texte qui n&rsquo;est pas une étiquette).</td><td>Non.</td></tr>
-          <tr><td><span class="badge b-gray">Écarté</span></td><td>Vous l&rsquo;avez clôturé sans correction et il n&rsquo;y avait pas d&rsquo;envoi à compenser.</td><td>Non.</td></tr>
+          <tr><td><span class="badge b-blue">Corrigé</span></td><td>La réception a été enregistrée sur le bon envoi-test, avec la date de la première tentative.</td><td>Non.</td></tr>
+          <tr><td><span class="badge b-purple">Compensé</span></td><td>La réception ne sert pas à la mesure&nbsp;: l&rsquo;envoi-test a été annulé et passe en compensation.</td><td>Non. L&rsquo;équilibrage le reprogramme.</td></tr>
+          <tr><td><span class="badge b-gray">Informatif</span></td><td>Sert uniquement de trace (déjà reçue, envoi-test annulé auparavant, texte qui n&rsquo;est pas une étiquette).</td><td>Non.</td></tr>
+          <tr><td><span class="badge b-gray">Écarté</span></td><td>Vous l&rsquo;avez clôturé sans correction et il n&rsquo;y avait pas d&rsquo;envoi-test à compenser.</td><td>Non.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -434,18 +434,18 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Motif</th><th>Statut</th><th>Ce qui s&rsquo;est passé</th><th>Responsable</th><th>Ce que vous faites</th></tr></thead>
         <tbody>
-          <tr><td>Étiquette introuvable</td><td><span class="badge b-yellow">En attente</span></td><td>Aucun envoi portant cette étiquette n&rsquo;est en route vers ce panéliste. Si l&rsquo;expéditeur le déclare plus tard, la réception s&rsquo;enregistre toute seule.</td><td>-</td><td>Attendre. Si elle n&rsquo;apparaît pas, vérifier l&rsquo;étiquette avec le panéliste puis <em>Corriger</em>.</td></tr>
-          <tr><td>Faute de frappe ambiguë</td><td><span class="badge b-red">À décider</span></td><td>L&rsquo;étiquette ressemble à plusieurs envois que le panéliste doit recevoir.</td><td>-</td><td><em>Corriger</em> en choisissant le bon envoi.</td></tr>
-          <tr><td>Étiquette d&rsquo;un envoi pour une autre ville</td><td><span class="badge b-red">À décider</span></td><td>L&rsquo;étiquette existe, mais elle appartient à un envoi vers une autre ville. L&rsquo;envoi <strong>n&rsquo;est pas modifié</strong>&nbsp;: il peut s&rsquo;agir d&rsquo;une faute de frappe qui coïncide avec un envoi sain.</td><td>-</td><td>Interroger le panéliste. S&rsquo;il s&rsquo;est trompé, <em>Corriger</em>&nbsp;; si le colis est vraiment arrivé dans une autre ville, clôturer.</td></tr>
+          <tr><td>Étiquette introuvable</td><td><span class="badge b-yellow">En attente</span></td><td>Aucun envoi-test portant cette étiquette n&rsquo;est en route vers ce panéliste. Si l&rsquo;expéditeur le déclare plus tard, la réception s&rsquo;enregistre toute seule.</td><td>-</td><td>Attendre. Si elle n&rsquo;apparaît pas, vérifier l&rsquo;étiquette avec le panéliste puis <em>Corriger</em>.</td></tr>
+          <tr><td>Faute de frappe ambiguë</td><td><span class="badge b-red">À décider</span></td><td>L&rsquo;étiquette ressemble à plusieurs envois-test que le panéliste doit recevoir.</td><td>-</td><td><em>Corriger</em> en choisissant le bon envoi-test.</td></tr>
+          <tr><td>Étiquette d&rsquo;un envoi-test pour une autre ville</td><td><span class="badge b-red">À décider</span></td><td>L&rsquo;étiquette existe, mais elle appartient à un envoi-test vers une autre ville. L&rsquo;envoi-test <strong>n&rsquo;est pas modifié</strong>&nbsp;: il peut s&rsquo;agir d&rsquo;une faute de frappe qui coïncide avec un envoi-test sain.</td><td>-</td><td>Interroger le panéliste. S&rsquo;il s&rsquo;est trompé, <em>Corriger</em>&nbsp;; si le colis est vraiment arrivé dans une autre ville, clôturer.</td></tr>
           <tr><td>Utilisateur Telegram non enregistré comme panéliste</td><td><span class="badge b-red">À décider</span></td><td>La personne qui a écrit n&rsquo;est liée à aucun panéliste.</td><td>-</td><td>Il ne peut qu&rsquo;être clôturé. Vérifiez la fiche s&rsquo;il s&rsquo;agit d&rsquo;un vrai panéliste.</td></tr>
           <tr><td>Aucun nœud</td><td><span class="badge b-red">À décider</span></td><td>Le panéliste n&rsquo;a aucun point attribué.</td><td>-</td><td>Lui attribuer un point dans sa fiche et clôturer le cas.</td></tr>
-          <tr><td>Faute de frappe corrigée</td><td><span class="badge b-blue">Corrigé</span></td><td>Il y avait un seul envoi avec une étiquette presque identique (un chiffre différent ou deux chiffres inversés). ONEMS l&rsquo;a corrigée.</td><td>Expéditeur</td><td>Rien.</td></tr>
-          <tr><td>Même ville, autre nœud</td><td><span class="badge b-blue">Corrigé</span></td><td>L&rsquo;envoi allait à un autre point de la même ville. Il est enregistré au nom de la personne qui l&rsquo;a reçu et la destination est mise à jour.</td><td>Expéditeur</td><td>Rien.</td></tr>
-          <tr><td>Boîte postale non consultée</td><td><span class="badge b-purple">Compensé</span></td><td>Lettre de boîte postale et le panéliste n&rsquo;a déclaré aucun envoi le jour ouvrable précédent&nbsp;: on ne sait pas quand elle est arrivée.</td><td>Destinataire</td><td>Rien. Si cela se répète, envoyez-lui un avis.</td></tr>
+          <tr><td>Faute de frappe corrigée</td><td><span class="badge b-blue">Corrigé</span></td><td>Il y avait un seul envoi-test avec une étiquette presque identique (un chiffre différent ou deux chiffres inversés). ONEMS l&rsquo;a corrigée.</td><td>Expéditeur</td><td>Rien.</td></tr>
+          <tr><td>Même ville, autre nœud</td><td><span class="badge b-blue">Corrigé</span></td><td>L&rsquo;envoi-test allait à un autre point de la même ville. Il est enregistré au nom de la personne qui l&rsquo;a reçu et la destination est mise à jour.</td><td>Expéditeur</td><td>Rien.</td></tr>
+          <tr><td>Boîte postale non consultée</td><td><span class="badge b-purple">Compensé</span></td><td>Lettre de boîte postale et le panéliste n&rsquo;a déclaré aucun dépôt le jour ouvrable précédent&nbsp;: on ne sait pas quand elle est arrivée.</td><td>Destinataire</td><td>Rien. Si cela se répète, envoyez-lui un avis.</td></tr>
           <tr><td>Boîte postale non consultée (indisponibilité déclarée)</td><td><span class="badge b-purple">Compensé</span></td><td>Pareil, mais la veille le panéliste était déclaré indisponible.</td><td>-</td><td>Rien. Ce n&rsquo;est pas la faute du panéliste.</td></tr>
-          <tr><td>Pas encore envoyée, annulée</td><td><span class="badge b-purple">Compensé</span></td><td>Le colis est arrivé mais l&rsquo;expéditeur ne l&rsquo;a jamais déclaré comme envoyé&nbsp;: la date de départ manque.</td><td>Expéditeur</td><td>Rien. Si cela se répète, envoyez un avis à l&rsquo;expéditeur.</td></tr>
+          <tr><td>Pas encore déposée, annulée</td><td><span class="badge b-purple">Compensé</span></td><td>Le colis est arrivé mais l&rsquo;expéditeur ne l&rsquo;a jamais déclaré comme déposé&nbsp;: la date de dépôt manque.</td><td>Expéditeur</td><td>Rien. Si cela se répète, envoyez un avis à l&rsquo;expéditeur.</td></tr>
           <tr><td>Déjà reçue</td><td><span class="badge b-gray">Informatif</span></td><td>Cette étiquette était déjà enregistrée comme reçue.</td><td>-</td><td>Rien.</td></tr>
-          <tr><td>Bloquée</td><td><span class="badge b-gray">Informatif</span></td><td>L&rsquo;envoi était déjà annulé (par exemple, passé en compensation ou avec un incident ouvert).</td><td>-</td><td>Rien.</td></tr>
+          <tr><td>Bloquée</td><td><span class="badge b-gray">Informatif</span></td><td>L&rsquo;envoi-test était déjà annulé (par exemple, passé en compensation ou avec un incident ouvert).</td><td>-</td><td>Rien.</td></tr>
           <tr><td>Format invalide</td><td><span class="badge b-gray">Informatif</span></td><td>Ce qui a été saisi n&rsquo;a pas la forme d&rsquo;une étiquette (texte libre ou code incomplet). Le bot demande de le répéter.</td><td>-</td><td>Rien.</td></tr>
           <tr><td>Mauvaise ville, annulée</td><td><span class="badge b-purple">Compensé</span></td><td>Uniquement pour d&rsquo;anciens cas. ONEMS ne produit plus ce motif.</td><td>Expéditeur</td><td>Rien.</td></tr>
         </tbody>
@@ -455,13 +455,13 @@
 
     <section id="fix">
       <h2>Corriger un cas</h2>
-      <p>Utilisez-le quand vous savez quel envoi le panéliste a réellement reçu.</p>
+      <p>Utilisez-le quand vous savez quel envoi-test le panéliste a réellement reçu.</p>
       <div class="app">
         <div class="app-bar"><i></i><i></i><i></i><span>ONEMS &rsaquo; Réceptions &rsaquo; Corriger</span></div>
         <div class="app-body">
           <div class="m-box" style="max-width:560px;margin:0">
-            <div class="m-h3">Corriger le cas : choisissez le bon envoi</div>
-            <p class="m-muted">Le panéliste a déclaré l&rsquo;étiquette 00010813. Choisissez l&rsquo;envoi expédié vers sa ville qui correspond.</p>
+            <div class="m-h3">Corriger le cas : choisissez le bon envoi-test</div>
+            <p class="m-muted">Le panéliste a déclaré l&rsquo;étiquette 00010813. Choisissez l&rsquo;envoi-test déposé vers sa ville qui correspond.</p>
             <table>
               <thead><tr><th></th><th>Étiquette</th><th>Panéliste d&rsquo;origine</th><th>Date</th></tr></thead>
               <tbody>
@@ -469,15 +469,15 @@
                 <tr style="background:var(--b50)"><td>&#9673;</td><td><code>00010815</code></td><td>Manasseh Ouma</td><td>2026-11-02</td></tr>
               </tbody>
             </table>
-            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Annuler</span><span class="m-pbtn">Corriger avec cet envoi</span></div>
+            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Annuler</span><span class="m-pbtn">Corriger avec cet envoi-test</span></div>
           </div>
         </div>
       </div>
       <ol class="steps">
         <li>Dans <em>Décisions en attente</em>, appuyez sur <strong>Corriger</strong> pour le cas.</li>
-        <li>ONEMS liste les envois <strong>expédiés</strong> vers la ville du panéliste qui n&rsquo;ont pas encore été reçus, avec leur étiquette, le panéliste d&rsquo;origine et la date. S&rsquo;il n&rsquo;y en a aucun, il l&rsquo;indique&nbsp;: <em>Aucun envoi expédié vers la ville de ce panéliste.</em></li>
+        <li>ONEMS liste les envois-test <strong>déposés</strong> vers la ville du panéliste qui n&rsquo;ont pas encore été reçus, avec leur étiquette, le panéliste d&rsquo;origine et la date. S&rsquo;il n&rsquo;y en a aucun, il l&rsquo;indique&nbsp;: <em>Aucun envoi-test déposé vers la ville de ce panéliste.</em></li>
         <li>En cas de doute, demandez au panéliste qui lui a envoyé le colis&nbsp;: les panélistes reconnaissent l&rsquo;expéditeur, pas le produit.</li>
-        <li>Cochez le bon envoi et appuyez sur <strong>Corriger avec cet envoi</strong>.</li>
+        <li>Cochez le bon envoi-test et appuyez sur <strong>Corriger avec cet envoi-test</strong>.</li>
       </ol>
       <div class="callout ok"><strong>Ensuite&nbsp;:</strong> le cas passe à <span class="badge b-blue">Corrigé</span>, la réception garde la date de la première tentative et ONEMS enregistre qui l&rsquo;a corrigé et quand. La règle de la boîte postale s&rsquo;applique malgré tout&nbsp;: si elle n&rsquo;est pas respectée, le cas finit <span class="badge b-purple">Compensé</span>.</div>
       <div class="callout warn">Les cas <em>Utilisateur Telegram non enregistré comme panéliste</em> et <em>Aucun nœud</em> n&rsquo;ont pas de bouton <strong>Corriger</strong>&nbsp;: sans panéliste ou sans point, il n&rsquo;y a pas de ville où chercher. Ils ne peuvent qu&rsquo;être clôturés.</div>
@@ -488,10 +488,10 @@
       <p>Utilisez-le quand la réception ne peut pas être validée.</p>
       <ol class="steps">
         <li>Appuyez sur <strong>Compenser / Écarter</strong> pour le cas.</li>
-        <li>Lisez l&rsquo;avertissement&nbsp;: si le cas a un envoi associé et pas encore reçu, cet envoi sera annulé et passera en compensation&nbsp;; s&rsquo;il n&rsquo;a pas d&rsquo;envoi, le cas est simplement écarté.</li>
+        <li>Lisez l&rsquo;avertissement&nbsp;: si le cas a un envoi-test associé et pas encore reçu, cet envoi-test sera annulé et passera en compensation&nbsp;; s&rsquo;il n&rsquo;a pas d&rsquo;envoi-test, le cas est simplement écarté.</li>
         <li>Saisissez une <strong>note</strong> si vous souhaitez consigner le motif (facultative) et appuyez sur <strong>Clôturer le cas</strong>.</li>
       </ol>
-      <div class="callout ok"><strong>Ensuite&nbsp;:</strong> le cas devient <span class="badge b-purple">Compensé</span> ou <span class="badge b-gray">Écarté</span>, quitte <em>Décisions en attente</em> et le badge du menu diminue. Un envoi compensé est reprogrammé lors du prochain équilibrage. Cette action ne peut pas être annulée depuis l&rsquo;écran.</div>
+      <div class="callout ok"><strong>Ensuite&nbsp;:</strong> le cas devient <span class="badge b-purple">Compensé</span> ou <span class="badge b-gray">Écarté</span>, quitte <em>Décisions en attente</em> et le badge du menu diminue. Un envoi-test compensé est reprogrammé lors du prochain équilibrage. Cette action ne peut pas être annulée depuis l&rsquo;écran.</div>
     </section>
 
     <section id="reminders">
@@ -501,7 +501,7 @@
         <li>Au maximum <strong>un rappel par jour</strong> par panéliste et par motif.</li>
         <li>Uniquement entre <strong>08:00 et 20:00</strong>, heure locale du compte. En dehors de cette plage, il attend 08:00.</li>
         <li>À partir du <strong>troisième échec en 7 jours</strong>, le message indique que son responsable est informé.</li>
-        <li>Il n&rsquo;est pas envoyé si le panéliste avait déclaré une indisponibilité, ni dans les cas sans responsable (par exemple, <em>Étiquette d&rsquo;un envoi pour une autre ville</em>).</li>
+        <li>Il n&rsquo;est pas envoyé si le panéliste avait déclaré une indisponibilité, ni dans les cas sans responsable (par exemple, <em>Étiquette d&rsquo;un envoi-test pour une autre ville</em>).</li>
       </ul>
     </section>
 
@@ -520,7 +520,7 @@
       <p>Pour une erreur que beaucoup commettent, mieux vaut cela qu&rsquo;un avis à chacun.</p>
       <ol class="steps">
         <li>Appuyez sur <span class="btn primary">Message à tous les panélistes</span> dans la barre supérieure.</li>
-        <li>Choisissez un <strong>Modèle</strong>&nbsp;: <em>Leçon : consulter la boîte postale chaque jour</em>, <em>Réception annulée : pas de visite la veille</em>, <em>Expéditeur : envoi non déclaré dans le bot</em>, <em>Expéditeur : étiquette déclarée différente de celle de l&rsquo;enveloppe</em> ou <em>Expéditeur : lettre arrivée dans une autre ville</em>. Modifiez le texte si nécessaire.</li>
+        <li>Choisissez un <strong>Modèle</strong>&nbsp;: <em>Leçon : consulter la boîte postale chaque jour</em>, <em>Réception annulée : pas de visite la veille</em>, <em>Expéditeur : envoi-test non déclaré dans le bot</em>, <em>Expéditeur : étiquette déclarée différente de celle de l&rsquo;enveloppe</em> ou <em>Expéditeur : lettre arrivée dans une autre ville</em>. Modifiez le texte si nécessaire.</li>
         <li>Vérifiez les <em>Destinataires</em>&nbsp;: les panélistes actifs du compte avec Telegram.</li>
         <li>Appuyez sur <strong>Confirmer : envoyer à N panélistes</strong>.</li>
       </ol>
@@ -543,7 +543,7 @@
         <div>
           <h3 style="margin-top:8px">Bon à savoir</h3>
           <ul>
-            <li>La réponse dépend du motif&nbsp;: étiquette introuvable, déjà reçue, envoi non déclaré par l&rsquo;expéditeur, boîte postale non consultée, etc.</li>
+            <li>La réponse dépend du motif&nbsp;: étiquette introuvable, déjà reçue, envoi-test non déclaré par l&rsquo;expéditeur, boîte postale non consultée, etc.</li>
             <li>Si ONEMS corrige une faute de frappe, le panéliste voit sa réception confirmée normalement.</li>
             <li>Si la règle de la boîte postale annule la réception, le bot ne dit <strong>pas</strong> «&nbsp;reçu&nbsp;».</li>
           </ul>
@@ -554,7 +554,7 @@
 
     <section id="unreadable">
       <h2>Étiquette illisible</h2>
-      <p>Si le panéliste n&rsquo;arrive pas à lire l&rsquo;étiquette, il la signale avec <strong>Signaler un incident</strong> (<em>Étiquette / reçu illisible</em>). Le bot lui montre les colis qu&rsquo;il a en route, <strong>les plus récents d&rsquo;abord</strong>, avec <strong>l&rsquo;expéditeur, sa ville et la date d&rsquo;envoi</strong>, pour qu&rsquo;il reconnaisse le sien.</p>
+      <p>Si le panéliste n&rsquo;arrive pas à lire l&rsquo;étiquette, il la signale avec <strong>Signaler un incident</strong> (<em>Étiquette / reçu illisible</em>). Le bot lui montre les colis qu&rsquo;il a en route, <strong>les plus récents d&rsquo;abord</strong>, avec <strong>l&rsquo;expéditeur, sa ville et la date de dépôt</strong>, pour qu&rsquo;il reconnaisse le sien.</p>
       <div class="two">
         <div class="tg" aria-label="Exemple : choisir le colis dans la liste">
           <div class="tg-head"><span class="tg-back">&larr;</span><span class="tg-av">ONE</span><span class="tg-name"><b>ONE bot</b><small>bot</small></span></div>
@@ -572,7 +572,7 @@
             <li><strong>Il appuie sur «&nbsp;Aucun&nbsp;»&nbsp;:</strong> le bot lui demande d&rsquo;en parler à son responsable&nbsp;; l&rsquo;incident reste ouvert pour vous dans <em>Incidents signalés</em>.</li>
             <li><strong>La liste a expiré&nbsp;:</strong> le bot lui demande de recommencer.</li>
           </ul>
-          <div class="callout info"><strong>Photo de l&rsquo;étiquette après deux tentatives.</strong> Si un panéliste saisit une étiquette inexistante <strong>deux fois en 30 minutes</strong>, le bot lui demande une photo de l&rsquo;étiquette. ONEMS ouvre (ou réutilise) un incident <em>Étiquette / reçu illisible</em> dans <strong>Incidents signalés</strong> avec l&rsquo;étiquette saisie, et la photo arrive dans la conversation de cet incident. Avec la photo, vous pouvez trouver le bon envoi et corriger le cas dans Réceptions.</div>
+          <div class="callout info"><strong>Photo de l&rsquo;étiquette après deux tentatives.</strong> Si un panéliste saisit une étiquette inexistante <strong>deux fois en 30 minutes</strong>, le bot lui demande une photo de l&rsquo;étiquette. ONEMS ouvre (ou réutilise) un incident <em>Étiquette / reçu illisible</em> dans <strong>Incidents signalés</strong> avec l&rsquo;étiquette saisie, et la photo arrive dans la conversation de cet incident. Avec la photo, vous pouvez trouver le bon envoi-test et corriger le cas dans Réceptions.</div>
         </div>
       </div>
       <p class="cap">Les messages du bot peuvent légèrement changer.</p>
@@ -583,11 +583,11 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Règle</th><th>Ce que fait ONEMS</th></tr></thead>
         <tbody>
-          <tr><td>Étiquette introuvable</td><td>La recherche est relancée <strong>toutes les 30 minutes pendant 5 jours ouvrables</strong>, y compris la recherche de fautes de frappe. Seuls les envois déclarés avant la première tentative sont valables. Si elle apparaît, le cas se corrige tout seul&nbsp;; sinon, il passe à <span class="badge b-red">À décider</span>.</td></tr>
-          <tr><td>Faute de frappe</td><td>Elle n&rsquo;est corrigée que s&rsquo;il y a <strong>un seul</strong> envoi expédié vers la ville du panéliste dont l&rsquo;étiquette diffère d&rsquo;un chiffre ou de deux chiffres adjacents inversés. S&rsquo;il y en a plusieurs, c&rsquo;est vous qui décidez.</td></tr>
-          <tr><td>Boîte postale</td><td>Une lettre de boîte postale n&rsquo;est valable que si le panéliste a déclaré un envoi le jour ouvrable précédent (signe qu&rsquo;il a consulté la boîte). Sinon, elle est annulée et compensée.</td></tr>
-          <tr><td>Colis non reçu</td><td>Si un envoi n&rsquo;est pas reçu dans les <strong>15 jours</strong> suivant son départ, il est annulé et vous recevez un e-mail. S&rsquo;il arrive ensuite et que le panéliste le déclare, l&rsquo;envoi est réactivé et la réception est valable avec la date de la tentative.</td></tr>
-          <tr><td>Autre ville</td><td>Un envoi n&rsquo;est jamais réaffecté à une autre ville&nbsp;: cela changerait la route mesurée. C&rsquo;est pourquoi ce cas est décidé par vous.</td></tr>
+          <tr><td>Étiquette introuvable</td><td>La recherche est relancée <strong>toutes les 30 minutes pendant 5 jours ouvrables</strong>, y compris la recherche de fautes de frappe. Seuls les envois-test déclarés avant la première tentative sont valables. Si elle apparaît, le cas se corrige tout seul&nbsp;; sinon, il passe à <span class="badge b-red">À décider</span>.</td></tr>
+          <tr><td>Faute de frappe</td><td>Elle n&rsquo;est corrigée que s&rsquo;il y a <strong>un seul</strong> envoi-test déposé vers la ville du panéliste dont l&rsquo;étiquette diffère d&rsquo;un chiffre ou de deux chiffres adjacents inversés. S&rsquo;il y en a plusieurs, c&rsquo;est vous qui décidez.</td></tr>
+          <tr><td>Boîte postale</td><td>Une lettre de boîte postale n&rsquo;est valable que si le panéliste a déclaré un dépôt le jour ouvrable précédent (signe qu&rsquo;il a consulté la boîte). Sinon, elle est annulée et compensée.</td></tr>
+          <tr><td>Envoi perdu</td><td>Si un envoi-test n&rsquo;est pas reçu dans les <strong>15 jours</strong> suivant son dépôt, il est annulé et vous recevez un e-mail. S&rsquo;il arrive ensuite et que le panéliste le déclare, l&rsquo;envoi-test est réactivé et la réception est valable avec la date de la tentative.</td></tr>
+          <tr><td>Autre ville</td><td>Un envoi-test n&rsquo;est jamais réaffecté à une autre ville&nbsp;: cela changerait la route mesurée. C&rsquo;est pourquoi ce cas est décidé par vous.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -601,7 +601,7 @@
         <h3>Étiquette avec un chiffre changé</h3>
         <p class="sit">L&rsquo;expéditeur a collé l&rsquo;étiquette 00010884 mais a déclaré 00010894 dans le bot.</p>
         <ul>
-          <li>La destinataire saisit 00010884, qui n&rsquo;existe pas. ONEMS voit un seul envoi vers sa ville avec un chiffre différent (00010894) et la corrige.</li>
+          <li>La destinataire saisit 00010884, qui n&rsquo;existe pas. ONEMS voit un seul envoi-test vers sa ville avec un chiffre différent (00010894) et la corrige.</li>
           <li>Le cas apparaît comme <em>Faute de frappe corrigée</em>, <span class="badge b-blue">Corrigé</span>, avec l&rsquo;expéditeur comme responsable. L&rsquo;expéditeur reçoit un rappel.</li>
           <li><strong>Vous&nbsp;:</strong> rien. Si le même expéditeur apparaît dans <em>Panélistes récidivistes</em>, envoyez-lui un avis.</li>
         </ul>
@@ -609,27 +609,27 @@
 
       <article class="case" id="case-notfound">
         <h3>Étiquette qui n&rsquo;existe pas</h3>
-        <p class="sit">Une panéliste saisit 00010813 deux fois. Il n&rsquo;y a aucun envoi avec cette étiquette ni aucun envoi qui y ressemble.</p>
+        <p class="sit">Une panéliste saisit 00010813 deux fois. Il n&rsquo;y a aucun envoi-test avec cette étiquette ni aucun envoi-test qui y ressemble.</p>
         <ol class="steps">
           <li>Le cas reste <span class="badge b-yellow">En attente</span> et le bot lui demande une photo de l&rsquo;étiquette. Dans <em>Incidents signalés</em> apparaît un incident <em>Étiquette / reçu illisible</em> avec la photo.</li>
-          <li>Sur la photo, on lit 00010815, envoyé par Manasseh Ouma. Dans Réceptions, appuyez sur <strong>Corriger</strong>, choisissez 00010815 et appuyez sur <strong>Corriger avec cet envoi</strong>.</li>
+          <li>Sur la photo, on lit 00010815, envoyé par Manasseh Ouma. Dans Réceptions, appuyez sur <strong>Corriger</strong>, choisissez 00010815 et appuyez sur <strong>Corriger avec cet envoi-test</strong>.</li>
           <li>Si l&rsquo;on ne peut pas savoir lequel c&rsquo;est, attendez&nbsp;: si l&rsquo;expéditeur le déclare dans les 5 prochains jours ouvrables, il se corrige tout seul.</li>
         </ol>
         <div class="callout ok"><strong>Ensuite&nbsp;:</strong> résolvez aussi l&rsquo;incident dans <em>Incidents signalés</em> avec une note.</div>
       </article>
 
       <article class="case" id="case-notsent">
-        <h3>Expéditeur qui n&rsquo;a pas déclaré l&rsquo;envoi</h3>
-        <p class="sit">Le colis arrive, l&rsquo;étiquette est correcte, mais l&rsquo;expéditeur ne l&rsquo;a jamais marqué comme envoyé.</p>
+        <h3>Expéditeur qui n&rsquo;a pas déclaré l&rsquo;envoi-test</h3>
+        <p class="sit">Le colis arrive, l&rsquo;étiquette est correcte, mais l&rsquo;expéditeur ne l&rsquo;a jamais marqué comme déposé.</p>
         <ul>
-          <li>Sans date de départ, on ne peut pas mesurer le délai. L&rsquo;envoi est annulé et passe en compensation&nbsp;: <em>Pas encore envoyée, annulée</em>, <span class="badge b-purple">Compensé</span>, responsable l&rsquo;expéditeur.</li>
-          <li><strong>Vous&nbsp;:</strong> rien. Si cela concerne plusieurs expéditeurs, utilisez le modèle <em>Expéditeur : envoi non déclaré dans le bot</em> dans le message à tous.</li>
+          <li>Sans date de dépôt, on ne peut pas mesurer le délai. L&rsquo;envoi-test est annulé et passe en compensation&nbsp;: <em>Pas encore déposée, annulée</em>, <span class="badge b-purple">Compensé</span>, responsable l&rsquo;expéditeur.</li>
+          <li><strong>Vous&nbsp;:</strong> rien. Si cela concerne plusieurs expéditeurs, utilisez le modèle <em>Expéditeur : envoi-test non déclaré dans le bot</em> dans le message à tous.</li>
         </ul>
       </article>
 
       <article class="case" id="case-pobox">
         <h3>Boîte postale non consultée</h3>
-        <p class="sit">Un panéliste avec une boîte postale déclare une lettre le lundi, mais le vendredi précédent il n&rsquo;avait déclaré aucun envoi.</p>
+        <p class="sit">Un panéliste avec une boîte postale déclare une lettre le lundi, mais le vendredi précédent il n&rsquo;avait déclaré aucun dépôt.</p>
         <ul>
           <li>On ne sait pas quel jour la lettre est arrivée, donc elle n&rsquo;est pas valable&nbsp;: <em>Boîte postale non consultée</em>, <span class="badge b-purple">Compensé</span>, responsable le destinataire.</li>
           <li>Si ce vendredi-là il était déclaré indisponible, le motif est <em>Boîte postale non consultée (indisponibilité déclarée)</em> et rien ne lui est imputé.</li>
@@ -639,17 +639,17 @@
 
       <article class="case" id="case-city">
         <h3>Étiquette d&rsquo;une autre ville</h3>
-        <p class="sit">Un panéliste de Nairobi déclare une étiquette qui correspond à un envoi vers Mombasa.</p>
+        <p class="sit">Un panéliste de Nairobi déclare une étiquette qui correspond à un envoi-test vers Mombasa.</p>
         <ol class="steps">
-          <li>Le cas reste <span class="badge b-red">À décider</span> et l&rsquo;envoi de Mombasa reste intact.</li>
-          <li>Interrogez le panéliste sur l&rsquo;expéditeur ou demandez-lui une photo. S&rsquo;il s&rsquo;agit d&rsquo;une faute de frappe, appuyez sur <strong>Corriger</strong> et choisissez son véritable envoi.</li>
+          <li>Le cas reste <span class="badge b-red">À décider</span> et l&rsquo;envoi-test de Mombasa reste intact.</li>
+          <li>Interrogez le panéliste sur l&rsquo;expéditeur ou demandez-lui une photo. S&rsquo;il s&rsquo;agit d&rsquo;une faute de frappe, appuyez sur <strong>Corriger</strong> et choisissez son véritable envoi-test.</li>
           <li>Si le colis est vraiment arrivé dans la mauvaise ville, appuyez sur <strong>Compenser / Écarter</strong> et laissez une note.</li>
         </ol>
       </article>
 
       <article class="case" id="case-repeat">
         <h3>Un panéliste qui récidive</h3>
-        <p class="sit">John Mwangi a 3 échecs en 7 jours pour des envois non déclarés.</p>
+        <p class="sit">John Mwangi a 3 échecs en 7 jours pour des envois-test non déclarés.</p>
         <ul>
           <li>À partir du troisième échec, son rappel automatique indique que son responsable est informé.</li>
           <li><strong>Vous&nbsp;:</strong> dans <em>Panélistes récidivistes</em>, appuyez sur <strong>Envoyer un avis</strong>, relisez le texte préparé et appuyez sur <strong>Envoyer</strong>. Si la situation ne s&rsquo;améliore pas, appelez-le.</li>
@@ -662,7 +662,7 @@
       <details><summary>Pourquoi ne vois-je pas le badge rouge sur Réceptions&nbsp;?</summary><div>Parce qu&rsquo;il n&rsquo;y a aucun cas ouvert dans le compte. Il n&rsquo;apparaît que lorsqu&rsquo;il y en a un <em>En attente</em> ou <em>À décider</em>.</div></details>
       <details><summary>Pourquoi la liste «&nbsp;Décisions en attente&nbsp;» ne change-t-elle pas quand je choisis une autre date&nbsp;?</summary><div>Parce qu&rsquo;elle affiche les cas ouverts de n&rsquo;importe quel jour. La date ne change que le résumé et la liste <em>Cas</em>.</div></details>
       <details><summary>Si je corrige un cas plusieurs jours après, le délai est-il mal mesuré&nbsp;?</summary><div>Non. La réception est enregistrée à l&rsquo;heure de la première tentative du panéliste.</div></details>
-      <details><summary>Que se passe-t-il avec un envoi compensé&nbsp;?</summary><div>Il est annulé et placé dans la liste des échantillons à compenser. L&rsquo;équilibrage le reprogramme plus tard.</div></details>
+      <details><summary>Que se passe-t-il avec un envoi-test compensé&nbsp;?</summary><div>Il est annulé et placé dans la liste des envois-test à compenser. L&rsquo;équilibrage le reprogramme plus tard.</div></details>
       <details><summary>Puis-je annuler une clôture&nbsp;?</summary><div>Pas depuis l&rsquo;écran. Contactez le support.</div></details>
       <details><summary>Le résumé quotidien de 09:00 inclut-il ces cas&nbsp;?</summary><div>Non. Le suivi des réceptions se fait uniquement dans cet écran.</div></details>
       <details><summary>Qui voit ces cas&nbsp;?</summary><div>Les utilisateurs admin du compte et superadmin. Chaque compte ne voit que ses propres panélistes.</div></details>

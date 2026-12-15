@@ -29,7 +29,7 @@
         "missing_entry": "Entrée Manquante",
         "exit_before_entry": "Sortie Avant Entrée",
         "sla_violation": "Violation de SLA",
-        "stuck_sample": "Échantillon Bloqué",
+        "stuck_sample": "Envoi-test bloqué",
         "missroute": "Mauvaise Route",
         "duplicate_event": "Événement Dupliqué",
         "invalid_sequence": "Séquence Invalide"

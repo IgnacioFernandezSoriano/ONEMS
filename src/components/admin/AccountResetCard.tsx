@@ -168,7 +168,7 @@ export function AccountResetCard({ account, onReset, disabled }: AccountResetCar
                   <li>{t('admin.all_balancing_history')}</li>
                 </ul>
                 <p className="mt-2 font-medium text-blue-700">
-                  ✓ Products and Delivery Standards will be preserved
+                  ✓ Products and Service Standards will be preserved
                 </p>
               </div>
             </div>

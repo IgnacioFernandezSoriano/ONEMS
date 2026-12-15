@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aide : Équilibrage de charge des nœuds</title>
+<title>Aide : Équilibrage de la charge des panélistes</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -222,7 +222,7 @@
     <div class="brand">
       <h1>ONE</h1>
       <p>for Regulators</p>
-      <span class="doc">Aide &middot; Équilibrage de charge</span>
+      <span class="doc">Aide &middot; Équilibrage de la charge des panélistes</span>
     </div>
     <nav class="nav" id="nav">
       <h3>Premiers pas</h3>
@@ -233,7 +233,7 @@
       <a href="#policies">Politiques d&rsquo;équilibrage</a>
       <a href="#filters">Période et critères</a>
       <a href="#city-card">La carte de chaque ville</a>
-      <a href="#deferred">Échantillons à compenser</a>
+      <a href="#deferred">Envois-test à compenser</a>
       <h3>Comment faire</h3>
       <a href="#balance-city">Équilibrer une ville</a>
       <a href="#balance-all">Équilibrer toutes les villes</a>
@@ -254,18 +254,18 @@
   <main class="main">
   <div class="page">
     <header>
-      <h2>Équilibrage de charge des nœuds</h2>
-      <p>Ce que fait l&rsquo;équilibrage, comment utiliser l&rsquo;écran pas à pas et comment ONEMS décide à quel jour et à quel nœud va chaque échantillon.</p>
+      <h2>Équilibrage de la charge des panélistes</h2>
+      <p>Ce que fait l&rsquo;équilibrage, comment utiliser l&rsquo;écran pas à pas et comment ONEMS décide à quel jour et à quel nœud va chaque envoi-test.</p>
     </header>
 
     <section id="overview">
       <h2>À quoi ça sert</h2>
-      <p>L&rsquo;<strong>Allocation Plan</strong> indique quels échantillons envoyer, depuis quel nœud, vers quel nœud et quel jour. Avec le temps, cette répartition se dérègle : un panéliste part en vacances, un nœud se retrouve sans panéliste, des échantillons sont ajoutés, ou certains jours comptent beaucoup d&rsquo;envois et d&rsquo;autres aucun.</p>
-      <p>L&rsquo;<strong>équilibrage</strong> réorganise les échantillons <strong>en attente</strong> de chaque ville pour que le travail soit réparti équitablement entre les jours et entre les panélistes, sans modifier ce qui est mesuré.</p>
+      <p>Le <strong>plan de dépôt</strong> indique quels envois-test déposer, depuis quel nœud, vers quel nœud et quel jour. Avec le temps, cette répartition se dérègle : un panéliste part en vacances, un nœud se retrouve sans panéliste, des envois-test sont ajoutés, ou certains jours comptent beaucoup de dépôts et d&rsquo;autres aucun.</p>
+      <p>L&rsquo;<strong>équilibrage</strong> réorganise les envois-test <strong>en attente</strong> de chaque ville pour que le travail soit réparti équitablement entre les jours et entre les panélistes, sans modifier ce qui est mesuré.</p>
       <div class="grid">
-        <div class="card"><h4>Évite les pics</h4><p>Aucun panéliste ne reçoit d&rsquo;un coup beaucoup d&rsquo;échantillons le même jour ou la même semaine pendant que d&rsquo;autres n&rsquo;en ont aucun.</p></div>
-        <div class="card"><h4>Respecte la disponibilité</h4><p>Ne programme aucun envoi les jours non ouvrés, dans le passé, ni les jours où le panéliste a signalé son absence.</p></div>
-        <div class="card"><h4>Préserve la mesure</h4><p>Conserve la ville d&rsquo;origine et la ville de destination de chaque échantillon, ainsi que le total d&rsquo;échantillons de chaque mois.</p></div>
+        <div class="card"><h4>Évite les pics</h4><p>Aucun panéliste ne reçoit d&rsquo;un coup beaucoup d&rsquo;envois-test le même jour ou la même semaine pendant que d&rsquo;autres n&rsquo;en ont aucun.</p></div>
+        <div class="card"><h4>Respecte la disponibilité</h4><p>Ne programme aucun dépôt les jours non ouvrés, dans le passé, ni les jours où le panéliste a signalé son absence.</p></div>
+        <div class="card"><h4>Préserve la mesure</h4><p>Conserve la ville d&rsquo;origine et la ville de destination de chaque envoi-test, ainsi que le total d&rsquo;envois-test de chaque mois.</p></div>
       </div>
       <div class="callout info"><strong>C&rsquo;est toujours vous qui décidez.</strong> L&rsquo;équilibrage commence par vous montrer un <em>aperçu</em> avec tous les changements. Rien n&rsquo;est modifié dans le plan tant que vous n&rsquo;avez pas cliqué sur <span class="btn primary">Appliquer l&rsquo;équilibrage</span>.</div>
     </section>
@@ -275,39 +275,39 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Terme</th><th>Ce que cela signifie ici</th></tr></thead>
         <tbody>
-          <tr><td>Échantillon (envoi)</td><td>Une ligne de l&rsquo;Allocation Plan : un envoi d&rsquo;un nœud d&rsquo;origine vers un nœud de destination à une date. Seuls ceux qui sont <span class="badge b-yellow">en attente</span> sont déplacés. Les échantillons expédiés ou reçus ne sont jamais touchés.</td></tr>
+          <tr><td>Envoi-test</td><td>Une ligne du plan de dépôt : un envoi-test d&rsquo;un nœud d&rsquo;origine vers un nœud de destination à une date. Seuls ceux qui sont <span class="badge b-yellow">en attente</span> sont déplacés. Les envois-test déposés ou reçus ne sont jamais touchés.</td></tr>
           <tr><td>Nœud</td><td>Un point du réseau dans une ville (par exemple <code>NAK-01</code>), tenu par un panéliste.</td></tr>
-          <tr><td>Nœud valide</td><td>Un nœud actif qui a un panéliste actif. Seuls les nœuds valides envoient ou reçoivent des échantillons.</td></tr>
+          <tr><td>Nœud valide</td><td>Un nœud actif qui a un panéliste actif. Seuls les nœuds valides envoient ou reçoivent des envois-test.</td></tr>
           <tr><td>Jour valide</td><td>Un jour ouvré (selon les <a href="#policies">Politiques d&rsquo;équilibrage</a>), jamais dans le passé, dans les dates du plan, et où ni le panéliste d&rsquo;origine ni celui de destination n&rsquo;ont déclaré être indisponibles.</td></tr>
-          <tr><td>Période</td><td>Les dates de début et de fin que vous choisissez dans les filtres. L&rsquo;équilibrage ne regarde que les échantillons de cette période.</td></tr>
-          <tr><td>Gel</td><td>Une date de protection. D&rsquo;aujourd&rsquo;hui jusqu&rsquo;à cette date, l&rsquo;équilibrage ne déplace, ne supprime et ne crée aucun échantillon. Il évite de changer ce que les panélistes ont déjà prévu cette semaine.</td></tr>
-          <tr><td>Échantillon à compenser</td><td>Un échantillon qui n&rsquo;a pu être placé nulle part de valide (par exemple parce que la ville n&rsquo;a pas de panéliste). Il est retiré du plan, noté à part, et l&rsquo;équilibrage le remet dès qu&rsquo;une place se libère.</td></tr>
-          <tr><td>POBOX</td><td>Règle facultative : chaque jour ouvré, chaque ville doit expédier au moins un échantillon.</td></tr>
+          <tr><td>Période</td><td>Les dates de début et de fin que vous choisissez dans les filtres. L&rsquo;équilibrage ne regarde que les envois-test de cette période.</td></tr>
+          <tr><td>Gel</td><td>Une date de protection. D&rsquo;aujourd&rsquo;hui jusqu&rsquo;à cette date, l&rsquo;équilibrage ne déplace, ne supprime et ne crée aucun envoi-test. Il évite de changer ce que les panélistes ont déjà prévu cette semaine.</td></tr>
+          <tr><td>Envoi-test à compenser</td><td>Un envoi-test qui n&rsquo;a pu être placé nulle part de valide (par exemple parce que la ville n&rsquo;a pas de panéliste). Il est retiré du plan, noté à part, et l&rsquo;équilibrage le remet dès qu&rsquo;une place se libère.</td></tr>
+          <tr><td>POBOX</td><td>Règle facultative : chaque jour ouvré, chaque ville doit déposer au moins un envoi-test.</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section id="screen">
       <h2>Où le trouver et son contenu</h2>
-      <p>Ouvrez le menu <strong>Allocation › Équilibrage de charge</strong>. L&rsquo;écran se lit de haut en bas : d&rsquo;abord les règles, puis la période, puis le résumé et enfin une carte par ville.</p>
-      <div class="app" role="img" aria-label="Écran Équilibrage de Charge des Nœuds">
-        <div class="app-bar"><i></i><i></i><i></i><span>ONEMS › Allocation › Équilibrage de charge</span></div>
+      <p>Ouvrez le menu <strong>Plans de dépôt › Équilibrage de la charge des panélistes</strong>. L&rsquo;écran se lit de haut en bas : d&rsquo;abord les règles, puis la période, puis le résumé et enfin une carte par ville.</p>
+      <div class="app" role="img" aria-label="Écran Équilibrage de la charge des panélistes">
+        <div class="app-bar"><i></i><i></i><i></i><span>ONEMS › Plans de dépôt › Équilibrage de la charge des panélistes</span></div>
         <div class="app-body">
-          <div class="m-h">Équilibrage de Charge des Nœuds</div>
+          <div class="m-h">Équilibrage de la charge des panélistes</div>
           <div class="m-box"><div class="m-h3">Politiques d&rsquo;équilibrage<span class="pin">1</span> <span class="m-pbtn" style="float:right">Équilibrer toutes les villes</span></div>
             <span class="m-muted">Jours ouvrés</span> <span class="m-pbtn">Lun</span><span class="m-pbtn">Mar</span><span class="m-pbtn">Mer</span><span class="m-pbtn">Jeu</span><span class="m-pbtn">Ven</span><span class="m-sbtn">Sam</span><span class="m-sbtn">Dim</span>
             <div style="margin-top:8px"><span class="m-muted">Politique de date</span> <span class="m-pbtn">Quotidienne</span><span class="m-sbtn">Hebdomadaire</span> &nbsp; <span class="m-muted">&#9744; POBOX</span> &nbsp; <span class="m-muted">Gel jusqu&rsquo;au</span> <span class="m-in">01/11/2026</span></div>
           </div>
           <div class="m-box"><div class="m-h3">Filtres<span class="pin">2</span></div>
             <span class="m-muted">Date de début</span> <span class="m-in">01/11/2026</span> <span class="m-muted">Date de fin</span> <span class="m-in">30/11/2026</span>
-            <div style="margin-top:8px"><span class="m-muted">Échantillons de Référence/Nœud</span> <span class="m-in">6</span> <span class="m-muted">Tolérance de Déviation (%)</span> <span class="m-in">20</span></div>
+            <div style="margin-top:8px"><span class="m-muted">Envois-test de référence/Nœud</span> <span class="m-in">6</span> <span class="m-muted">Tolérance de Déviation (%)</span> <span class="m-in">20</span></div>
           </div>
           <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0">
             <div class="m-box" style="margin:0"><span class="m-muted">Nœuds saturés</span><br><b style="font-size:18px;color:var(--r700)">2</b><span class="pin">3</span></div>
             <div class="m-box" style="margin:0"><span class="m-muted">Nœuds à charge élevée</span><br><b style="font-size:18px;color:#c2410c">3</b></div>
-            <div class="m-box" style="margin:0"><span class="m-muted">Total des expéditions</span><br><b style="font-size:18px;color:var(--b700)">412</b></div>
+            <div class="m-box" style="margin:0"><span class="m-muted">Total des envois-test</span><br><b style="font-size:18px;color:var(--b700)">412</b></div>
           </div>
-          <div class="m-box"><div class="m-h3">Échantillons à compenser<span class="pin">4</span></div><span class="m-muted">Échantillons en attente de compensation : 12</span></div>
+          <div class="m-box"><div class="m-h3">Envois-test à compenser<span class="pin">4</span></div><span class="m-muted">Envois-test en attente de compensation : 12</span></div>
           <div class="m-box"><div class="m-h3">Nakuru <span class="badge b-gray">Quotidienne</span><span class="pin">5</span> <span style="float:right"><span class="m-sbtn">Jour</span><span class="m-pbtn">Semaine</span><span class="m-sbtn">Mois</span></span></div>
             <span class="m-muted">Matrice nœuds × semaines, recommandations et bouton</span> <span class="m-pbtn">&#9878;&#65039; Équilibrage auto Nakuru</span>
           </div>
@@ -316,8 +316,8 @@
       <ol class="legend">
         <li><strong>Politiques d&rsquo;équilibrage :</strong> les règles utilisées par le calcul (jours ouvrés, politique de date, POBOX et gel) et le bouton pour équilibrer toutes les villes à la fois.</li>
         <li><strong>Filtres :</strong> la période à équilibrer et les critères de coloration de la charge.</li>
-        <li><strong>Résumé :</strong> combien de nœuds sont saturés ou à charge élevée, et le total des expéditions de la période.</li>
-        <li><strong>Échantillons à compenser :</strong> les échantillons mis de côté qui attendent une place.</li>
+        <li><strong>Résumé :</strong> combien de nœuds sont saturés ou à charge élevée, et le total des envois-test de la période.</li>
+        <li><strong>Envois-test à compenser :</strong> les envois-test mis de côté qui attendent une place.</li>
         <li><strong>Une carte par ville :</strong> la charge de chaque nœud, les recommandations et le bouton pour équilibrer cette ville.</li>
       </ol>
       <div class="callout info">L&rsquo;écran est visible par les utilisateurs ayant le rôle <strong>admin</strong> ou <strong>superadmin</strong>. Chaque compte ne voit que ses propres villes.</div>
@@ -329,21 +329,21 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Réglage</th><th>Ce qu&rsquo;il fait</th></tr></thead>
         <tbody>
-          <tr><td>Jours ouvrés</td><td>Les jours où un envoi peut être programmé. Cliquez sur un jour pour l&rsquo;activer (bleu) ou le désactiver (blanc). Le plus courant est du lundi au vendredi.</td></tr>
-          <tr><td>Politique de date</td><td><strong>Quotidienne :</strong> chaque envoi est placé sur un jour précis et la répartition se fait jour par jour. <strong>Hebdomadaire :</strong> seule la semaine est fixée ; l&rsquo;envoi va au premier jour ouvré de cette semaine.</td></tr>
-          <tr><td>POBOX</td><td>Si la case est cochée, chaque jour ouvré, chaque ville doit expédier au moins un échantillon. POBOX impose la politique <strong>Quotidienne</strong>. Voir <a href="#logic-pobox">POBOX</a>.</td></tr>
-          <tr><td>Gel jusqu&rsquo;au</td><td>Date de protection. Par défaut, c&rsquo;est le <strong>dimanche de la semaine en cours</strong>. D&rsquo;aujourd&rsquo;hui jusqu&rsquo;à cette date, aucun échantillon n&rsquo;est touché ; l&rsquo;équilibrage commence le lendemain. Vous pouvez l&rsquo;avancer, la reculer ou l&rsquo;effacer.</td></tr>
-          <tr><td>Échantillons POBOX supplémentaires par produit</td><td>N&rsquo;apparaît que si POBOX est coché. Indique quel pourcentage des nouveaux échantillons créés par POBOX va à chaque produit. Les pourcentages doivent totaliser 100, ou être tous à 0 (le plan le moins avancé est alors utilisé). Cliquez sur <span class="btn">Enregistrer</span>.</td></tr>
+          <tr><td>Jours ouvrés</td><td>Les jours où un dépôt peut être programmé. Cliquez sur un jour pour l&rsquo;activer (bleu) ou le désactiver (blanc). Le plus courant est du lundi au vendredi.</td></tr>
+          <tr><td>Politique de date</td><td><strong>Quotidienne :</strong> chaque envoi-test est placé sur un jour précis et la répartition se fait jour par jour. <strong>Hebdomadaire :</strong> seule la semaine est fixée ; l&rsquo;envoi-test va au premier jour ouvré de cette semaine.</td></tr>
+          <tr><td>POBOX</td><td>Si la case est cochée, chaque jour ouvré, chaque ville doit déposer au moins un envoi-test. POBOX impose la politique <strong>Quotidienne</strong>. Voir <a href="#logic-pobox">POBOX</a>.</td></tr>
+          <tr><td>Gel jusqu&rsquo;au</td><td>Date de protection. Par défaut, c&rsquo;est le <strong>dimanche de la semaine en cours</strong>. D&rsquo;aujourd&rsquo;hui jusqu&rsquo;à cette date, aucun envoi-test n&rsquo;est touché ; l&rsquo;équilibrage commence le lendemain. Vous pouvez l&rsquo;avancer, la reculer ou l&rsquo;effacer.</td></tr>
+          <tr><td>Envois-test POBOX supplémentaires par produit</td><td>N&rsquo;apparaît que si POBOX est coché. Indique quel pourcentage des nouveaux envois-test créés par POBOX va à chaque produit. Les pourcentages doivent totaliser 100, ou être tous à 0 (le plan le moins avancé est alors utilisé). Cliquez sur <span class="btn">Enregistrer</span>.</td></tr>
         </tbody>
       </table></div>
-      <div class="callout warn"><strong>Les échantillons en retard</strong> (en attente avec une date antérieure à aujourd&rsquo;hui) ne restent jamais dans le passé : l&rsquo;équilibrage les amène au premier jour valide après le gel.</div>
+      <div class="callout warn"><strong>Les envois-test en retard</strong> (en attente avec une date antérieure à aujourd&rsquo;hui) ne restent jamais dans le passé : l&rsquo;équilibrage les amène au premier jour valide après le gel.</div>
     </section>
 
     <section id="filters">
       <h2>Période et critères</h2>
       <ul>
         <li><strong>Date de début</strong> et <strong>Date de fin</strong> : la période analysée et équilibrée. Vous pouvez utiliser la <strong>Sélection Rapide</strong> : un mois, un semestre ou l&rsquo;année entière.</li>
-        <li><strong>Échantillons de Référence/Nœud</strong> : combien d&rsquo;échantillons par nœud et par semaine vous jugez normaux.</li>
+        <li><strong>Envois-test de référence/Nœud</strong> : combien d&rsquo;envois-test par nœud et par semaine vous jugez normaux.</li>
         <li><strong>Tolérance de Déviation (%)</strong> : de combien un nœud peut dépasser la référence avant d&rsquo;être signalé.</li>
       </ul>
       <p>Ces deux valeurs servent à colorer chaque case nœud × semaine :</p>
@@ -361,13 +361,13 @@
 
     <section id="city-card">
       <h2>La carte de chaque ville</h2>
-      <p>Chaque ville qui a des échantillons sur la période a sa carte. Dans l&rsquo;en-tête, vous voyez le nom, la politique appliquée (<span class="badge b-gray">Quotidienne</span> ou <span class="badge b-gray">Hebdomadaire</span>, et <span class="badge b-purple">POBOX</span> s&rsquo;il est actif) et trois vues.</p>
+      <p>Chaque ville qui a des envois-test sur la période a sa carte. Dans l&rsquo;en-tête, vous voyez le nom, la politique appliquée (<span class="badge b-gray">Quotidienne</span> ou <span class="badge b-gray">Hebdomadaire</span>, et <span class="badge b-purple">POBOX</span> s&rsquo;il est actif) et trois vues.</p>
       <h3>Les trois vues</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Vue</th><th>Ce qu&rsquo;elle montre</th></tr></thead>
         <tbody>
-          <tr><td>Jour</td><td>Les envois de chaque nœud, jour par jour. Les cases grises sont des jours non ouvrés et les cases hachurées, des jours où le panéliste est absent. Un nombre en rouge est un <strong>conflit</strong> : un échantillon placé un jour où il ne peut pas partir. Avec POBOX, un <strong style="color:var(--r700)">0</strong> rouge dans le total est un jour ouvré sans aucun envoi de la ville.</td></tr>
-          <tr><td>Semaine</td><td>Les envois de chaque nœud, semaine par semaine, avec la couleur Normal / Élevée / Saturée, la moyenne et l&rsquo;état du nœud.</td></tr>
+          <tr><td>Jour</td><td>Les envois-test de chaque nœud, jour par jour. Les cases grises sont des jours non ouvrés et les cases hachurées, des jours où le panéliste est absent. Un nombre en rouge est un <strong>conflit</strong> : un envoi-test placé un jour où il ne peut pas partir. Avec POBOX, un <strong style="color:var(--r700)">0</strong> rouge dans le total est un jour ouvré sans aucun dépôt de la ville.</td></tr>
+          <tr><td>Semaine</td><td>Les envois-test de chaque nœud, semaine par semaine, avec la couleur Normal / Élevée / Saturée, la moyenne et l&rsquo;état du nœud.</td></tr>
           <tr><td>Mois</td><td>Les totaux de chaque nœud par mois et sa moyenne mensuelle.</td></tr>
         </tbody>
       </table></div>
@@ -385,43 +385,43 @@
           </table>
         </div>
       </div>
-      <p class="cap">Exemple : Peter est absent le mardi et le mercredi (hachuré) et a un échantillon le mercredi (en rouge, conflit). NAK-03 n&rsquo;a pas de panéliste. Grace a presque tout le travail.</p>
+      <p class="cap">Exemple : Peter est absent le mardi et le mercredi (hachuré) et a un envoi-test le mercredi (en rouge, conflit). NAK-03 n&rsquo;a pas de panéliste. Grace a presque tout le travail.</p>
       <h3>Recommandations</h3>
-      <p>Sous le tableau, <strong>💡 Recommandations</strong> explique en mots ce que voit ONEMS : cases saturées, échantillons les jours d&rsquo;absence, nœuds sans panéliste, échantillons en retard, pics quotidiens et jours sans envoi avec POBOX. Le nombre rouge à côté du titre indique combien d&rsquo;avertissements importants il y a.</p>
+      <p>Sous le tableau, <strong>💡 Recommandations</strong> explique en mots ce que voit ONEMS : cases saturées, envois-test les jours d&rsquo;absence, nœuds sans panéliste, envois-test en retard, pics quotidiens et jours sans dépôt avec POBOX. Le nombre rouge à côté du titre indique combien d&rsquo;avertissements importants il y a.</p>
       <h3>Règle propre à une ville</h3>
       <p>Sous le nom de la ville, il y a deux sélecteurs, <strong>Politique de date</strong> et <strong>POBOX</strong>. Avec <em>Hériter du compte</em>, la ville suit les Politiques d&rsquo;équilibrage. Choisissez une autre valeur si cette ville doit fonctionner différemment.</p>
     </section>
 
     <section id="deferred">
-      <h2>Échantillons à compenser</h2>
-      <p>Parfois un échantillon ne peut aller nulle part : la ville d&rsquo;origine ou celle de destination n&rsquo;a plus aucun panéliste actif, ou il ne reste aucun jour valide jusqu&rsquo;à la fin du plan. Au lieu de le laisser un jour où il ne peut pas partir, l&rsquo;équilibrage le <strong>retire du plan et le note</strong> dans ce bloc.</p>
+      <h2>Envois-test à compenser</h2>
+      <p>Parfois un envoi-test ne peut aller nulle part : la ville d&rsquo;origine ou celle de destination n&rsquo;a plus aucun panéliste actif, ou il ne reste aucun jour valide jusqu&rsquo;à la fin du plan. Au lieu de le laisser un jour où il ne peut pas partir, l&rsquo;équilibrage le <strong>retire du plan et le note</strong> dans ce bloc.</p>
       <ul>
         <li><strong>Par ville d&rsquo;origine :</strong> combien attendent dans chaque ville et le <strong>Motif d&rsquo;attente</strong> le plus fréquent.</li>
-        <li><strong>Par plan :</strong> pour chaque plan, les échantillons totaux, planifiés, réalisés, à compenser et les <strong>Extra POBOX</strong> (créés par POBOX).</li>
-        <li><strong>Motif :</strong> pourquoi chaque échantillon a été mis de côté : aucun panéliste à l&rsquo;origine ou à la destination, aucun jour valide, ou une réception POBOX annulée.</li>
+        <li><strong>Par plan :</strong> pour chaque plan, les envois-test totaux, planifiés, réalisés, à compenser et les <strong>Extra POBOX</strong> (créés par POBOX).</li>
+        <li><strong>Motif :</strong> pourquoi chaque envoi-test a été mis de côté : aucun panéliste à l&rsquo;origine ou à la destination, aucun jour valide, ou une réception POBOX annulée.</li>
       </ul>
       <div class="table-wrap"><table>
         <thead><tr><th>Motif d&rsquo;attente</th><th>Que faire</th></tr></thead>
         <tbody>
           <tr><td>Aucun panéliste actif au nœud d&rsquo;origine</td><td>Créer ou réactiver un panéliste dans la ville d&rsquo;origine.</td></tr>
           <tr><td>Aucun panéliste actif au nœud de destination</td><td>Créer ou réactiver un panéliste dans la ville de destination.</td></tr>
-          <tr><td>Plan non actif</td><td>Le plan de l&rsquo;échantillon n&rsquo;est pas actif. Activez-le s&rsquo;il doit continuer.</td></tr>
+          <tr><td>Plan non actif</td><td>Le plan de l&rsquo;envoi-test n&rsquo;est pas actif. Activez-le s&rsquo;il doit continuer.</td></tr>
           <tr><td>Aucune capacité sur les jours valides</td><td>Il ne reste aucune place sur la période. Équilibrez sur une période plus longue.</td></tr>
           <tr><td>Hors de la période du plan</td><td>La période équilibrée se termine avant le début du plan, ou n&rsquo;a pas de jours ouvrés. Équilibrez une période qui atteigne le plan.</td></tr>
-          <tr><td>Réception possiblement tardive : panéliste absent</td><td>Rien : l&rsquo;échantillon est réintroduit tout seul au prochain équilibrage de la ville d&rsquo;origine. Si cela se répète avec le même panéliste, rappelez-lui de déclarer les envois et les réceptions le jour même.</td></tr>
-          <tr><td>Réception possiblement tardive : le panéliste n'est pas passé à la boîte postale la veille</td><td>Rien : l&rsquo;échantillon est réintroduit tout seul au prochain équilibrage de la ville d&rsquo;origine. Si cela se répète avec le même panéliste, rappelez-lui de déclarer les envois et les réceptions le jour même.</td></tr>
+          <tr><td>Réception possiblement tardive : panéliste absent</td><td>Rien : l&rsquo;envoi-test est réintroduit tout seul au prochain équilibrage de la ville d&rsquo;origine. Si cela se répète avec le même panéliste, rappelez-lui de déclarer les dépôts et les réceptions le jour même.</td></tr>
+          <tr><td>Réception possiblement tardive : le panéliste n'est pas passé à la boîte postale la veille</td><td>Rien : l&rsquo;envoi-test est réintroduit tout seul au prochain équilibrage de la ville d&rsquo;origine. Si cela se répète avec le même panéliste, rappelez-lui de déclarer les dépôts et les réceptions le jour même.</td></tr>
         </tbody>
       </table></div>
       <h3>Réceptions POBOX après une absence</h3>
-      <p>Cette règle ne s&rsquo;applique qu&rsquo;aux villes POBOX n&rsquo;ayant qu&rsquo;un seul nœud. Quand un panéliste déclare une réception dans le ONE bot, ONEMS regarde le <strong>dernier jour ouvré précédent</strong>. Si ce jour-là le panéliste n&rsquo;a déclaré aucun envoi (la preuve qu&rsquo;il est allé à la boîte postale) et que le colis pouvait déjà s&rsquo;y trouver, la réception est <strong>annulée</strong> : elle ne compte pas pour le E2E et l&rsquo;échantillon retourne dans <em>Échantillons à compenser</em>. Pour les services express (standard en heures), la règle s&rsquo;applique aussi si le colis est parti le jour même. Si ce jour-là le panéliste n&rsquo;avait ni indisponibilité ni envoi programmé, on ne peut pas savoir s&rsquo;il est allé à la boîte postale et la réception est considérée comme <strong>valable</strong>.</p>
-      <p><strong>Exemple :</strong> un panéliste revient de vacances le lundi et déclare une réception : elle est annulée. Si le vendredi il est bien allé à la boîte postale et a déclaré un envoi, la réception est valable.</p>
-      <div class="callout ok"><strong>Et ensuite :</strong> vous n&rsquo;avez rien d&rsquo;autre à faire. À chaque équilibrage de cette ville, ONEMS essaie de réintroduire les échantillons notés. Le menu affiche un compteur de ceux qui attendent encore. Il les réintroduit aussi si le plan est déjà terminé, tant qu&rsquo;il reste actif.</div>
+      <p>Cette règle ne s&rsquo;applique qu&rsquo;aux villes POBOX n&rsquo;ayant qu&rsquo;un seul nœud. Quand un panéliste déclare une réception dans le ONE bot, ONEMS regarde le <strong>dernier jour ouvré précédent</strong>. Si ce jour-là le panéliste n&rsquo;a déclaré aucun dépôt (la preuve qu&rsquo;il est allé à la boîte postale) et que le colis pouvait déjà s&rsquo;y trouver, la réception est <strong>annulée</strong> : elle ne compte pas pour le E2E et l&rsquo;envoi-test retourne dans <em>Envois-test à compenser</em>. Pour les services express (norme en heures), la règle s&rsquo;applique aussi si le colis est parti le jour même. Si ce jour-là le panéliste n&rsquo;avait ni indisponibilité ni dépôt programmé, on ne peut pas savoir s&rsquo;il est allé à la boîte postale et la réception est considérée comme <strong>valable</strong>.</p>
+      <p><strong>Exemple :</strong> un panéliste revient de vacances le lundi et déclare une réception : elle est annulée. Si le vendredi il est bien allé à la boîte postale et a déclaré un dépôt, la réception est valable.</p>
+      <div class="callout ok"><strong>Et ensuite :</strong> vous n&rsquo;avez rien d&rsquo;autre à faire. À chaque équilibrage de cette ville, ONEMS essaie de réintroduire les envois-test notés. Le menu affiche un compteur de ceux qui attendent encore. Il les réintroduit aussi si le plan est déjà terminé, tant qu&rsquo;il reste actif.</div>
     </section>
 
     <section id="balance-city">
       <h2>Équilibrer une ville</h2>
       <ol class="steps">
-        <li>Ouvrez <strong>Allocation › Équilibrage de charge</strong>.</li>
+        <li>Ouvrez <strong>Plans de dépôt › Équilibrage de la charge des panélistes</strong>.</li>
         <li>Vérifiez les <strong>Politiques d&rsquo;équilibrage</strong> : jours ouvrés, politique de date, POBOX et la date de <strong>Gel jusqu&rsquo;au</strong>.</li>
         <li>Dans <strong>Filtres</strong>, choisissez la <strong>Date de début</strong> et la <strong>Date de fin</strong>, par exemple avec le bouton du mois.</li>
         <li>Repérez la carte de la ville et lisez ses <strong>💡 Recommandations</strong>. Utilisez la vue <strong>Jour</strong> pour voir les conflits et les jours vides.</li>
@@ -451,62 +451,62 @@
           <div class="m-box"><div class="m-h3">Résumé<span class="pin">1</span></div>
             <span class="m-muted">Mouvements</span> <b>9</b> &nbsp; <span class="m-muted">Écart type avant</span> <b>1,4</b> &nbsp; <span class="m-muted">Écart type après</span> <b>0,2</b> &nbsp; <span class="m-muted">Amélioration</span> <b>86 %</b></div>
           <div class="m-box"><div class="m-h3">POBOX<span class="pin">2</span></div><span class="m-muted">Jours POBOX manquants 2 · Jours POBOX déplacés 1 · Jours POBOX créés 1 · Jours POBOX non couverts 0</span></div>
-          <div class="m-box"><div class="m-h3">Échantillons à compenser<span class="pin">3</span></div><span class="m-muted">Mis de côté 0 · Destination réaffectée 1 · Réintroduits 2 · En attente 3</span><br><span class="m-muted">2 d&rsquo;entre eux remplacent des échantillons POBOX (même jour et nœud, sans envoi supplémentaire).</span></div>
-          <div class="m-note">Gel : les échantillons jusqu&rsquo;au 2026-11-01 restent tels quels ; l&rsquo;équilibrage commence le lendemain.<span class="pin">4</span></div>
+          <div class="m-box"><div class="m-h3">Envois-test à compenser<span class="pin">3</span></div><span class="m-muted">Mis de côté 0 · Destination réaffectée 1 · Réintroduits 2 · En attente 3</span><br><span class="m-muted">2 d&rsquo;entre eux remplacent des envois-test POBOX (même jour et nœud, sans envoi-test supplémentaire).</span></div>
+          <div class="m-note">Gel : les envois-test jusqu&rsquo;au 2026-11-01 restent tels quels ; l&rsquo;équilibrage commence le lendemain.<span class="pin">4</span></div>
           <span class="m-sbtn">Vue matricielle</span><span class="m-sbtn">Mouvements (9)</span><span class="pin">5</span>
           <div style="margin-top:10px"><span class="m-sbtn">Annuler</span><span class="m-pbtn">Appliquer l&rsquo;équilibrage</span></div>
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Résumé :</strong> combien d&rsquo;échantillons changent et de combien la charge s&rsquo;uniformise. L&rsquo;écart type mesure l&rsquo;inégalité de la répartition : plus il est bas, plus elle est homogène. <em>Amélioration</em> est la baisse en pourcentage.</li>
-        <li><strong>POBOX</strong> (s&rsquo;il est actif) : les jours ouvrés sans envoi, combien sont couverts en déplaçant un échantillon, combien en en créant un nouveau et combien restent non couverts.</li>
-        <li><strong>Échantillons à compenser :</strong> ceux qui seraient mis de côté, ceux qui changent de nœud de destination dans la même ville, ceux qui reviennent dans le plan et ceux qui attendent encore.</li>
+        <li><strong>Résumé :</strong> combien d&rsquo;envois-test changent et de combien la charge s&rsquo;uniformise. L&rsquo;écart type mesure l&rsquo;inégalité de la répartition : plus il est bas, plus elle est homogène. <em>Amélioration</em> est la baisse en pourcentage.</li>
+        <li><strong>POBOX</strong> (s&rsquo;il est actif) : les jours ouvrés sans dépôt, combien sont couverts en déplaçant un envoi-test, combien en en créant un nouveau et combien restent non couverts.</li>
+        <li><strong>Envois-test à compenser :</strong> ceux qui seraient mis de côté, ceux qui changent de nœud de destination dans la même ville, ceux qui reviennent dans le plan et ceux qui attendent encore.</li>
         <li><strong>Gel :</strong> rappelle jusqu&rsquo;à quelle date rien n&rsquo;est touché.</li>
-        <li><strong>Vue matricielle / Mouvements :</strong> la charge de chaque nœud et de chaque semaine avant et après, ou la liste des changements (« de NAK-01, jour 2, vers NAK-02, jour 5 : 1 envoi »).</li>
+        <li><strong>Vue matricielle / Mouvements :</strong> la charge de chaque nœud et de chaque semaine avant et après, ou la liste des changements (« de NAK-01, jour 2, vers NAK-02, jour 5 : 1 envoi-test »).</li>
       </ol>
-      <div class="callout warn">Si l&rsquo;aperçu signale que des <strong>échantillons seront retirés du plan</strong>, un avertissement orange apparaît avant le bouton Appliquer. Lisez-le : ces échantillons passent dans <a href="#deferred">Échantillons à compenser</a>.</div>
+      <div class="callout warn">Si l&rsquo;aperçu signale que des <strong>envois-test seront retirés du plan</strong>, un avertissement orange apparaît avant le bouton Appliquer. Lisez-le : ces envois-test passent dans <a href="#deferred">Envois-test à compenser</a>.</div>
     </section>
 
     <section id="logic">
       <h2>Le calcul en cinq étapes</h2>
-      <p>Quand vous cliquez sur Équilibrage auto, ONEMS procède ainsi pour la ville, toujours sur les échantillons <strong>en attente</strong> de la période et à partir du <strong>premier jour autorisé</strong> : le plus tardif entre la date de début, aujourd&rsquo;hui et le lendemain du gel.</p>
+      <p>Quand vous cliquez sur Équilibrage auto, ONEMS procède ainsi pour la ville, toujours sur les envois-test <strong>en attente</strong> de la période et à partir du <strong>premier jour autorisé</strong> : le plus tardif entre la date de début, aujourd&rsquo;hui et le lendemain du gel.</p>
       <div class="flow">
-        <div class="node"><span class="tag">Étape 1</span><b>Corriger l&rsquo;impossible</b>Destinations sans panéliste et échantillons sans aucun jour possible.</div>
+        <div class="node"><span class="tag">Étape 1</span><b>Corriger l&rsquo;impossible</b>Destinations sans panéliste et envois-test sans aucun jour possible.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">Étape 2</span><b>Répartir à parts égales</b>Entre semaines, jours et nœuds, sans changer le total du mois.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">Étape 3</span><b>Réintroduire</b>Les échantillons à compenser reviennent s&rsquo;il y a de la place.</div>
+        <div class="node"><span class="tag">Étape 3</span><b>Réintroduire</b>Les envois-test à compenser reviennent s&rsquo;il y a de la place.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">Étape 4</span><b>POBOX</b>Au moins un envoi chaque jour ouvré.</div>
+        <div class="node"><span class="tag">Étape 4</span><b>POBOX</b>Au moins un dépôt chaque jour ouvré.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">Étape 5</span><b>Aperçu ou enregistrement</b>Tout ou rien.</div>
       </div>
-      <p>Les échantillons situés dans le gel, ainsi que les échantillons expédiés et reçus, n&rsquo;entrent pas dans le calcul.</p>
+      <p>Les envois-test situés dans le gel, ainsi que les envois-test déposés et reçus, n&rsquo;entrent pas dans le calcul.</p>
     </section>
 
     <section id="logic-fix">
       <h2>1 · Corriger l&rsquo;impossible</h2>
-      <p>Avant de répartir, ONEMS repère les échantillons qui ne pourraient pas partir tels quels :</p>
+      <p>Avant de répartir, ONEMS repère les envois-test qui ne pourraient pas partir tels quels :</p>
       <ol class="steps">
         <li><strong>Le nœud de destination n&rsquo;a pas de panéliste actif.</strong> ONEMS cherche un autre nœud valide dans la <strong>même ville de destination</strong> : celui qui reçoit le moins cette semaine et, si possible, un nœud disponible ce jour-là. Le trajet ville → ville ne change pas. Dans l&rsquo;aperçu, cela compte comme <em>Destination réaffectée</em>.</li>
-        <li><strong>La ville d&rsquo;origine n&rsquo;a aucun nœud valide</strong>, ou celle de destination non plus : l&rsquo;échantillon passe dans <a href="#deferred">Échantillons à compenser</a>.</li>
-        <li><strong>Aucun jour valide</strong> pour l&rsquo;échantillon sur tout ce qui reste de son plan (pas seulement sur la période affichée) : il passe dans Échantillons à compenser. S&rsquo;il existe un jour hors période, il est laissé où il est et un avertissement s&rsquo;affiche, pour que vous équilibriez sur une période plus longue.</li>
+        <li><strong>La ville d&rsquo;origine n&rsquo;a aucun nœud valide</strong>, ou celle de destination non plus : l&rsquo;envoi-test passe dans <a href="#deferred">Envois-test à compenser</a>.</li>
+        <li><strong>Aucun jour valide</strong> pour l&rsquo;envoi-test sur tout ce qui reste de son plan (pas seulement sur la période affichée) : il passe dans Envois-test à compenser. S&rsquo;il existe un jour hors période, il est laissé où il est et un avertissement s&rsquo;affiche, pour que vous équilibriez sur une période plus longue.</li>
       </ol>
-      <div class="callout info">Un échantillon auquel quelque chose est lié (matériel retenu, un incident ou une lecture du tag) n&rsquo;est <strong>jamais retiré du plan</strong>. Il est laissé où il est et l&rsquo;aperçu prévient par « Échantillons à compenser impossibles à déplacer car ils sont figés. ».</div>
+      <div class="callout info">Un envoi-test auquel quelque chose est lié (matériel retenu, un incident ou une lecture du tag) n&rsquo;est <strong>jamais retiré du plan</strong>. Il est laissé où il est et l&rsquo;aperçu prévient par « Envois-test à compenser impossibles à déplacer car ils sont figés. ».</div>
     </section>
 
     <section id="logic-equity">
       <h2>2 · Répartition équitable</h2>
-      <p>C&rsquo;est le cœur de l&rsquo;équilibrage. Le principe : <strong>chaque mois conserve son nombre d&rsquo;échantillons</strong> (la saisonnalité du plan est ainsi respectée) et ce nombre est réparti à parts égales entre les places valides du mois.</p>
+      <p>C&rsquo;est le cœur de l&rsquo;équilibrage. Le principe : <strong>chaque mois conserve son nombre d&rsquo;envois-test</strong> (la saisonnalité du plan est ainsi respectée) et ce nombre est réparti à parts égales entre les places valides du mois.</p>
       <ol class="steps">
         <li><strong>Mois → semaines.</strong> Le total du mois est réparti entre ses semaines selon le nombre de jours ouvrés de chacune dans la période. Une semaine de 5 jours reçoit plus qu&rsquo;une semaine de 2.</li>
-        <li><strong>Semaine → nœud et jour.</strong> Avec la politique Quotidienne, chaque semaine est répartie à parts égales entre les cases (nœud valide × jour valide). Avec la politique Hebdomadaire, entre les nœuds valides, et l&rsquo;envoi va au premier jour ouvré de la semaine.</li>
-        <li><strong>Ce qui ne se divise pas exactement.</strong> S&rsquo;il reste un ou deux échantillons, ils vont un par un vers des nœuds différents et des jours différents. De plus, le tour tourne : la prochaine fois que vous équilibrez, ce ne sera pas le même nœud qui sera servi.</li>
-        <li><strong>Déplacer le moins possible.</strong> Chaque case garde ses échantillons jusqu&rsquo;à son objectif (ceux dont la date est la plus proche). Seul l&rsquo;excédent est déplacé, vers des cases du même mois qui ont moins que leur part, en appariant par date pour que chaque échantillon se décale du plus petit nombre de jours.</li>
-        <li><strong>Vérifier chaque destination.</strong> Un échantillon ne va pas un jour où le panéliste de destination est absent, ni vers un nœud qui est à la fois son origine et sa destination. Si cela arrive, il est échangé avec un autre échantillon ou va à la place compatible la plus proche.</li>
+        <li><strong>Semaine → nœud et jour.</strong> Avec la politique Quotidienne, chaque semaine est répartie à parts égales entre les cases (nœud valide × jour valide). Avec la politique Hebdomadaire, entre les nœuds valides, et l&rsquo;envoi-test va au premier jour ouvré de la semaine.</li>
+        <li><strong>Ce qui ne se divise pas exactement.</strong> S&rsquo;il reste un ou deux envois-test, ils vont un par un vers des nœuds différents et des jours différents. De plus, le tour tourne : la prochaine fois que vous équilibrez, ce ne sera pas le même nœud qui sera servi.</li>
+        <li><strong>Déplacer le moins possible.</strong> Chaque case garde ses envois-test jusqu&rsquo;à son objectif (ceux dont la date est la plus proche). Seul l&rsquo;excédent est déplacé, vers des cases du même mois qui ont moins que leur part, en appariant par date pour que chaque envoi-test se décale du plus petit nombre de jours.</li>
+        <li><strong>Vérifier chaque destination.</strong> Un envoi-test ne va pas un jour où le panéliste de destination est absent, ni vers un nœud qui est à la fois son origine et sa destination. Si cela arrive, il est échangé avec un autre envoi-test ou va à la place compatible la plus proche.</li>
       </ol>
       <h3>Exemple</h3>
-      <p>Nakuru a 15 échantillons en attente sur une semaine de 5 jours ouvrés. NAK-03 n&rsquo;a pas de panéliste et Peter (NAK-02) est absent le mardi et le mercredi.</p>
+      <p>Nakuru a 15 envois-test en attente sur une semaine de 5 jours ouvrés. NAK-03 n&rsquo;a pas de panéliste et Peter (NAK-02) est absent le mardi et le mercredi.</p>
       <div class="two">
         <div>
           <div class="app" role="img" aria-label="Avant l&rsquo;équilibrage"><div class="app-bar"><i></i><i></i><i></i><span>Avant</span></div>
@@ -525,31 +525,31 @@
             </tbody></table></div></div>
         </div>
       </div>
-      <p class="cap">Il y a 8 cases valides (5 jours pour NAK-01 et 3 pour NAK-02) pour 15 échantillons : 1 par case, et il en reste 7, répartis un par un. On obtient sept cases à 2 et une à 1. NAK-03 reste vide car il n&rsquo;a pas de panéliste, et Peter ne reçoit rien ses jours d&rsquo;absence. La semaine compte toujours 15 échantillons.</p>
+      <p class="cap">Il y a 8 cases valides (5 jours pour NAK-01 et 3 pour NAK-02) pour 15 envois-test : 1 par case, et il en reste 7, répartis un par un. On obtient sept cases à 2 et une à 1. NAK-03 reste vide car il n&rsquo;a pas de panéliste, et Peter ne reçoit rien ses jours d&rsquo;absence. La semaine compte toujours 15 envois-test.</p>
     </section>
 
     <section id="logic-compensate">
       <h2>3 · Réintroduire les compensations</h2>
-      <p>Après la répartition, ONEMS essaie de remettre dans le plan les <a href="#deferred">Échantillons à compenser</a> de la ville :</p>
+      <p>Après la répartition, ONEMS essaie de remettre dans le plan les <a href="#deferred">Envois-test à compenser</a> de la ville :</p>
       <ol class="steps">
-        <li><strong>D&rsquo;abord, ils remplacent des échantillons POBOX.</strong> Si, sur un nœud et un jour, il y a un échantillon créé par POBOX, l&rsquo;échantillon à compenser prend sa place : même nœud d&rsquo;origine, même jour, mais avec sa propre destination (son trajet d&rsquo;origine). Le plan est ainsi respecté sans ajouter d&rsquo;envoi supplémentaire.</li>
-        <li><strong>Sinon, ils sont placés dans une place libre :</strong> le jour qui compte le moins d&rsquo;envois sur le nœud d&rsquo;origine, un jour valide, qui peut être postérieur à la date de fin de leur plan ; le plan doit rester actif.</li>
-        <li><strong>Limites :</strong> au maximum <strong>un</strong> échantillon compensé par nœud d&rsquo;origine et par jour, et un par nœud de destination et par jour. Ils ne sont jamais placés aujourd&rsquo;hui, car les rappels du jour ont peut-être déjà été envoyés.</li>
+        <li><strong>D&rsquo;abord, ils remplacent des envois-test POBOX.</strong> Si, sur un nœud et un jour, il y a un envoi-test créé par POBOX, l&rsquo;envoi-test à compenser prend sa place : même nœud d&rsquo;origine, même jour, mais avec sa propre destination (son trajet d&rsquo;origine). Le plan est ainsi respecté sans ajouter d&rsquo;envoi-test supplémentaire.</li>
+        <li><strong>Sinon, ils sont placés dans une place libre :</strong> le jour qui compte le moins d&rsquo;envois-test sur le nœud d&rsquo;origine, un jour valide, qui peut être postérieur à la date de fin de leur plan ; le plan doit rester actif.</li>
+        <li><strong>Limites :</strong> au maximum <strong>un</strong> envoi-test compensé par nœud d&rsquo;origine et par jour, et un par nœud de destination et par jour. Ils ne sont jamais placés aujourd&rsquo;hui, car les rappels du jour ont peut-être déjà été envoyés.</li>
         <li><strong>Ceux qui ne rentrent pas</strong> continuent d&rsquo;attendre, avec leur motif.</li>
       </ol>
-      <div class="callout info">Un échantillon réintroduit qui se trouve déjà sur une place valide reste <strong>fixe</strong> : les équilibrages suivants ne le déplacent pas.</div>
+      <div class="callout info">Un envoi-test réintroduit qui se trouve déjà sur une place valide reste <strong>fixe</strong> : les équilibrages suivants ne le déplacent pas.</div>
     </section>
 
     <section id="logic-pobox">
       <h2>4 · POBOX</h2>
-      <p>Uniquement si POBOX est actif pour la ville. Pour chaque jour ouvré sans aucun envoi depuis la ville, ONEMS essaie, dans cet ordre :</p>
+      <p>Uniquement si POBOX est actif pour la ville. Pour chaque jour ouvré sans aucun dépôt depuis la ville, ONEMS essaie, dans cet ordre :</p>
       <ol class="steps">
-        <li><strong>Un échantillon réintroduit le couvre-t-il déjà ?</strong> Alors rien d&rsquo;autre n&rsquo;est nécessaire.</li>
-        <li><strong>Déplacer :</strong> il amène un échantillon en attente du jour le plus proche qui compte 2 envois ou plus. Il cherche d&rsquo;abord dans la même semaine, puis dans les semaines voisines.</li>
-        <li><strong>Créer :</strong> s&rsquo;il n&rsquo;y a rien à déplacer, il crée un nouvel échantillon (Extra POBOX).
+        <li><strong>Un envoi-test réintroduit le couvre-t-il déjà ?</strong> Alors rien d&rsquo;autre n&rsquo;est nécessaire.</li>
+        <li><strong>Déplacer :</strong> il amène un envoi-test en attente du jour le plus proche qui compte 2 envois-test ou plus. Il cherche d&rsquo;abord dans la même semaine, puis dans les semaines voisines.</li>
+        <li><strong>Créer :</strong> s&rsquo;il n&rsquo;y a rien à déplacer, il crée un nouvel envoi-test (Extra POBOX).
           <ul>
             <li><strong>Produit :</strong> s&rsquo;il existe une répartition par produit, celui qui est le plus en dessous de son pourcentage ; sinon, le plan le moins avancé ce jour-là.</li>
-            <li><strong>Origine :</strong> le nœud de la ville qui a le moins d&rsquo;envois cette semaine.</li>
+            <li><strong>Origine :</strong> le nœud de la ville qui a le moins d&rsquo;envois-test cette semaine.</li>
             <li><strong>Destination :</strong> un nœud valide d&rsquo;une autre ville, en privilégiant les villes déjà destinataires dans ce plan et le nœud qui reçoit le moins.</li>
           </ul>
         </li>
@@ -560,12 +560,12 @@
     <section id="logic-rules">
       <h2>Règles jamais enfreintes</h2>
       <ul>
-        <li>Seuls les échantillons <strong>en attente</strong> sont déplacés. Les échantillons expédiés et reçus ne sont pas touchés.</li>
+        <li>Seuls les envois-test <strong>en attente</strong> sont déplacés. Les envois-test déposés et reçus ne sont pas touchés.</li>
         <li>Rien ne change <strong>d&rsquo;aujourd&rsquo;hui jusqu&rsquo;à la date du gel</strong>.</li>
         <li>Rien n&rsquo;est jamais programmé dans le passé, un jour non ouvré ni un jour d&rsquo;absence du panéliste d&rsquo;origine ou de destination.</li>
-        <li>La <strong>ville d&rsquo;origine</strong> et la <strong>ville de destination</strong> de chaque échantillon ne changent pas. Au plus, le nœud change au sein de la même ville.</li>
-        <li>Le <strong>total de chaque mois</strong> est conservé. Seul POBOX peut ajouter des échantillons, et seul le manque de place peut en mettre de côté.</li>
-        <li>À l&rsquo;application, on enregistre <strong>tout ou rien</strong> : si quelque chose ne colle pas, aucun échantillon de cette ville n&rsquo;est modifié.</li>
+        <li>La <strong>ville d&rsquo;origine</strong> et la <strong>ville de destination</strong> de chaque envoi-test ne changent pas. Au plus, le nœud change au sein de la même ville.</li>
+        <li>Le <strong>total de chaque mois</strong> est conservé. Seul POBOX peut ajouter des envois-test, et seul le manque de place peut en mettre de côté.</li>
+        <li>À l&rsquo;application, on enregistre <strong>tout ou rien</strong> : si quelque chose ne colle pas, aucun envoi-test de cette ville n&rsquo;est modifié.</li>
         <li>Si deux personnes appliquent en même temps sur la même ville, la seconde calcule sur le résultat de la première.</li>
       </ul>
     </section>
@@ -573,11 +573,11 @@
     <section id="faq">
       <h2>Questions</h2>
       <details><summary>J&rsquo;ai équilibré et presque rien n&rsquo;a changé. Est-ce normal ?</summary><div>Oui. L&rsquo;équilibrage déplace le minimum. Si la ville est déjà bien répartie, l&rsquo;aperçu indique « Aucun équilibrage nécessaire : la ville est déjà bien équilibrée ! ». Vérifiez aussi le gel : ce qui tombe avant cette date n&rsquo;est pas déplacé.</div></details>
-      <details><summary>Pourquoi les échantillons à compenser ne sont-ils pas placés ?</summary><div>Regardez le <strong>Motif d&rsquo;attente</strong>. Le plus souvent, la ville d&rsquo;origine ou celle de destination n&rsquo;a aucun panéliste actif. Ils seront placés d&rsquo;eux-mêmes dès qu&rsquo;elle en aura un et que vous relancerez l&rsquo;équilibrage.</div></details>
-      <details><summary>Pourquoi les échantillons Extra POBOX ne diminuent-ils pas après l&rsquo;équilibrage ?</summary><div>Les échantillons à compenser ne remplacent un POBOX que si le trajet de la compensation a un panéliste à l&rsquo;origine et à la destination ce jour-là. Si la ville de destination n&rsquo;a pas de panéliste, le POBOX reste.</div></details>
-      <details><summary>Un échantillon peut-il changer de ville ?</summary><div>Non. Changer de ville modifierait le trajet mesuré. Il peut seulement changer de nœud au sein de la même ville.</div></details>
-      <details><summary>Que deviennent les échantillons de cette semaine ?</summary><div>Avec le gel par défaut (dimanche de cette semaine), ils ne sont pas touchés. Si vous voulez que l&rsquo;équilibrage les réorganise aussi, mettez une date de gel antérieure ou effacez-la.</div></details>
-      <details><summary>Quelle différence entre Quotidienne et Hebdomadaire ?</summary><div>Avec Quotidienne, la répartition se fait jour par jour. Avec Hebdomadaire, seule la semaine compte et tous les échantillons de la semaine sont placés sur son premier jour ouvré. Avec POBOX, c&rsquo;est toujours Quotidienne.</div></details>
+      <details><summary>Pourquoi les envois-test à compenser ne sont-ils pas placés ?</summary><div>Regardez le <strong>Motif d&rsquo;attente</strong>. Le plus souvent, la ville d&rsquo;origine ou celle de destination n&rsquo;a aucun panéliste actif. Ils seront placés d&rsquo;eux-mêmes dès qu&rsquo;elle en aura un et que vous relancerez l&rsquo;équilibrage.</div></details>
+      <details><summary>Pourquoi les envois-test Extra POBOX ne diminuent-ils pas après l&rsquo;équilibrage ?</summary><div>Les envois-test à compenser ne remplacent un POBOX que si le trajet de la compensation a un panéliste à l&rsquo;origine et à la destination ce jour-là. Si la ville de destination n&rsquo;a pas de panéliste, le POBOX reste.</div></details>
+      <details><summary>Un envoi-test peut-il changer de ville ?</summary><div>Non. Changer de ville modifierait le trajet mesuré. Il peut seulement changer de nœud au sein de la même ville.</div></details>
+      <details><summary>Que deviennent les envois-test de cette semaine ?</summary><div>Avec le gel par défaut (dimanche de cette semaine), ils ne sont pas touchés. Si vous voulez que l&rsquo;équilibrage les réorganise aussi, mettez une date de gel antérieure ou effacez-la.</div></details>
+      <details><summary>Quelle différence entre Quotidienne et Hebdomadaire ?</summary><div>Avec Quotidienne, la répartition se fait jour par jour. Avec Hebdomadaire, seule la semaine compte et tous les envois-test de la semaine sont placés sur son premier jour ouvré. Avec POBOX, c&rsquo;est toujours Quotidienne.</div></details>
       <details><summary>Puis-je annuler un équilibrage ?</summary><div>Il n&rsquo;y a pas de bouton pour annuler. C&rsquo;est pourquoi il y a un aperçu : vérifiez-le avant d&rsquo;appliquer. Si quelque chose ne vous convient pas, cliquez sur Annuler.</div></details>
       <details><summary>Qui voit cet écran ?</summary><div>Les utilisateurs admin et superadmin. Chaque compte ne voit que ses villes et ses plans.</div></details>
     </section>

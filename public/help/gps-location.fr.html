@@ -298,13 +298,13 @@
   <div class="page">
     <header>
       <h2>Localisation GPS lors de la déclaration</h2>
-      <p>Le ONE bot enregistre la position du téléphone du panéliste lorsqu&rsquo;il déclare un envoi ou une réception. Vous pouvez ainsi vérifier qu&rsquo;il le fait au bureau de poste ou à sa boîte postale, et voir qui ne la donne pas.</p>
+      <p>Le ONE bot enregistre la position du téléphone du panéliste lorsqu&rsquo;il déclare un dépôt ou une réception. Vous pouvez ainsi vérifier qu&rsquo;il le fait au bureau de poste ou à sa boîte postale, et voir qui ne la donne pas.</p>
     </header>
 
     <section id="overview">
       <h2>Ce que c&rsquo;est et pourquoi</h2>
       <div class="grid">
-        <div class="card"><h4>Uniquement en déclarant</h4><p>Le bot demande la position quand le panéliste commence à confirmer un envoi ou une réception. Il n&rsquo;y a jamais de suivi continu.</p></div>
+        <div class="card"><h4>Uniquement en déclarant</h4><p>Le bot demande la position quand le panéliste commence à confirmer un dépôt ou une réception. Il n&rsquo;y a jamais de suivi continu.</p></div>
         <div class="card"><h4>Comparée au bureau</h4><p>ONEMS mesure la distance au <strong>centre postal le plus proche de la ville du panéliste</strong> qui a des coordonnées.</p></div>
         <div class="card"><h4>Vous la voyez à deux endroits</h4><p>Dans <strong>Incidents &rsaquo; Incidents signalés</strong> (catégorie <em>Localisation GPS</em>) et dans le <strong>rapport d&rsquo;opération</strong> par e-mail.</p></div>
       </div>
@@ -313,7 +313,7 @@
 
     <section id="rule">
       <h2>La règle d&rsquo;or</h2>
-      <div class="callout ok"><strong>Une déclaration n&rsquo;est jamais bloquée ni perdue à cause du GPS.</strong> Si le panéliste ne donne pas l&rsquo;autorisation, ne partage pas sa position ou si son GPS ne marche pas, l&rsquo;envoi ou la réception sont enregistrés quand même. Seul le statut de la position est noté et, si besoin, un incident est ouvert pour vous.</div>
+      <div class="callout ok"><strong>Une déclaration n&rsquo;est jamais bloquée ni perdue à cause du GPS.</strong> Si le panéliste ne donne pas l&rsquo;autorisation, ne partage pas sa position ou si son GPS ne marche pas, le dépôt ou la réception sont enregistrés quand même. Seul le statut de la position est noté et, si besoin, un incident est ouvert pour vous.</div>
     </section>
 
     <section id="consent">
@@ -349,7 +349,7 @@
             <li>Quand le panéliste appuie sur <span class="btn">Confirmer un envoi</span> ou <span class="btn">Confirmer une réception</span>, le bot demande la position <strong>une fois par visite</strong> : une position valide couvre tout ce qu&rsquo;il déclare dans les <strong>30 minutes</strong> suivantes.</li>
             <li>En bas, à la place du clavier, apparaît le bouton <strong>📍 Partager ma position</strong>. S&rsquo;il ne le voit pas, il touche l&rsquo;icône ⌨ à côté de la zone de texte.</li>
             <li>La localisation du téléphone doit être activée dans les <strong>Réglages</strong> : Telegram ne peut pas l&rsquo;activer.</li>
-            <li>Le bot supprime de la conversation le message de position et réaffiche l&rsquo;envoi choisi, le mode réception ou la liste, pour reprendre là où il en était.</li>
+            <li>Le bot supprime de la conversation le message de position et réaffiche l&rsquo;envoi-test choisi, le mode réception ou la liste, pour reprendre là où il en était.</li>
           </ol>
           <div class="callout info"><strong>Telegram sur ordinateur</strong> ne peut pas envoyer la position. Le panéliste doit déclarer depuis son téléphone.</div>
         </div>
@@ -387,17 +387,17 @@
       <h2>Incident « Localisation GPS »</h2>
       <p>Chaque problème de GPS ouvre un incident de catégorie <strong>Localisation GPS</strong> dans <strong>Incidents &rsaquo; Incidents signalés</strong>.</p>
       <ul>
-        <li><strong>Un incident par visite</strong>, pas par colis : il regroupe tous les envois et réceptions de cette visite, avec l&rsquo;étiquette, le type (<em>Envoyé</em> / <em>Reçu</em>), le statut et la <em>Distance à la référence</em>.</li>
+        <li><strong>Un incident par visite</strong>, pas par colis : il regroupe tous les dépôts et réceptions de cette visite, avec l&rsquo;étiquette, le type (<em>Déposé</em> / <em>Reçu</em>), le statut et la <em>Distance à la référence</em>.</li>
         <li>Il s&rsquo;ouvre quand une déclaration reste sans position, avec « GPS ne marche pas », avec une position peu précise ou loin du bureau.</li>
         <li>Il passe à <span class="badge b-green">Résolue automatiquement</span> si une position valide arrive dans les 30 minutes et que toutes ses déclarations deviennent correctes.</li>
         <li>Si le panéliste appuie sur <strong>❌ Je refuse</strong>, <strong>un seul</strong> incident est ouvert (pas un par visite) avec le texte <em>Le panéliste n'a pas donné la permission d'enregistrer sa position</em>.</li>
       </ul>
-      <div class="callout ok"><strong>Ensuite :</strong> parlez au panéliste si nécessaire et résolvez l&rsquo;incident avec une note, comme les autres. L&rsquo;envoi ou la réception sont déjà enregistrés : il n&rsquo;y a rien à corriger.</div>
+      <div class="callout ok"><strong>Ensuite :</strong> parlez au panéliste si nécessaire et résolvez l&rsquo;incident avec une note, comme les autres. Le dépôt ou la réception sont déjà enregistrés : il n&rsquo;y a rien à corriger.</div>
     </section>
 
     <section id="statuses">
       <h2>Statuts de la position</h2>
-      <p>Chaque envoi et chaque réception gardent l&rsquo;un de ces statuts. Les déclarations antérieures à la mise en service n&rsquo;ont pas de statut et ne comptent pas.</p>
+      <p>Chaque dépôt et chaque réception gardent l&rsquo;un de ces statuts. Les déclarations antérieures à la mise en service n&rsquo;ont pas de statut et ne comptent pas.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Statut</th><th>Signification</th></tr></thead>
         <tbody>

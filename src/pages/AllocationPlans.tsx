@@ -552,7 +552,7 @@ export function AllocationPlans() {
     const headers = [
       'Event ID',
       'Plan Name',
-      'Carrier',
+      'Operator',
       'Product',
       'Origin City',
       'Origin Node',
@@ -564,10 +564,10 @@ export function AllocationPlans() {
       'Year',
       'Status',
       'Tag ID',
-      'Sent At',
+      'Posted At',
       'Received At',
-      'Origin Panelist',
-      'Destination Panelist',
+      'Sender Panellist',
+      'Receiver Panellist',
       'Origin Availability',
       'Destination Availability'
     ]

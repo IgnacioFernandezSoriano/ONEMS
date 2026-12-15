@@ -227,14 +227,14 @@
     <nav class="nav" id="nav">
       <h3>Primeiros passos</h3>
       <a href="#overview">O que é o Carrier Link</a>
-      <a href="#carrier">Como funciona para a transportadora</a>
+      <a href="#carrier">Como funciona para o operador postal</a>
       <a href="#order">A ordem de trabalho</a>
       <h3>Os ecrãs</h3>
       <a href="#reading-points">Pontos de leitura</a>
       <a href="#connectors">Conectores</a>
-      <a href="#generator">Gerador de alocação</a>
-      <a href="#balancing">Balanceamento de carga</a>
-      <a href="#records">Planos de alocação</a>
+      <a href="#generator">Gerador de planos de postagem</a>
+      <a href="#balancing">Balanceamento da carga dos painelistas</a>
+      <a href="#records">Planos de postagem</a>
       <a href="#samples">Amostras</a>
       <a href="#monitor">Monitor de capturas</a>
       <a href="#incidents">Incidentes</a>
@@ -249,79 +249,79 @@
   <main class="main">
   <div class="page">
     <header>
-      <h2>Carrier Link: amostras a partir dos registos do transportador</h2>
+      <h2>Carrier Link: amostras a partir dos registos do operador postal</h2>
       <p>O que é, por que ordem se configura e como se usam, com o Carrier Link, os ecrãs habituais do E2E e os dois próprios do Carrier Link.</p>
     </header>
 
     <section id="overview">
     <h2>O que é o Carrier Link</h2>
-<p>Até agora o ONEMS mede com envios de teste que os painelistas movimentam (E2E) e com leituras RFID em centros postais (diagnóstico). O <strong>Carrier Link</strong> acrescenta uma terceira fonte: o ONEMS retira <strong>ao acaso</strong> envios reais já fechados dos registos do próprio transportador (a sua leitura de saída e a sua leitura de chegada) e usa-os como amostras.</p>
+<p>Até agora o ONEMS mede com objetos de teste que os painelistas movimentam (E2E) e com leituras RFID em centros postais (diagnóstico). O <strong>Carrier Link</strong> acrescenta uma terceira fonte: o ONEMS retira <strong>ao acaso</strong> envios reais já fechados dos registos do próprio operador postal (a sua leitura de saída e a sua leitura de chegada) e usa-os como amostras.</p>
 <div class="grid">
-  <div class="card"><h4>Amostras ao acaso</h4><p>O transportador envia todos os seus envios completos de cada período e o ONEMS faz o sorteio. O sorteio pode ser reproduzido perante um auditor.</p></div>
+  <div class="card"><h4>Amostras ao acaso</h4><p>O operador postal envia todos os seus envios completos de cada período e o ONEMS faz o sorteio. O sorteio pode ser reproduzido perante um auditor.</p></div>
   <div class="card"><h4>Registos já fechados</h4><p>Só se usam envios com leitura de início e de chegada, porque assim sabe-se que rota (de cidade a cidade) fizeram.</p></div>
   <div class="card"><h4>Mesmos relatórios</h4><p>Não há relatórios novos: as amostras aparecem nos relatórios E2E e de diagnóstico de sempre, marcadas com a origem «carrier».</p></div>
 </div>
 <p>Em vez de um painelista de origem e outro de destino, cada amostra tem um <strong>ponto de leitura de início</strong> e um <strong>de fim</strong>. O tempo E2E vai da primeira leitura no início à última no fim.</p>
-<div class="callout info"><strong>Quantas amostras.</strong> Não há um limite fixo: o número é fixado pelo plano, e o teto real é o tráfego da transportadora em cada rota. As quotas repartem-se por rota (de cidade a cidade) e semana, sem que tenha de escolher os envios um a um.</div>
-<div class="callout warn"><strong>O que não se vê.</strong> Só entram envios que chegaram. Os que nunca chegam ou ficam noutra cidade não aparecem como amostra, e não há seguimento das saídas. Também não há rotas dentro da mesma cidade. O padrão de entrega só afeta a análise dos relatórios, nunca a captura nem o plano.</div>
-<div class="callout info"><strong>Não há uma secção à parte.</strong> O Carrier Link não é um módulo separado: tudo vive dentro do E2E. A única coisa que muda é a <strong>forma de captura</strong> do dado (painelistas ou transportadora), que se escolhe <strong>por transportadora</strong> em <strong>Transportadoras e produtos</strong>: <em>Painelistas</em>, <em>Carrier Link</em> ou <em>Ambos</em>. Uma mesma transportadora pode usar os dois sistemas ao mesmo tempo. As transportadoras que usam só painelistas funcionam exatamente como antes.</div>
+<div class="callout info"><strong>Quantas amostras.</strong> Não há um limite fixo: o número é fixado pelo plano, e o teto real é o tráfego do operador postal em cada rota. As quotas repartem-se por rota (de cidade a cidade) e semana, sem que tenha de escolher os envios um a um.</div>
+<div class="callout warn"><strong>O que não se vê.</strong> Só entram envios que chegaram. Os que nunca chegam ou ficam noutra cidade não aparecem como amostra, e não há seguimento das saídas. Também não há rotas dentro da mesma cidade. O padrão de serviço só afeta a análise dos relatórios, nunca a captura nem o plano.</div>
+<div class="callout info"><strong>Não há uma secção à parte.</strong> O Carrier Link não é um módulo separado: tudo vive dentro do E2E. A única coisa que muda é a <strong>forma de captura</strong> do dado (painelistas ou operador postal), que se escolhe <strong>por operador postal</strong> em <strong>Operadores postais e produtos</strong>: <em>Painelistas</em>, <em>Carrier Link</em> ou <em>Ambos</em>. Um mesmo operador postal pode usar os dois sistemas ao mesmo tempo. Os operadores postais que usam só painelistas funcionam exatamente como antes.</div>
     </section>
 
     <section id="carrier">
-    <h2>Como funciona para a transportadora</h2>
-<p>A transportadora <strong>não decide o que enviar: decide o plano</strong>. Antes de cada entrega, o programa dela pergunta ao ONEMS o que precisamos e, com essa resposta, executa as suas próprias consultas nos seus sistemas para extrair <strong>todos</strong> os envios que correspondem. Não sorteia, não filtra por conta própria e o ONEMS nunca entra nos seus sistemas.</p>
+    <h2>Como funciona para o operador postal</h2>
+<p>O operador postal <strong>não decide o que enviar: decide o plano</strong>. Antes de cada entrega, o programa dele pergunta ao ONEMS o que precisamos e, com essa resposta, executa as suas próprias consultas nos seus sistemas para extrair <strong>todos</strong> os envios que correspondem. Não sorteia, não filtra por conta própria e o ONEMS nunca entra nos seus sistemas.</p>
 <div class="flow">
   <div class="node"><span class="tag">1 &middot; Regulador</span><b>O plano</b>Que produto, que rotas, que datas e quantas amostras.</div>
   <div class="arrow">&rarr;</div>
-  <div class="node"><span class="tag">2 &middot; Transportadora</span><b>Consulta</b>Pergunta ao ONEMS o que precisamos para o próximo período.</div>
+  <div class="node"><span class="tag">2 &middot; Operador postal</span><b>Consulta</b>Pergunta ao ONEMS o que precisamos para o próximo período.</div>
   <div class="arrow">&rarr;</div>
-  <div class="node"><span class="tag">3 &middot; Transportadora</span><b>Entrega</b>Extrai e envia todos os envios completos do período.</div>
+  <div class="node"><span class="tag">3 &middot; Operador postal</span><b>Entrega</b>Extrai e envia todos os envios completos do período.</div>
   <div class="arrow">&rarr;</div>
-  <div class="node"><span class="tag">4 &middot; ONEMS</span><b>Sorteio</b>Verifica, sorteia e cria as amostras. A transportadora nunca sabe quais.</div>
+  <div class="node"><span class="tag">4 &middot; ONEMS</span><b>Sorteio</b>Verifica, sorteia e cria as amostras. O operador postal nunca sabe quais.</div>
 </div>
-<h3>O que o ONEMS diz à transportadora</h3>
+<h3>O que o ONEMS diz ao operador postal</h3>
 <div class="table-wrap"><table>
 <tr><th>O quê</th><th>De onde vem</th></tr>
-<tr><td>Produtos a enviar, com os códigos da transportadora</td><td>Produto do plano e equivalências de produto do <strong>Conector</strong></td></tr>
+<tr><td>Produtos a enviar, com os códigos do operador postal</td><td>Produto do plano e equivalências de produto do <strong>Conector</strong></td></tr>
 <tr><td>Pontos de leitura e o seu papel (início, fim, intermédio)</td><td><strong>Pontos de leitura</strong> das cidades do plano</td></tr>
 <tr><td>Datas a entregar (o próximo período)</td><td>Datas do plano aplicado e calendário do conector</td></tr>
 <tr><td>Campos a enviar e formato de data e hora</td><td>Equivalências de campos do <strong>Conector</strong></td></tr>
 <tr><td>Se é preciso enviar todas as leituras</td><td>Opção de diagnóstico do plano</td></tr>
 <tr><td>A consulta SQL de extração já preenchida (opcional)</td><td>Tudo o anterior, para PostgreSQL, Oracle ou SQL Server</td></tr>
 </table></div>
-<div class="callout warn">Sem um plano aplicado que cubra essas datas, o ONEMS responde à transportadora que não há nada a entregar. Por isso é preciso um plano aplicado mesmo para as entregas de teste.</div>
-<h3>O que a transportadora tem de fazer</h3>
+<div class="callout warn">Sem um plano aplicado que cubra essas datas, o ONEMS responde ao operador postal que não há nada a entregar. Por isso é preciso um plano aplicado mesmo para as entregas de teste.</div>
+<h3>O que o operador postal tem de fazer</h3>
 <ul>
   <li><strong>Um envio completo</strong> é um envio de um produto do plano cuja última leitura num ponto de fim cai dentro do período e que tem antes uma leitura num ponto de início. Vai com todas as suas leituras nos pontos acordados.</li>
-  <li>O ficheiro vai em <strong>JSON Lines ou CSV</strong>, sem compressão, com os nomes de campo da própria transportadora e <strong>sem dados pessoais</strong>.</li>
+  <li>O ficheiro vai em <strong>JSON Lines ou CSV</strong>, sem compressão, com os nomes de campo da próprio operador postal e <strong>sem dados pessoais</strong>.</li>
   <li>Entrega os períodos <strong>por ordem</strong>, sem saltar nenhum, antes da hora do calendário mais a margem. Um período sem envios entrega-se na mesma, com o ficheiro vazio.</li>
   <li>Não pode retirar envios pelo seu tempo de trânsito, por incidentes nem por erros de dados.</li>
   <li>Um período <strong>rejeitado</strong> corrige-se e reenvia-se; um <strong>processado</strong> não se reenvia.</li>
 </ul>
-<p>Em troca, a transportadora vê o resultado de cada entrega (linhas lidas, envios válidos e rejeitados por motivo, e <strong>quantos</strong> foram sorteados, nunca quais) e recebe por e-mail os avisos dos seus próprios problemas.</p>
-<div class="callout info"><strong>Manual técnico.</strong> O detalhe para a equipa informática da transportadora (API, formato do ficheiro, erros e testes de conformidade) está no manual de ligação, que a equipa ONEMS fornece à transportadora.</div>
+<p>Em troca, o operador postal vê o resultado de cada entrega (linhas lidas, envios válidos e rejeitados por motivo, e <strong>quantos</strong> foram sorteados, nunca quais) e recebe por e-mail os avisos dos seus próprios problemas.</p>
+<div class="callout info"><strong>Manual técnico.</strong> O detalhe para a equipa informática do operador postal (API, formato do ficheiro, erros e testes de conformidade) está no manual de ligação, que a equipa ONEMS fornece ao operador postal.</div>
     </section>
 
     <section id="order">
     <h2>A ordem de trabalho</h2>
 <ol class="steps">
-  <li><strong>Forma de captura.</strong> Em <strong>Operadores e Produtos</strong>, escolha para cada operador a sua <strong>Forma de captura</strong>: Painelistas, Carrier Link ou Ambos. Aí também pode indicar o <strong>e-mail de avisos do Carrier Link</strong> da transportadora (opcional).</li>
-  <li><strong>Pontos de leitura.</strong> Em <strong>Pontos de leitura</strong> (menu E2E ▸ Configuração ▸ Carrier Link), registe os locais da transportadora onde cada envio é lido e diga em que cidade começam ou terminam as rotas. Cada cidade precisa de pelo menos um ponto de início e um de fim.</li>
-  <li><strong>Conector.</strong> Em <strong>Conectores</strong> (mesmo submenu), crie o conector da transportadora: as equivalências de campos e de produto, o calendário de entregas e a chave. Enquanto estiver em Testes, as entregas são verificadas e contadas mas não criam amostras.</li>
-  <li><strong>Padrão de entrega.</strong> Em <strong>E2E: SLA</strong>, verifique que cada rota tem o seu padrão e, se quiser comparar com os painelistas, o tempo de equivalência (ver <a href="#equivalence">O tempo de equivalência</a>).</li>
-  <li><strong>Gerar e aplicar o plano.</strong> Em <strong>Gerador de Alocações</strong>, escolha o operador com a forma de captura Carrier Link, gere a pré-visualização, guarde o plano e carregue em <span class="btn primary">Aplicar</span>.</li>
+  <li><strong>Forma de captura.</strong> Em <strong>Operadores postais e produtos</strong>, escolha para cada operador postal a sua <strong>Forma de captura</strong>: Painelistas, Carrier Link ou Ambos. Aí também pode indicar o <strong>e-mail de avisos do Carrier Link</strong> do operador postal (opcional).</li>
+  <li><strong>Pontos de leitura.</strong> Em <strong>Pontos de leitura</strong> (menu E2E ▸ Configuração ▸ Carrier Link), registe os locais do operador postal onde cada envio é lido e diga em que cidade começam ou terminam as rotas. Cada cidade precisa de pelo menos um ponto de início e um de fim.</li>
+  <li><strong>Conector.</strong> Em <strong>Conectores</strong> (mesmo submenu), crie o conector do operador postal: as equivalências de campos e de produto, o calendário de entregas e a chave. Enquanto estiver em Testes, as entregas são verificadas e contadas mas não criam amostras.</li>
+  <li><strong>Padrão de serviço.</strong> Em <strong>E2E: SLA</strong>, verifique que cada rota tem o seu padrão e, se quiser comparar com os painelistas, o tempo de equivalência (ver <a href="#equivalence">O tempo de equivalência</a>).</li>
+  <li><strong>Gerar e aplicar o plano.</strong> Em <strong>Gerador de planos de postagem</strong>, escolha o operador postal com a forma de captura Carrier Link, gere a pré-visualização, guarde o plano e carregue em <span class="btn primary">Aplicar</span>.</li>
   <li><strong>Ativar o conector.</strong> Quando tudo estiver pronto, passe o conector de Testes a Ativo. A partir daí cada entrega cria amostras.</li>
   <li><strong>Acompanhamento.</strong> Em <strong>Monitor de capturas</strong> acompanhe as entregas e os alertas, em <strong>Incidentes</strong> os problemas que requerem atenção, e em <strong>Amostras</strong> as amostras à medida que entram (menu Base de Dados ▸ Carrier Link).</li>
 </ol>
-<div class="callout ok"><strong>E depois:</strong> em cada dia de entrega a transportadora pergunta ao ONEMS o que o plano precisa e envia um ficheiro com todos os envios do período. O ONEMS verifica-o, conta-o, faz o seu próprio sorteio e coloca as amostras nos relatórios E2E. Se uma entrega não chega ou é rejeitada, o ONEMS abre um incidente e avisa por e-mail.</div>
+<div class="callout ok"><strong>E depois:</strong> em cada dia de entrega o operador postal pergunta ao ONEMS o que o plano precisa e envia um ficheiro com todos os envios do período. O ONEMS verifica-o, conta-o, faz o seu próprio sorteio e coloca as amostras nos relatórios E2E. Se uma entrega não chega ou é rejeitada, o ONEMS abre um incidente e avisa por e-mail.</div>
     </section>
 
     <section id="reading-points">
     <h2>Pontos de leitura</h2>
-<p>Ecrã <strong>Pontos de leitura</strong>. Um ponto de leitura é um local (e, se se quiser, um modo: aceitação, saída, entrega...) onde o transportador lê os envios. Cada ponto está num centro postal e, portanto, numa cidade.</p>
+<p>Ecrã <strong>Pontos de leitura</strong>. Um ponto de leitura é um local (e, se se quiser, um modo: aceitação, saída, entrega...) onde o operador postal lê os envios. Cada ponto está num centro postal e, portanto, numa cidade.</p>
 <ol class="steps">
-  <li>Escolha o transportador e prima <span class="btn primary">Adicionar ponto de leitura</span>.</li>
-  <li>Escreva o <strong>local</strong> (o código que o transportador usa) e, se for caso disso, o <strong>modo</strong>. Se deixar o modo vazio, o ponto aceita qualquer modo.</li>
+  <li>Escolha o operador postal e prima <span class="btn primary">Adicionar ponto de leitura</span>.</li>
+  <li>Escreva o <strong>local</strong> (o código que o operador postal usa) e, se for caso disso, o <strong>modo</strong>. Se deixar o modo vazio, o ponto aceita qualquer modo.</li>
   <li>Escolha o <strong>centro postal</strong>. A cidade vem do centro.</li>
   <li>Escolha o <strong>papel na rota</strong>: Início, Fim, Início e fim, ou Intermédio.</li>
 </ol>
@@ -331,14 +331,14 @@
 
     <section id="connectors">
     <h2>Conectores</h2>
-<p>Ecrã <strong>Conectores</strong>. O conector é o canal pelo qual a transportadora entrega os seus dados ao ONEMS. Há um ou vários por transportadora.</p>
+<p>Ecrã <strong>Conectores</strong>. O conector é o canal pelo qual o operador postal entrega os seus dados ao ONEMS. Há um ou vários por operador postal.</p>
 <h3>O que se configura</h3>
 <ul>
-  <li><strong>Calendário de entregas:</strong> os dias em que a transportadora entrega um ficheiro e a hora aproximada. Cada entrega cobre os dias desde o dia de entrega anterior: diária = o dia anterior; semanal = os 7 dias anteriores; várias por semana = os dias intermédios. O ecrã mostra a frequência, o <strong>próximo período</strong> a entregar e a última entrega.</li>
+  <li><strong>Calendário de entregas:</strong> os dias em que o operador postal entrega um ficheiro e a hora aproximada. Cada entrega cobre os dias desde o dia de entrega anterior: diária = o dia anterior; semanal = os 7 dias anteriores; várias por semana = os dias intermédios. O ecrã mostra a frequência, o <strong>próximo período</strong> a entregar e a última entrega.</li>
   <li><strong>Margem antes de «não recebida»:</strong> horas depois da hora esperada antes de o ONEMS abrir um incidente <em>Entrega não recebida</em> (6 por omissão, de 0 a 168).</li>
-  <li><strong>Equivalências de campos:</strong> que campo da transportadora contém cada dado (identificador do envio, produto, data e hora de leitura, local e modo). Enquanto faltar algum, o ONEMS não consegue ler os dados.</li>
-  <li><strong>Equivalências de produto:</strong> a que produto do ONEMS corresponde cada valor de produto da transportadora.</li>
-  <li><strong>Campos extra permitidos:</strong> outros campos da transportadora guardados com cada leitura. Qualquer outro campo é descartado à entrada, para não guardar dados pessoais.</li>
+  <li><strong>Equivalências de campos:</strong> que campo do operador postal contém cada dado (identificador do envio, produto, data e hora de leitura, local e modo). Enquanto faltar algum, o ONEMS não consegue ler os dados.</li>
+  <li><strong>Equivalências de produto:</strong> a que produto do ONEMS corresponde cada valor de produto do operador postal.</li>
+  <li><strong>Campos extra permitidos:</strong> outros campos do operador postal guardados com cada leitura. Qualquer outro campo é descartado à entrada, para não guardar dados pessoais.</li>
 </ul>
 <h3>Estados do conector</h3>
 <div class="table-wrap"><table>
@@ -347,34 +347,34 @@
 <tr><td><span class="badge b-green">Ativo</span></td><td>Cada entrega cria amostras para os planos ativos.</td></tr>
 <tr><td><span class="badge b-gray">Em pausa</span></td><td>Não se aceita nenhuma entrega nem se avisam as que faltam até ser retomado.</td></tr>
 </table></div>
-<h3>A chave da transportadora</h3>
-<p>A transportadora usa uma chave para enviar as suas entregas. <strong>Só um superadmin ou o UPU Account Manager podem criar chaves.</strong> Carregue em <span class="btn">Nova chave</span>, dê-lhe um nome e, se quiser, uma data de expiração.</p>
-<div class="callout warn"><strong>A chave é mostrada uma única vez.</strong> Copie-a e entregue-a à transportadora por um canal seguro: depois o ONEMS só guarda um prefixo para a reconhecer. Se se perder, crie outra e desative a antiga.</div>
+<h3>A chave do operador postal</h3>
+<p>O operador postal usa uma chave para enviar as suas entregas. <strong>Só um superadmin ou o UPU Account Manager podem criar chaves.</strong> Carregue em <span class="btn">Nova chave</span>, dê-lhe um nome e, se quiser, uma data de expiração.</p>
+<div class="callout warn"><strong>A chave é mostrada uma única vez.</strong> Copie-a e entregue-a ao operador postal por um canal seguro: depois o ONEMS só guarda um prefixo para a reconhecer. Se se perder, crie outra e desative a antiga.</div>
 <h3>Entregas</h3>
 <p>O bloco <strong>Entregas</strong> lista as entregas do conector, da mais recente para a mais antiga: período, estado (À espera do ficheiro, Recebida, Em processamento, Processada, Falhou ou Rejeitada), o passo em que está durante o processamento, linhas lidas, envios válidos, linhas e envios rejeitados, amostras sorteadas e alertas. Abra uma linha para ver os motivos de rejeição, o erro e as datas. Uma entrega que <em>Falhou</em> é repetida automaticamente até 3 vezes.</p>
 <h3>Carregar uma entrega à mão</h3>
-<p>Para transportadoras que enviam o ficheiro por outra via: escolha o período (é proposto o seguinte), escolha um ficheiro <strong>JSON Lines (.jsonl)</strong> ou <strong>CSV</strong> sem compressão e carregue em <span class="btn primary">Carregar entrega</span>. O ONEMS calcula a impressão digital do ficheiro no navegador, carrega-o e processa-o exatamente como uma entrega por API. Um período é entregue uma única vez.</p>
+<p>Para operadores postais que enviam o ficheiro por outra via: escolha o período (é proposto o seguinte), escolha um ficheiro <strong>JSON Lines (.jsonl)</strong> ou <strong>CSV</strong> sem compressão e carregue em <span class="btn primary">Carregar entrega</span>. O ONEMS calcula a impressão digital do ficheiro no navegador, carrega-o e processa-o exatamente como uma entrega por API. Um período é entregue uma única vez.</p>
     </section>
 
     <section id="generator">
-    <h2>Gerador de alocação</h2>
-<p>Ecrã <strong>Gerador de alocação</strong> (menu E2E ▸ Alocação). É <strong>o mesmo ecrã</strong> que se usa com painelistas: só muda o campo <strong>Forma de captura</strong>. Um plano diz quantas amostras se querem, de que transportador e produto, em que datas e entre que cidades.</p>
+    <h2>Gerador de planos de postagem</h2>
+<p>Ecrã <strong>Gerador de planos de postagem</strong> (menu E2E ▸ Postagem). É <strong>o mesmo ecrã</strong> que se usa com painelistas: só muda o campo <strong>Forma de captura</strong>. Um plano diz quantas amostras se querem, de que operador postal e produto, em que datas e entre que cidades.</p>
 <ol class="steps">
-  <li>Escolha a transportadora. A sua forma de captura (a que foi fixada em <strong>Transportadoras e produtos</strong>) decide as opções. Se for <em>Ambos</em>, escolhe você entre Painelistas e Carrier Link em <strong>Forma de captura</strong>.</li>
-  <li>Com o Carrier Link, escolha também o <strong>conector</strong>. É obrigatório: sem ele o plano não se pode aplicar. Não há painelistas: as cidades vêm dos pontos de leitura ativos da transportadora.</li>
+  <li>Escolha o operador postal. A sua forma de captura (a que foi fixada em <strong>Operadores postais e produtos</strong>) decide as opções. Se for <em>Ambos</em>, escolhe você entre Painelistas e Carrier Link em <strong>Forma de captura</strong>.</li>
+  <li>Com o Carrier Link, escolha também o <strong>conector</strong>. É obrigatório: sem ele o plano não se pode aplicar. Não há painelistas: as cidades vêm dos pontos de leitura ativos do operador postal.</li>
   <li>Preencha nome, produto, datas e total de amostras, e escolha a repartição como com painelistas: a mesma matriz A/B/C, a sazonalidade e os dias úteis. Também pode importar as quotas com um ficheiro CSV, com as colunas cidade de origem, cidade de destino, semana e amostras.</li>
   <li>Prima <span class="btn">Gerar pré-visualização</span>. O ONEMS reparte o total pelas rotas (de cidade a cidade) e pelas semanas, e mostra o resultado sem guardar. Se não conseguiu repartir todas as amostras, di-lo.</li>
   <li>Reveja a pré-visualização e prima <span class="btn">Guardar plano (rascunho)</span>. O plano aparece em <strong>Planos gerados</strong>, com uma coluna <strong>Captura</strong> que indica se é de painelistas ou de Carrier Link. Um rascunho pode ser eliminado.</li>
-  <li>Para o pôr em marcha, prima <span class="btn primary">Aplicar</span>. Com o Carrier Link, <strong>aplicar significa que, a partir da data de início do plano, o ONEMS espera as entregas do transportador segundo o calendário do conector</strong>. O plano passa para <strong>Planos aplicados</strong>.</li>
+  <li>Para o pôr em marcha, prima <span class="btn primary">Aplicar</span>. Com o Carrier Link, <strong>aplicar significa que, a partir da data de início do plano, o ONEMS espera as entregas do operador postal segundo o calendário do conector</strong>. O plano passa para <strong>Planos aplicados</strong>.</li>
 </ol>
-<div class="callout warn">Se a alguma cidade faltarem pontos de leitura de início ou de fim, o ONEMS avisa e não deixa aplicar o plano até os registar em <strong>Pontos de leitura</strong>. Uma rota sem padrão de entrega é amostrada na mesma, mas as suas amostras entram sem «no prazo» até se criar o padrão: é só um aviso.</div>
-<div class="callout info">Depois de aplicar, já não se podem alterar o transportador, o produto, o conector, a data de início nem as quotas (exceto com o Balanceamento de carga). As amostras já obtidas não são tocadas.</div>
+<div class="callout warn">Se a alguma cidade faltarem pontos de leitura de início ou de fim, o ONEMS avisa e não deixa aplicar o plano até os registar em <strong>Pontos de leitura</strong>. Uma rota sem padrão de serviço é amostrada na mesma, mas as suas amostras entram sem «no prazo» até se criar o padrão: é só um aviso.</div>
+<div class="callout info">Depois de aplicar, já não se podem alterar o operador postal, o produto, o conector, a data de início nem as quotas (exceto com o Balanceamento da carga dos painelistas). As amostras já obtidas não são tocadas.</div>
 <div class="callout ok"><strong>E depois:</strong> com o plano aplicado e o conector Ativo, as entregas chegam sozinhas segundo o calendário e o ONEMS faz o sorteio em cada uma. Não é preciso fazer mais nada.</div>
     </section>
 
     <section id="balancing">
-    <h2>Balanceamento de carga</h2>
-<p>Ecrã <strong>Balanceamento de carga</strong> (menu E2E ▸ Alocação). É também <strong>o mesmo ecrã</strong> que com painelistas: ao escolher um plano de Carrier Link, o ecrã sabe de que tipo é e adapta-se.</p>
+    <h2>Balanceamento da carga dos painelistas</h2>
+<p>Ecrã <strong>Balanceamento da carga dos painelistas</strong> (menu E2E ▸ Postagem). É também <strong>o mesmo ecrã</strong> que com painelistas: ao escolher um plano de Carrier Link, o ecrã sabe de que tipo é e adapta-se.</p>
 <ul>
   <li><strong>O que move:</strong> amostras de uma semana para outra, <strong>dentro de cada rota</strong>, para que não haja semanas saturadas ao lado de semanas quase vazias. Não altera o total do plano nem as rotas.</li>
   <li><strong>Sem máximo por painelista:</strong> com o Carrier Link não há painelistas. As linhas são as cidades de origem e a carga são as amostras previstas por semana.</li>
@@ -391,8 +391,8 @@
     </section>
 
     <section id="records">
-    <h2>Planos de alocação</h2>
-<p>Ecrã <strong>Planos de alocação</strong> (menu E2E ▸ Alocação). Ao escolher um plano de Carrier Link no seletor, os <strong>registos</strong> do plano são as suas <strong>quotas: uma por rota (de cidade a cidade) e por semana</strong>. Esta vista é de consulta; as quotas alteram-se com o Gerador de alocação e o Balanceamento de carga.</p>
+    <h2>Planos de postagem</h2>
+<p>Ecrã <strong>Planos de postagem</strong> (menu E2E ▸ Postagem). Ao escolher um plano de Carrier Link no seletor, os <strong>registos</strong> do plano são as suas <strong>quotas: uma por rota (de cidade a cidade) e por semana</strong>. Esta vista é de consulta; as quotas alteram-se com o Gerador de planos de postagem e o Balanceamento da carga dos painelistas.</p>
 <ul>
   <li><strong>Tabela:</strong> uma linha por quota, com o <strong>previsto</strong>, o <strong>transitado</strong> de semanas anteriores, o <strong>obtido</strong> e o seu estado: Pendente, Aberta, Cumprida, Transitada ou Por preencher. Pode filtrar-se.</li>
   <li><strong>Matriz:</strong> as rotas em linhas e as semanas (ou os meses) em colunas. Cada célula mostra o previsto, o transitado entre parênteses e, com o plano em curso, o obtido. A matriz mostra todas as quotas do plano: não aplica os filtros da tabela.</li>
@@ -426,13 +426,13 @@
 
     <section id="incidents">
     <h2>Incidentes</h2>
-<p>Ecrã <strong>Incidentes</strong> (menu Base de Dados ▸ Carrier Link). Lista os problemas com as entregas das transportadoras que requerem atenção. O ONEMS abre-os sozinho, avisa por e-mail os Account Managers e coordenadores da conta (e a transportadora, para os seus próprios problemas, se tiver e-mail de avisos em <strong>Operadores e Produtos</strong>) e fecha sozinho a maioria quando o problema se resolve.</p>
+<p>Ecrã <strong>Incidentes</strong> (menu Base de Dados ▸ Carrier Link). Lista os problemas com as entregas dos operadores postais que requerem atenção. O ONEMS abre-os sozinho, avisa por e-mail os Account Managers e coordenadores da conta (e o operador postal, para os seus próprios problemas, se tiver e-mail de avisos em <strong>Operadores postais e produtos</strong>) e fecha sozinho a maioria quando o problema se resolve.</p>
 <div class="table-wrap"><table>
 <tr><th>Incidente</th><th>Quando abre</th><th>Quando fecha</th></tr>
 <tr><td>Entrega não recebida</td><td>Um período não foi entregue à hora esperada mais a margem.</td><td>Sozinho, quando chega uma entrega.</td></tr>
 <tr><td>Entrega rejeitada</td><td>O ficheiro de um período foi rejeitado (impressão digital diferente, formato errado, demasiado grande...).</td><td>Sozinho, quando cada período tem uma entrega processada.</td></tr>
 <tr><td>Rejeição elevada</td><td>Mais de 20 % dos envios de uma entrega não se puderam usar.</td><td>Sozinho, com a entrega seguinte sem rejeição elevada.</td></tr>
-<tr><td>Produtos ou locais desconhecidos</td><td>A transportadora enviou produtos ou locais que o ONEMS não conhece.</td><td>Sozinho, quando estiverem todos registados.</td></tr>
+<tr><td>Produtos ou locais desconhecidos</td><td>O operador postal enviou produtos ou locais que o ONEMS não conhece.</td><td>Sozinho, quando estiverem todos registados.</td></tr>
 <tr><td>Quota não preenchida</td><td>Uma semana do plano terminou sem amostras suficientes.</td><td>Só à mão.</td></tr>
 </table></div>
 <p>Abra uma linha para ver os seus períodos, os avisos enviados (só quantos e o seu estado, nunca os endereços), o responsável e a nota. Com direito de edição pode mudar o estado (Aberto ou Em curso), atribuir uma pessoa da conta, escrever uma nota e carregar em <span class="btn">Fechar à mão</span>; a confirmação aparece junto à linha. A lista indica se um incidente foi <strong>fechado à mão</strong> ou <strong>fechado automaticamente</strong>.</p>
@@ -441,13 +441,13 @@
 
     <section id="equivalence">
     <h2>O tempo de equivalência</h2>
-<p>A leitura do transportador não inclui o último trecho até ao destinatário nem os atrasos de declaração que a medição com painelistas tem. Para que as duas medições sejam comparáveis, o padrão de entrega admite um <strong>tempo de equivalência</strong>.</p>
+<p>A leitura do operador postal não inclui o último trecho até ao destinatário nem os atrasos de declaração que a medição com painelistas tem. Para que as duas medições sejam comparáveis, o padrão de serviço admite um <strong>tempo de equivalência</strong>.</p>
 <ol class="steps">
-  <li>Abra o ecrã dos padrões de entrega (<strong>E2E: SLA</strong>).</li>
+  <li>Abra o ecrã dos padrões de serviço (<strong>E2E: SLA</strong>).</li>
   <li>Na rota que quiser, preencha <strong>Tempo equiv. primeiro trecho</strong> e <strong>Tempo equiv. último trecho</strong>, na mesma unidade do padrão. Por defeito valem 0.</li>
 </ol>
-<div class="callout info"><strong>Só para amostras do transportador.</strong> Este tempo soma-se apenas às amostras do transportador; as de painelistas não mudam. O ONEMS guarda em separado o tempo medido e o tempo acrescentado, e os relatórios (incluindo «no prazo») usam o total.</div>
-<p>Exemplo: se o transportador mede 2 dias e o último trecho está fixado em 1 dia, o relatório conta 3 dias.</p>
+<div class="callout info"><strong>Só para amostras do operador postal.</strong> Este tempo soma-se apenas às amostras do operador postal; as de painelistas não mudam. O ONEMS guarda em separado o tempo medido e o tempo acrescentado, e os relatórios (incluindo «no prazo») usam o total.</div>
+<p>Exemplo: se o operador postal mede 2 dias e o último trecho está fixado em 1 dia, o relatório conta 3 dias.</p>
     </section>
 
     <section id="alerts">
@@ -457,31 +457,31 @@
 <tr><th>Alerta</th><th>O que significa</th><th>O que fazer</th></tr>
 <tr><td>Candidatos insuficientes</td><td>Numa entrega, uma rota e uma semana tiveram menos envios válidos do que as amostras necessárias.</td><td>O que falta passa para as entregas seguintes. Se se repetir, a rota tem pouco tráfego: reveja o plano.</td></tr>
 <tr><td>Distribuição suspeita</td><td>Todas as amostras de uma rota e de uma semana (20 ou mais) chegaram no prazo. É raro.</td><td>Fale com a equipa ONEMS e reveja as entregas seguintes.</td></tr>
-<tr><td>Produto desconhecido</td><td>O transportador enviou um produto que o ONEMS não tem nas suas equivalências.</td><td>Adicione a equivalência em <strong>Conectores</strong>, bloco Equivalências de produto.</td></tr>
+<tr><td>Produto desconhecido</td><td>O operador postal enviou um produto que o ONEMS não tem nas suas equivalências.</td><td>Adicione a equivalência em <strong>Conectores</strong>, bloco Equivalências de produto.</td></tr>
 <tr><td>Ponto de leitura desconhecido</td><td>Chegaram leituras de um local que não está registado como ponto de leitura.</td><td>Registe o local em <strong>Pontos de leitura</strong> (bloco Locais sem ponto de leitura). Essas leituras são aproveitadas ao registá-lo.</td></tr>
 <tr><td>Possível envio mal encaminhado</td><td>Um envio tem leituras em mais de um ponto, ou numa cidade diferente da pedida.</td><td>Reveja-o em <strong>Amostras</strong>. Conta na mesma para a quota da rota.</td></tr>
-<tr><td>Falta o padrão de entrega</td><td>Uma rota não tem padrão de entrega, pelo que não se pode saber se as suas amostras chegam no prazo.</td><td>Crie o padrão dessa rota em <strong>E2E: SLA</strong>. As amostras são recalculadas automaticamente.</td></tr>
-<tr><td>Muitas leituras rejeitadas</td><td>Mais de 20 % dos envios de uma entrega não se puderam usar. Abre o incidente <em>Rejeição elevada</em>.</td><td>Veja os motivos em <strong>Conectores</strong>, bloco Entregas. Se forem locais ou produtos desconhecidos, registe o que falta; caso contrário, fale com o transportador.</td></tr>
+<tr><td>Falta o padrão de serviço</td><td>Uma rota não tem padrão de serviço, pelo que não se pode saber se as suas amostras chegam no prazo.</td><td>Crie o padrão dessa rota em <strong>E2E: SLA</strong>. As amostras são recalculadas automaticamente.</td></tr>
+<tr><td>Muitas leituras rejeitadas</td><td>Mais de 20 % dos envios de uma entrega não se puderam usar. Abre o incidente <em>Rejeição elevada</em>.</td><td>Veja os motivos em <strong>Conectores</strong>, bloco Entregas. Se forem locais ou produtos desconhecidos, registe o que falta; caso contrário, fale com o operador postal.</td></tr>
 <tr><td>Quota por preencher</td><td>Uma semana do plano fechou sem todas as suas amostras e já não se puderam passar para outras semanas. Abre o incidente <em>Quota não preenchida</em>.</td><td>Reveja os alertas anteriores dessa rota; se for preciso, ajuste o plano.</td></tr>
 <tr><td>Faltam pontos de início ou fim</td><td>Faltam pontos de início ou de fim em alguma cidade.</td><td>Registe os pontos em falta em <strong>Pontos de leitura</strong>.</td></tr>
 <tr><td>Fuso horário da conta inválido</td><td>O fuso horário da conta não é válido e o ONEMS conta os períodos em UTC.</td><td>Corrija-o na conta ou indique um fuso próprio no calendário do conector.</td></tr>
 <tr><td>Leitor sem cidade</td><td>Um ponto de leitura está num centro postal que não tem cidade.</td><td>Atribua uma cidade ao centro postal.</td></tr>
-<tr><td>Semana já fechada</td><td>Chegaram envios válidos de uma semana que já estava fechada e não foram usados.</td><td>Costuma acontecer com entregas atrasadas. Se se repetir, reveja o calendário com o transportador.</td></tr>
-<tr><td>Entrega falhada após 3 tentativas</td><td>O ONEMS não conseguiu processar uma entrega após três tentativas e rejeitou-a.</td><td>O transportador deve reenviar esse período (o incidente <em>Entrega rejeitada</em> avisa-o). Se se repetir, avise a equipa ONEMS.</td></tr>
-<tr><td>Alertas da versão anterior</td><td>Estrato vazio, Queda da população, População incoerente, Lote tardio, O transportador não respondeu, Não foi possível enviar o pedido, Método de seleção diferente e Lote desfeito após transitar a quota eram do sistema de pedidos e lotes, já retirado.</td><td>Só aparecem em dados antigos: pode descartá-los.</td></tr>
+<tr><td>Semana já fechada</td><td>Chegaram envios válidos de uma semana que já estava fechada e não foram usados.</td><td>Costuma acontecer com entregas atrasadas. Se se repetir, reveja o calendário com o operador postal.</td></tr>
+<tr><td>Entrega falhada após 3 tentativas</td><td>O ONEMS não conseguiu processar uma entrega após três tentativas e rejeitou-a.</td><td>O operador postal deve reenviar esse período (o incidente <em>Entrega rejeitada</em> avisa-o). Se se repetir, avise a equipa ONEMS.</td></tr>
+<tr><td>Alertas da versão anterior</td><td>Estrato vazio, Queda da população, População incoerente, Lote tardio, O operador postal não respondeu, Não foi possível enviar o pedido, Método de seleção diferente e Lote desfeito após transitar a quota eram do sistema de pedidos e lotes, já retirado.</td><td>Só aparecem em dados antigos: pode descartá-los.</td></tr>
 </table></div>
     </section>
 
     <section id="faq">
     <h2>Perguntas</h2>
-<details><summary>Quantas amostras pode ter um plano?</summary><div>Não há um limite fixo: as que o plano fixar. O teto real é o tráfego da transportadora: se uma rota e semana não tiverem envios suficientes, aparece o aviso <em>Candidatos insuficientes</em> e o que falta passa para as entregas seguintes.</div></details>
-<details><summary>É preciso dizer à transportadora que envios queremos?</summary><div>Não é preciso enviar-lhe nada. O programa dela consulta o ONEMS antes de cada entrega e recebe o que o plano fixa: produtos, pontos de leitura e datas. Se o plano, os pontos ou as equivalências mudarem, a consulta seguinte já sai atualizada.</div></details>
-<details><summary>O transportador pode escolher que envios manda?</summary><div>Não. Em cada período envia todos os seus envios completos, sem escolher, e o ONEMS faz o sorteio com uma semente que guarda. O transportador nunca sabe que envios saíram.</div></details>
+<details><summary>Quantas amostras pode ter um plano?</summary><div>Não há um limite fixo: as que o plano fixar. O teto real é o tráfego do operador postal: se uma rota e semana não tiverem envios suficientes, aparece o aviso <em>Candidatos insuficientes</em> e o que falta passa para as entregas seguintes.</div></details>
+<details><summary>É preciso dizer ao operador postal que envios queremos?</summary><div>Não é preciso enviar-lhe nada. O programa dele consulta o ONEMS antes de cada entrega e recebe o que o plano fixa: produtos, pontos de leitura e datas. Se o plano, os pontos ou as equivalências mudarem, a consulta seguinte já sai atualizada.</div></details>
+<details><summary>O operador postal pode escolher que envios manda?</summary><div>Não. Em cada período envia todos os seus envios completos, sem escolher, e o ONEMS faz o sorteio com uma semente que guarda. O operador postal nunca sabe que envios saíram.</div></details>
 <details><summary>Guardam-se dados pessoais?</summary><div>Não. Só se guardam os campos da lista de campos extra permitidos; o resto é descartado à entrada.</div></details>
 <details><summary>Quem pode criar chaves de conector?</summary><div>Só um superadmin ou o UPU Account Manager. A chave mostra-se uma única vez, ao criá-la.</div></details>
 <details><summary>Apliquei o plano e não entram amostras. Porquê?</summary><div>Verifique se o conector está Ativo (em Testes as entregas são verificadas mas não criam amostras), se a hora de entrega do calendário já passou e se não há incidentes abertos. Depois veja as entregas em <strong>Conectores</strong> ou no <strong>Monitor de capturas</strong>.</div></details>
-<details><summary>Como distingo estas amostras nos relatórios?</summary><div>Têm a origem «carrier», diferente da das amostras de painelistas, e podem separar-se.</div></details>
-<details><summary>Tenho de usar o Carrier Link com todas as transportadoras?</summary><div>Não. A forma de captura escolhe-se por transportadora em <strong>Transportadoras e produtos</strong>: Painelistas, Carrier Link ou Ambos. As transportadoras que usam só painelistas continuam a funcionar como antes, e os ecrãs do E2E não mostram nada do Carrier Link para elas.</div></details>
+<details><summary>Como distingo estas amostras nos relatórios?</summary><div>Têm a origem «carrier», diferente da dos objetos de teste dos painelistas, e podem separar-se.</div></details>
+<details><summary>Tenho de usar o Carrier Link com todos os operadores postais?</summary><div>Não. A forma de captura escolhe-se por operador postal em <strong>Operadores postais e produtos</strong>: Painelistas, Carrier Link ou Ambos. Os operadores postais que usam só painelistas continuam a funcionar como antes, e os ecrãs do E2E não mostram nada do Carrier Link para elas.</div></details>
 <details><summary>Quem vê cada ecrã?</summary><div>O Account Manager (e o UPU Account Manager) edita planos, pontos, conectores e monitor, e vê as amostras. O Allocation Plan Manager edita planos e vê o resto exceto conectores. O DO Coordinator edita pontos de leitura e vê o resto exceto conectores. Panelist Manager e Materials Supplier não têm acesso. Um ecrã só de leitura mostra a etiqueta de só leitura.</div></details>
     </section>
 

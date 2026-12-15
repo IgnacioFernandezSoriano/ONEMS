@@ -278,7 +278,7 @@
       <h3>Getting started</h3>
       <a href="#overview">What it is and why</a>
       <a href="#rule">The golden rule</a>
-      <h3>Panelists in Telegram</h3>
+      <h3>Panellists in Telegram</h3>
       <a href="#consent">The permission</a>
       <a href="#share">Sharing the location</a>
       <a href="#no-position">If no position arrives</a>
@@ -298,27 +298,27 @@
   <div class="page">
     <header>
       <h2>GPS location when declaring</h2>
-      <p>The ONE bot records the position of the panelist's phone when they declare a shipment or a receipt. This lets you check that they do it at the post office or at their PO box, and see who is not providing it.</p>
+      <p>The ONE bot records the position of the panellist's phone when they declare a posting or a receipt. This lets you check that they do it at the post office or at their PO box, and see who is not providing it.</p>
     </header>
 
     <section id="overview">
       <h2>What it is and why</h2>
       <div class="grid">
-        <div class="card"><h4>Only when declaring</h4><p>The bot asks for the location when the panelist starts confirming a shipment or a receipt. There is never continuous tracking.</p></div>
-        <div class="card"><h4>Compared with the office</h4><p>ONEMS measures the distance to the <strong>nearest postal center in the panelist's city</strong> that has coordinates.</p></div>
+        <div class="card"><h4>Only when declaring</h4><p>The bot asks for the location when the panellist starts confirming a posting or a receipt. There is never continuous tracking.</p></div>
+        <div class="card"><h4>Compared with the office</h4><p>ONEMS measures the distance to the <strong>nearest postal center in the panellist's city</strong> that has coordinates.</p></div>
         <div class="card"><h4>You see it in two places</h4><p>In <strong>Incidents &rsaquo; Reported incidents</strong> (category <em>GPS location</em>) and in the <strong>operations report</strong> email.</p></div>
       </div>
-      <div class="callout warn"><strong>It is evidence, not absolute proof.</strong> A location can be faked with special apps, and a position given by the mobile network (without GPS) can be hundreds of metres off. Use it to spot patterns and talk to the panelist, not to sanction a single case.</div>
+      <div class="callout warn"><strong>It is evidence, not absolute proof.</strong> A location can be faked with special apps, and a position given by the mobile network (without GPS) can be hundreds of metres off. Use it to spot patterns and talk to the panellist, not to sanction a single case.</div>
     </section>
 
     <section id="rule">
       <h2>The golden rule</h2>
-      <div class="callout ok"><strong>A declaration is never blocked or lost because of GPS.</strong> If the panelist gives no permission, does not share the location or their GPS fails, the shipment or receipt is registered anyway. Only the location status is recorded and, if needed, an incident is opened for you.</div>
+      <div class="callout ok"><strong>A declaration is never blocked or lost because of GPS.</strong> If the panellist gives no permission, does not share the location or their GPS fails, the posting or receipt is registered anyway. Only the location status is recorded and, if needed, an incident is opened for you.</div>
     </section>
 
     <section id="consent">
       <h2>The permission</h2>
-      <p>The first time the bot is about to ask for the location, it first asks the panelist whether they allow it, with <strong>✅ I accept</strong> / <strong>❌ I don't accept</strong>. They are asked <strong>only once</strong>.</p>
+      <p>The first time the bot is about to ask for the location, it first asks the panellist whether they allow it, with <strong>✅ I accept</strong> / <strong>❌ I don't accept</strong>. They are asked <strong>only once</strong>.</p>
       <ul>
         <li><strong>The exact text</strong> they saw, in their language, when and what they answered is recorded. The current text (version 3) has two blocks, <em>What we do</em> and <em>What we don’t do</em>: location asked only when declaring, used only to check the post office or PO box, seen only by <em>their account’s managers and UPU’s technical team</em>, deleted after 12 months, never tracking, never taken by us, not saved if they do not accept, not shared.</li>
         <li>The <strong>✅ / ❌ buttons are single-use</strong>: after pressing, the message turns into <em>“✅ You have accepted…”</em> or <em>“❌ You have not accepted…”</em> and a follow-up message offers <strong>📋 View pending shipments</strong>, <strong>📥 Confirm a reception</strong> and <strong>🏠 Home</strong>.</li>
@@ -326,7 +326,7 @@
         <li>They can change their decision at any time in <strong>📖 Help &rarr; 📍 Location permission</strong>. Every change is recorded.</li>
         <li>If they do not accept, the bot never asks them for the location again and you receive <strong>one</strong> incident so you can talk to them.</li>
         <li><strong>They can delete their location data</strong>: <strong>📖 Help &rarr; 📍 Location permission &rarr; 🗑 Delete my location data</strong> and confirm. This erases the coordinates, accuracy and distance of <strong>all</strong> their declarations (and the distance in their GPS incidents). The declarations keep their location status (ok, far, no location…) and remain valid. The permission history is kept as legal proof. Every erasure is recorded (who, when, how many rows) in the <span dir="ltr"><code>gps_erasure_log</code></span> table.</li>
-        <li><strong>Deleting does not withdraw the permission.</strong> If the panelist keeps “accepted”, new positions will be saved on their next declarations. To stop that, they must choose <strong>❌ I don’t accept</strong>.</li>
+        <li><strong>Deleting does not withdraw the permission.</strong> If the panellist keeps “accepted”, new positions will be saved on their next declarations. To stop that, they must choose <strong>❌ I don’t accept</strong>.</li>
       </ul>
     </section>
 
@@ -346,12 +346,12 @@
         </div>
         <div>
           <ol class="steps">
-            <li>When the panelist presses <span class="btn">Confirm a shipment</span> or <span class="btn">Confirm a reception</span>, the bot asks for the location <strong>once per visit</strong>: a valid position covers everything they declare in the following <strong>30 minutes</strong>.</li>
+            <li>When the panellist presses <span class="btn">Confirm a shipment</span> or <span class="btn">Confirm a reception</span>, the bot asks for the location <strong>once per visit</strong>: a valid position covers everything they declare in the following <strong>30 minutes</strong>.</li>
             <li>At the bottom, instead of the keyboard, the <strong>📍 Share my location</strong> button appears. If they do not see it, they tap the ⌨ icon next to the text box.</li>
             <li>The phone's location must be turned on in <strong>Settings</strong>: Telegram cannot turn it on.</li>
-            <li>The bot deletes the location message from the chat and shows again the selected shipment, the receipt mode or the list, so they continue where they were.</li>
+            <li>The bot deletes the location message from the chat and shows again the selected test item, the receipt mode or the list, so they continue where they were.</li>
           </ol>
-          <div class="callout info"><strong>Telegram on a computer</strong> cannot send the location. The panelist must declare from the phone.</div>
+          <div class="callout info"><strong>Telegram on a computer</strong> cannot send the location. The panellist must declare from the phone.</div>
         </div>
       </div>
       <p class="cap">The keyboard at the bottom replaces the phone keyboard. Bot messages may change slightly.</p>
@@ -359,7 +359,7 @@
 
     <section id="no-position">
       <h2>If no position arrives</h2>
-      <p>The panelist can declare without sharing the location: they are never made to wait. If they declare and the position has not arrived, the bot warns them <strong>after</strong> the result of the declaration, once per visit, with the steps for Android and iPhone.</p>
+      <p>The panellist can declare without sharing the location: they are never made to wait. If they declare and the position has not arrived, the bot warns them <strong>after</strong> the result of the declaration, once per visit, with the steps for Android and iPhone.</p>
       <div class="two">
         <div class="tg" aria-label="Example: position not obtained warning">
           <div class="tg-head"><span class="tg-back">&larr;</span><span class="tg-av">ONE</span><span class="tg-name"><b>ONE bot</b><small>bot</small></span></div>
@@ -377,34 +377,34 @@
             <li>If the position is <strong>imprecise</strong> (margin over 200 m), the bot asks them to turn on precise location and retry. The second time it is accepted as it is.</li>
             <li>If they press <strong>🚫 My GPS doesn't work</strong>, the bot stops asking during that visit and you will see it in the incident.</li>
           </ul>
-          <div class="callout info">The panelist is never told that they are far from the office or that an incident was opened.</div>
+          <div class="callout info">The panellist is never told that they are far from the office or that an incident was opened.</div>
         </div>
       </div>
-      <p class="cap">The panelist guide explains the same in its <a href="panelist-guide.en.html#c-gps"><em>Location (GPS)</em></a> section. Bot messages may change slightly.</p>
+      <p class="cap">The panellist guide explains the same in its <a href="panelist-guide.en.html#c-gps"><em>Location (GPS)</em></a> section. Bot messages may change slightly.</p>
     </section>
 
     <section id="incident">
       <h2>"GPS location" incident</h2>
       <p>Every GPS problem opens an incident with category <strong>GPS location</strong> in <strong>Incidents &rsaquo; Reported incidents</strong>.</p>
       <ul>
-        <li><strong>One incident per visit</strong>, not per parcel: it groups all the shipments and receipts of that visit, with the tag, the kind (<em>Sent</em> / <em>Received</em>), the status and the <em>Distance to reference</em>.</li>
+        <li><strong>One incident per visit</strong>, not per parcel: it groups all the postings and receipts of that visit, with the tag, the kind (<em>Posted</em> / <em>Received</em>), the status and the <em>Distance to reference</em>.</li>
         <li>It opens when a declaration is left without a position, with "GPS doesn't work", with an imprecise position or far from the office.</li>
         <li>It becomes <span class="badge b-green">Auto-resolved</span> if a valid position arrives within 30 minutes and all its declarations become OK.</li>
-        <li>If the panelist presses <strong>❌ I don't accept</strong>, <strong>a single</strong> incident is opened (not one per visit) with the text <em>The panelist did not give permission to record their location</em>.</li>
+        <li>If the panellist presses <strong>❌ I don't accept</strong>, <strong>a single</strong> incident is opened (not one per visit) with the text <em>The panellist did not give permission to record their location</em>.</li>
       </ul>
-      <div class="callout ok"><strong>Then:</strong> talk to the panelist if needed and resolve the incident with a note, like any other. The shipment or receipt is already registered: there is nothing to fix in it.</div>
+      <div class="callout ok"><strong>Then:</strong> talk to the panellist if needed and resolve the incident with a note, like any other. The posting or receipt is already registered: there is nothing to fix in it.</div>
     </section>
 
     <section id="statuses">
       <h2>Location statuses</h2>
-      <p>Each shipment and each receipt keeps one of these statuses. Declarations made before the launch have no status and do not count.</p>
+      <p>Each posting and each receipt keeps one of these statuses. Declarations made before the launch have no status and do not count.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Status</th><th>What it means</th></tr></thead>
         <tbody>
           <tr><td><span class="badge b-green">OK</span></td><td>Position received, precise and less than 500 m from the reference office.</td></tr>
           <tr><td><span class="badge b-red">Too far from reference</span></td><td>More than <strong>500 m</strong> from the reference office, net of the accuracy margin. It also shows if they declare in another city.</td></tr>
           <tr><td><span class="badge b-yellow">Low GPS accuracy</span></td><td>The phone gave the position with a margin over <strong>200 m</strong> (usually a network position, without GPS).</td></tr>
-          <tr><td><span class="badge b-gray">No reference location</span></td><td>No postal center in the panelist's city has coordinates: the distance cannot be measured.</td></tr>
+          <tr><td><span class="badge b-gray">No reference location</span></td><td>No postal center in the panellist's city has coordinates: the distance cannot be measured.</td></tr>
           <tr><td><span class="badge b-yellow">No location received</span></td><td>They declared without sharing the position.</td></tr>
           <tr><td><span class="badge b-yellow">GPS unavailable</span></td><td>They pressed <strong>🚫 My GPS doesn't work</strong>.</td></tr>
           <tr><td><span class="badge b-red">No permission given</span></td><td>They did not accept the location permission.</td></tr>
@@ -416,30 +416,30 @@
     <section id="report">
       <h2>Operations report</h2>
       <p>The Monday, Wednesday and Friday report email shows GPS in three places.</p>
-      <h3>"GPS" column (panelists annex)</h3>
+      <h3>"GPS" column (panellists annex)</h3>
       <p>It shows <code>ok/total</code> in the period and, if any, how many are <em>far</em> or whether there is <em>no permission</em>. For example, <code>7/10 · 2 far</code>.</p>
       <ul>
         <li><span class="badge b-yellow">Orange</span> if less than 80% of their declarations have an OK position, or if any is far.</li>
         <li><span class="badge b-red">Red</span> if they gave no permission, or if they have 3 or more declarations and none OK.</li>
       </ul>
       <h3>Section "7. Who is not registering with GPS"</h3>
-      <p>It lists the panelists with their city, the main reason and how many declarations are affected. The reasons are: <em>did not give permission</em>, <em>says their GPS does not work</em>, <em>does not send the location</em>, <em>has not answered the permission request</em> and <em>imprecise position</em>.</p>
-      <div class="callout info">Panelists who <strong>do send a position but far away</strong> are not in this section: you will see them in the <em>GPS</em> column and in the <em>Unusual registration</em> column ("N with position far from the office").</div>
+      <p>It lists the panellists with their city, the main reason and how many declarations are affected. The reasons are: <em>did not give permission</em>, <em>says their GPS does not work</em>, <em>does not send the location</em>, <em>has not answered the permission request</em> and <em>imprecise position</em>.</p>
+      <div class="callout info">Panellists who <strong>do send a position but far away</strong> are not in this section: you will see them in the <em>GPS</em> column and in the <em>Unusual registration</em> column ("N with position far from the office").</div>
       <h3>Configuration review</h3>
       <ul>
-        <li><strong>GPS reference: cities without an office with coordinates</strong>: their panelists' position cannot be checked.</li>
-        <li><strong>Doubtful GPS reference</strong>: in that city, the median distance from positions to the office is over 500 m. Most likely the postal center coordinate is wrong, not the panelist. Fix it in <strong>Postal Centers</strong>.</li>
+        <li><strong>GPS reference: cities without an office with coordinates</strong>: their panellists' position cannot be checked.</li>
+        <li><strong>Doubtful GPS reference</strong>: in that city, the median distance from positions to the office is over 500 m. Most likely the postal center coordinate is wrong, not the panellist. Fix it in <strong>Postal Centers</strong>.</li>
       </ul>
     </section>
 
     <section id="todo">
       <h2>What to do</h2>
       <ol class="steps">
-        <li>Check the <strong>Who is not registering with GPS</strong> section of the report and call those panelists.</li>
-        <li>Ask them to declare <strong>from the phone</strong>, with location turned on in Settings, and to press <strong>📍 Share my location</strong>. Remind them that the panelist guide has a <em>Location (GPS)</em> section.</li>
-        <li>If a panelist gave no permission, explain what it is for and that they can change it in <strong>📖 Help &rarr; 📍 Location permission</strong>. The decision is theirs.</li>
+        <li>Check the <strong>Who is not registering with GPS</strong> section of the report and call those panellists.</li>
+        <li>Ask them to declare <strong>from the phone</strong>, with location turned on in Settings, and to press <strong>📍 Share my location</strong>. Remind them that the panellist guide has a <em>Location (GPS)</em> section.</li>
+        <li>If a panellist gave no permission, explain what it is for and that they can change it in <strong>📖 Help &rarr; 📍 Location permission</strong>. The decision is theirs.</li>
         <li>If <strong>Doubtful GPS reference</strong> or <strong>cities without an office with coordinates</strong> appears, check the coordinates of that city's postal centers in <strong>Postal Centers</strong>.</li>
-        <li>If a panelist is repeatedly <em>far</em> and the reference is good, talk to them before drawing conclusions.</li>
+        <li>If a panellist is repeatedly <em>far</em> and the reference is good, talk to them before drawing conclusions.</li>
       </ol>
       <div class="callout ok"><strong>Then:</strong> the next report shows the change. The reference review only uses positions from the report period, so a corrected coordinate stops appearing in the next one.</div>
     </section>
@@ -448,9 +448,9 @@
       <h2>Privacy</h2>
       <ul>
         <li>The position is asked <strong>only when declaring</strong>. There is never continuous tracking or live location.</li>
-        <li>It is visible to the users of the panelist's account and to the UPU superadmin. No other account.</li>
-        <li><strong>Exact coordinates are deleted after 12 months</strong> (daily task), or earlier if the panelist deletes them from the bot. The distance and the status are kept.</li>
-        <li>The record of each permission (text shown, language, date and answer) <strong>is always kept</strong>, even if the panelist is removed. Each erasure of location data is also recorded (<span dir="ltr"><code>gps_erasure_log</code></span>).</li>
+        <li>It is visible to the users of the panellist's account and to the UPU superadmin. No other account.</li>
+        <li><strong>Exact coordinates are deleted after 12 months</strong> (daily task), or earlier if the panellist deletes them from the bot. The distance and the status are kept.</li>
+        <li>The record of each permission (text shown, language, date and answer) <strong>is always kept</strong>, even if the panellist is removed. Each erasure of location data is also recorded (<span dir="ltr"><code>gps_erasure_log</code></span>).</li>
         <li>The bot interaction log keeps no coordinates and is deleted after <strong>60 days</strong>.</li>
         <li>The location <strong>never stays in the technical history of n8n</strong>: the bot does not keep successful executions, the coordinates are no longer passed to sub-workflows, and a daily job on the operations server deletes any execution that contains a location (for example failed ones) within 24 hours.</li>
       </ul>
@@ -458,10 +458,10 @@
 
     <section id="faq">
       <h2>Questions</h2>
-      <details><summary>Can the panelist be forced to give the location?</summary><div>No. The location never blocks a declaration and the permission is the panelist's decision. You see who does not give it and can talk to them.</div></details>
-      <details><summary>A panelist shows as "far" but is at the office. Why?</summary><div>Most often the coordinate of the reference postal center is wrong, or their office is not the registered postal center. Check <strong>Postal Centers</strong>. It can also be an inaccurate network position.</div></details>
-      <details><summary>Why is there an incident that resolved itself?</summary><div>The panelist declared before sharing the location and shared it within 30 minutes. The position was applied to the whole visit.</div></details>
-      <details><summary>Can the panelist declare from a computer?</summary><div>Yes, but Telegram on a computer does not send the location: those declarations will have no position.</div></details>
+      <details><summary>Can the panellist be forced to give the location?</summary><div>No. The location never blocks a declaration and the permission is the panellist's decision. You see who does not give it and can talk to them.</div></details>
+      <details><summary>A panellist shows as "far" but is at the office. Why?</summary><div>Most often the coordinate of the reference postal center is wrong, or their office is not the registered postal center. Check <strong>Postal Centers</strong>. It can also be an inaccurate network position.</div></details>
+      <details><summary>Why is there an incident that resolved itself?</summary><div>The panellist declared before sharing the location and shared it within 30 minutes. The position was applied to the whole visit.</div></details>
+      <details><summary>Can the panellist declare from a computer?</summary><div>Yes, but Telegram on a computer does not send the location: those declarations will have no position.</div></details>
       <details><summary>Is there a map with the positions in ONEMS?</summary><div>Not for now. The information is in the incident and in the operations report.</div></details>
     </section>
   </div>
