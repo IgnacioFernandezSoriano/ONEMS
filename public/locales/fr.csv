@@ -3731,6 +3731,8 @@ hc.performance_distribution_chart_v2.on_standard,Dans la norme
 hc.performance_distribution_chart_v2.after_standard,Après la norme
 hc.performance_distribution_chart_v2.caption,Répartition des envois-test selon le temps de transit réel par rapport à la norme J+n (données E2E)
 hc.performance_distribution_chart_v2.weighted_reference,"Référence : norme de service moyenne pondérée {std} (cible {pct} %, {routes} routes). Les barres sont colorées par rapport à cette norme unique ; le % dans les délais officiel est calculé route par route."
+hc.performance_distribution_chart_v2.standard_line,Norme {std}
+hc.performance_distribution_chart_v2.reached_block,Cible de {pct} % atteinte à {day} (norme pondérée : {std})
 hc.performance_distribution_chart_v2.reached_summary,{carrier} - {product} : {pct}% atteint à {day} (norme J+n : {std})
 hc.top_cities_jk_performance.no_jk_data,Aucune donnée de performance J+n disponible
 hc.top_cities_jk_performance.title,Performance J+n des principales villes
