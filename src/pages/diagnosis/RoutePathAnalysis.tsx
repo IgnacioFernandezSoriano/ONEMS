@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName, markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect } from 'react'
 import { useAccount } from '../../contexts/AccountContext'
 import { supabase } from '../../lib/supabase'
@@ -59,6 +62,7 @@ interface FilterState {
 
 export default function RoutePathAnalysis() {
   const { effectiveAccountId } = useAccount()
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['carriers', 'cities', 'products']);
   const { t } = useTranslation()
   const [loading, setLoading] = useState(false)
   const [routePaths, setRoutePaths] = useState<RoutePathData[]>([])
@@ -427,11 +431,7 @@ export default function RoutePathAnalysis() {
               className="w-full border border-gray-300 rounded-lg px-3 py-2"
             >
               <option value="">{t('hc.route_path_analysis.select_carrier')}</option>
-              {carriers.map(carrier => (
-                <option key={carrier.id} value={carrier.id}>
-                  {carrier.name}
-                </option>
-              ))}
+              <GroupedOptions options={markById(carriers, masterIdx.carriers, (carrier) => carrier.id, (carrier) => carrier.name, (carrier) => carrier.id)} />
             </select>
           </div>
 
@@ -445,11 +445,7 @@ export default function RoutePathAnalysis() {
               className="w-full border border-gray-300 rounded-lg px-3 py-2"
             >
               <option value="">{t('hc.route_path_analysis.select_product')}</option>
-              {products.map(product => (
-                <option key={product.id} value={product.id}>
-                  {product.code} - {product.description}
-                </option>
-              ))}
+              <GroupedOptions options={markById(products, masterIdx.products, (product) => product.id, (product) => `${product.code} - ${product.description}`, (product) => product.id)} />
             </select>
           </div>
 
@@ -463,11 +459,7 @@ export default function RoutePathAnalysis() {
               className="w-full border border-gray-300 rounded-lg px-3 py-2"
             >
               <option value="">{t('hc.route_path_analysis.select_origin')}</option>
-              {cities.map(city => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
+              <GroupedOptions options={markByName(cities, masterIdx.cities)} />
             </select>
           </div>
 
@@ -481,11 +473,7 @@ export default function RoutePathAnalysis() {
               className="w-full border border-gray-300 rounded-lg px-3 py-2"
             >
               <option value="">{t('hc.route_path_analysis.select_destination')}</option>
-              {cities.map(city => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
+              <GroupedOptions options={markByName(cities, masterIdx.cities)} />
             </select>
           </div>
 

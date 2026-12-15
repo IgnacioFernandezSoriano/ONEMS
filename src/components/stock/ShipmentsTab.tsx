@@ -1,3 +1,7 @@
+import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import React, { useState, useMemo } from 'react'
 import { Package, Search, Filter, RotateCcw, Send, Trash2, AlertCircle, CheckCircle, Clock, Download, FileText, ChevronDown, ChevronUp, Info, Calendar, CheckSquare, Square, Edit } from 'lucide-react'
 import { useStockManagement } from '../../hooks/useStockManagement'
@@ -13,6 +17,7 @@ import type { MaterialShipmentItem, MaterialShipment } from '../../hooks/useStoc
 import { useTranslation } from '@/hooks/useTranslation';
 export default function ShipmentsTab({ readOnly = false }: { readOnly?: boolean }) {
   const { t } = useTranslation();
+  const masterIdx = useMasterStatusIndex(useEffectiveAccountId(), ['nodes', 'panelists']);
   const { shipments, regulatorStocks, loading: loadingShipments, createShipment, updateShipmentStatus, confirmShipment, updateShipmentItem, deleteShipment, reload } = useStockManagement()
   const { proposedShipments, loading: loadingProposed, calculate } = useProposedShipments()
   const { catalog: materials } = useMaterialCatalog()
@@ -484,9 +489,7 @@ export default function ShipmentsTab({ readOnly = false }: { readOnly?: boolean 
                   className="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
                   <option value="">{t('stock.all_nodes')}</option>
-                  {uniqueNodes.map(n => (
-                    <option key={n.id} value={n.id}>{n.name}</option>
-                  ))}
+                  <GroupedOptions options={markById(uniqueNodes, masterIdx.nodes, (n) => n.id, (n) => n.name, (n) => n.id)} />
                 </select>
               </div>
             </div>
@@ -628,9 +631,7 @@ export default function ShipmentsTab({ readOnly = false }: { readOnly?: boolean 
                 className="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               >
                 <option value="">{t('stock.all_panelists')}</option>
-                {uniquePanelists.map(p => (
-                  <option key={p.id} value={p.id}>{p.name}</option>
-                ))}
+                <GroupedOptions options={markById(uniquePanelists, masterIdx.panelists, (p) => p.id, (p) => p.name, (p) => p.id)} />
               </select>
             </div>
 

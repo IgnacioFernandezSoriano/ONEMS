@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Calendar, Filter, RotateCcw, MapPin, Navigation, AlertCircle } from 'lucide-react';
@@ -19,6 +22,7 @@ interface TerritoryEquityFiltersProps {
 export function TerritoryEquityFilters({ filters, onChange, onReset }: TerritoryEquityFiltersProps) {
   const { t } = useTranslation();
   const accountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(accountId, ['carriers', 'products', 'cities']);
   const [carriers, setCarriers] = useState<string[]>([]);
   const [products, setProducts] = useState<string[]>([]);
   const [regions, setRegions] = useState<string[]>([]);
@@ -271,9 +275,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_carriers')}</option>
-            {carriers.map(carrier => (
-              <option key={carrier} value={carrier}>{carrier}</option>
-            ))}
+            <GroupedOptions options={markByName(carriers, masterIdx.carriers)} />
           </select>
         </div>
 
@@ -290,9 +292,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_products')}</option>
-            {filteredProducts.map(product => (
-              <option key={product} value={product}>{product}</option>
-            ))}
+            <GroupedOptions options={markByName(filteredProducts, masterIdx.products)} />
           </select>
         </div>
 
@@ -310,9 +310,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_origins')}</option>
-            {originCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(originCities, masterIdx.cities)} />
           </select>
         </div>
 
@@ -330,9 +328,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_destinations')}</option>
-            {destinationCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(destinationCities, masterIdx.cities)} />
           </select>
         </div>
 

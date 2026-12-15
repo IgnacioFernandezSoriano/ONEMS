@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import React, { useEffect, useState } from 'react';
 import { Calendar, Filter, RotateCcw, MapPin } from 'lucide-react';
@@ -26,6 +29,7 @@ interface ReportFiltersProps {
 export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps) {
   const { t } = useTranslation();
   const accountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(accountId, ['carriers', 'products', 'cities']);
   const [carriers, setCarriers] = useState<string[]>([]);
   const [products, setProducts] = useState<string[]>([]);
   const [originCities, setOriginCities] = useState<string[]>([]);
@@ -214,9 +218,7 @@ export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps
             disabled={loading}
           >
             <option value="">{t('reporting.all_carriers')}</option>
-            {carriers.map(carrier => (
-              <option key={carrier} value={carrier}>{carrier}</option>
-            ))}
+            <GroupedOptions options={markByName(carriers, masterIdx.carriers)} />
           </select>
         </div>
 
@@ -232,9 +234,7 @@ export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps
             disabled={loading}
           >
             <option value="">{t('reporting.all_products')}</option>
-            {products.map(product => (
-              <option key={product} value={product}>{product}</option>
-            ))}
+            <GroupedOptions options={markByName(products, masterIdx.products)} />
           </select>
         </div>
 
@@ -251,9 +251,7 @@ export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps
             disabled={loading}
           >
             <option value="">{t('reporting.all_origins')}</option>
-            {originCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(originCities, masterIdx.cities)} />
           </select>
         </div>
 
@@ -270,9 +268,7 @@ export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps
             disabled={loading}
           >
             <option value="">{t('reporting.all_destinations')}</option>
-            {destinationCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(destinationCities, masterIdx.cities)} />
           </select>
         </div>
 

@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect, useMemo } from 'react';
 import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
 import { supabase } from '@/lib/supabase';
@@ -35,6 +38,7 @@ export default function TerritoryEquity() {
   const [searchParams] = useSearchParams();
   const { t } = useTranslation();
   const effectiveAccountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['regions']);
   const { unit: displayUnit } = useTimeUnit();
   // Unidad de las graficas de distribucion (solo si hay rutas en horas Y en dias se puede elegir)
   const [chartUnitChoice, setChartUnitChoice] = useState<TimeUnit | null>(null);
@@ -970,9 +974,7 @@ export default function TerritoryEquity() {
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('hc.territory_equity.all_regions_treemap')}</option>
-                  {availableRegions.map(region => (
-                    <option key={region} value={region}>{region}</option>
-                  ))}
+                  <GroupedOptions options={markByName(availableRegions, masterIdx.regions)} />
                 </select>
               </div>
 

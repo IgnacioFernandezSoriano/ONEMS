@@ -1,3 +1,5 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markRows } from '@/lib/filterOptionGroups';
 import { useState, useMemo } from 'react'
 import { useCarriers } from '@/hooks/useCarriers'
 import { CarriersTree } from '@/components/carriers/CarriersTree'
@@ -354,9 +356,7 @@ export function Carriers() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="all">{t('carriers.all_carriers')}</option>
-                {carriers.map(carrier => (
-                  <option key={carrier.id} value={carrier.id}>{carrier.name}</option>
-                ))}
+                <GroupedOptions options={markRows(carriers, (carrier) => carrier.id, (carrier) => carrier.name)} />
               </select>
             </div>
 

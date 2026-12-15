@@ -1,3 +1,7 @@
+import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import React, { useState, useMemo } from 'react'
 import { useTranslation } from '@/hooks/useTranslation'
 import { Search, User, Package, Edit, Download } from 'lucide-react'
@@ -9,6 +13,7 @@ import { downloadCSV } from '../../lib/exportUtils'
 
 export default function PanelistStockTab({ readOnly = false }: { readOnly?: boolean }) {
   const { t } = useTranslation()
+  const masterIdx = useMasterStatusIndex(useEffectiveAccountId(), ['panelists']);
   const { panelistStocks, loading } = useStockManagement()
   const { user } = useAuth()
   const [searchTerm, setSearchTerm] = useState('')
@@ -112,11 +117,7 @@ export default function PanelistStockTab({ readOnly = false }: { readOnly?: bool
             className="block w-full pl-3 pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
           >
             <option value="">{t('stock.all_panelists')}</option>
-            {panelists.map((panelist) => (
-              <option key={panelist.id} value={panelist.id}>
-                {panelist.name} ({panelist.code})
-              </option>
-            ))}
+            <GroupedOptions options={markById(panelists, masterIdx.panelists, (panelist) => panelist.id, (panelist) => `${panelist.name} (${panelist.code})`, (panelist) => panelist.id)} />
           </select>
         </div>
 
