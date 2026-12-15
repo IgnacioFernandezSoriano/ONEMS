@@ -45,17 +45,18 @@ export function PerformanceDistributionChartV2({ routeData, maxDays, carrierFilt
   // Check if we have a single carrier-product combination
   const isSingleCarrierProduct = !!(carrierFilter && productFilter);
   
-  // Get the standard percentage and J+K standard for this carrier-product (weighted average if multiple routes)
-  let targetStandardPercentage = 0;
-  let targetJKDays = 0;
-  
-  if (isSingleCarrierProduct && routeData.length > 0) {
-    const totalSamples = routeData.reduce((sum, r) => sum + r.totalSamples, 0);
-    const weightedStdPercentage = routeData.reduce((sum, r) => sum + r.standardPercentage * r.totalSamples, 0);
-    const weightedJKStandard = routeData.reduce((sum, r) => sum + r.jkStandard * r.totalSamples, 0);
-    targetStandardPercentage = totalSamples > 0 ? weightedStdPercentage / totalSamples : 0;
-    targetJKDays = totalSamples > 0 ? Math.round(weightedJKStandard / totalSamples) : 0;
-  }
+  // Un solo estandar de referencia para todo el bloque filtrado: media de los estandares de sus rutas,
+  // ponderada por el numero de items de cada ruta (igual el % objetivo). Las rutas sin estandar
+  // (jkStandard 0) no entran en la media. Asi cada barra se colorea con la misma vara de medir.
+  const routesWithStd = routeData.filter(r => r.jkStandard > 0 && r.totalSamples > 0);
+  const stdWeight = routesWithStd.reduce((sum, r) => sum + r.totalSamples, 0);
+  const weightedStandard = stdWeight > 0
+    ? routesWithStd.reduce((sum, r) => sum + r.jkStandard * r.totalSamples, 0) / stdWeight
+    : 0;
+  const targetStandardPercentage = stdWeight > 0
+    ? routesWithStd.reduce((sum, r) => sum + r.standardPercentage * r.totalSamples, 0) / stdWeight
+    : 0;
+  const targetJKDays = Math.round(weightedStandard * 10) / 10;
 
   // Aggregate by actual transit days from individual shipments
   const distributionMap = new Map<number, { before: number; onTime: number; after: number }>();
@@ -68,10 +69,10 @@ export function PerformanceDistributionChartV2({ routeData, maxDays, carrierFilt
       }
       const dist = distributionMap.get(days)!;
       
-      // Classify based on individual shipment days vs standard
-      if (days < route.jkStandard) {
+      // Clasificacion contra el estandar unico ponderado del bloque (no el de cada ruta)
+      if (days < weightedStandard) {
         dist.before += count;
-      } else if (days === route.jkStandard) {
+      } else if (Math.abs(days - weightedStandard) < 1e-9) {
         dist.onTime += count;
       } else {
         dist.after += count;
@@ -253,6 +254,11 @@ export function PerformanceDistributionChartV2({ routeData, maxDays, carrierFilt
       </ResponsiveContainer>
       <div className="mt-2 text-xs text-gray-500 text-center">
         {t('hc.performance_distribution_chart_v2.caption')}
+        {weightedStandard > 0 && (
+          <span className="block mt-1">
+            {t('hc.performance_distribution_chart_v2.weighted_reference', { std: `${formatNumber(targetJKDays)}${unitSuffix(unit)}`, pct: targetStandardPercentage.toFixed(0), routes: routesWithStd.length })}
+          </span>
+        )}
         {isSingleCarrierProduct && targetStandardPercentage > 0 && dayReachingStdPercentage !== null && (
           <span className="ml-2 text-gray-900 font-medium">
             • {t('hc.performance_distribution_chart_v2.reached_summary', { carrier: carrierFilter, product: productFilter, pct: targetStandardPercentage.toFixed(0), day: `${dayReachingStdPercentage}${unitSuffix(unit)}`, std: `${targetJKDays}${unitSuffix(unit)}` })}

@@ -21,7 +21,6 @@ import type { CityEquityData, RegionEquityData, TerritoryEquityFilters as Filter
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAccount } from '@/contexts/AccountContext';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { startOfDayInTz, endOfDayInTz } from '@/lib/dateUtils';
 import { formatInTz, toUnit, unitSuffix } from '@/lib/accountTime';
 import type { TimeUnit } from '@/lib/accountTime';
@@ -645,7 +644,6 @@ export default function TerritoryEquity() {
                 ? t('hc.territory_equity_v2.title_inbound', { city: scenarioInfo.destinationCityName })
                 : t('reporting.territory_equity_report')}
             </h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">
             {scenarioInfo.isRouteView

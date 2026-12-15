@@ -3738,6 +3738,7 @@ hc.performance_distribution_chart_v2.before_standard,Antes do padrão
 hc.performance_distribution_chart_v2.on_standard,Dentro do padrão
 hc.performance_distribution_chart_v2.after_standard,Depois do padrão
 hc.performance_distribution_chart_v2.caption,Distribuição dos objetos de teste por tempo real de trânsito face ao padrão de serviço (dados E2E)
+hc.performance_distribution_chart_v2.weighted_reference,"Referência: padrão de serviço médio ponderado {std} (meta {pct} %, {routes} rotas). As barras são coloridas face a este padrão único; a % no prazo oficial é calculada rota a rota."
 hc.performance_distribution_chart_v2.reached_summary,{carrier} - {product}: {pct}% atingido em {day} (D+n padrão: {std})
 hc.top_cities_jk_performance.no_jk_data,Não existem dados de desempenho D+n disponíveis
 hc.top_cities_jk_performance.title,Desempenho D+n das principais cidades

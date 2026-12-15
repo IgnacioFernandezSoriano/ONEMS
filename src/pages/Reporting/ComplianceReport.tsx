@@ -6,7 +6,6 @@ import { ComplianceHierarchicalTable } from '@/components/reporting/ComplianceHi
 import { Shield, AlertTriangle, CheckCircle, XCircle, Info, FileDown } from 'lucide-react';
 import { SmartTooltip } from '@/components/common/SmartTooltip';
 import { useTranslation } from '@/hooks/useTranslation';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import type { TerritoryEquityFilters as Filters } from '@/types/reporting';
 
 export default function ComplianceReport() {
@@ -74,7 +73,6 @@ export default function ComplianceReport() {
               <Shield className="w-6 h-6 text-blue-600" />
               {t('reporting.regulatory_compliance_report')}
             </h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">
             {t('reporting.compliance_analysis_description')}

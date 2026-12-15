@@ -27,7 +27,6 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useFilterScenario } from '@/hooks/reporting/useFilterScenario';
 import { useSearchParams } from 'react-router-dom';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { toUnit, unitSuffix } from '@/lib/accountTime';
 import type { TimeUnit } from '@/lib/accountTime';
 import { convertUnit, formatJK } from '@/lib/transitMeasure';
@@ -525,7 +524,6 @@ export default function TerritoryEquity() {
                 ? t('hc.territory_equity.inbound_title', { destination: scenarioInfo.destinationCityName })
                 : t('reporting.territory_equity_report')}
             </h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">
             {scenarioInfo.isRouteView
