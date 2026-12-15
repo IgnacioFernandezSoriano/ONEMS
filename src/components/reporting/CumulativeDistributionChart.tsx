@@ -4,6 +4,8 @@ import { unitSuffix } from '@/lib/accountTime';
 import { useMemo } from 'react';
 import { formatNumber } from '@/lib/formatNumber';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useTimeUnit } from '@/hooks/useTimeUnit';
+import { routesInDisplayUnit } from '@/lib/transitMeasure';
 
 interface RouteDistribution {
   origin: string;
@@ -22,8 +24,15 @@ interface CumulativeDistributionChartProps {
   routes: RouteDistribution[];
 }
 
-export function CumulativeDistributionChart({ routes, unit = 'days', axisLabel }: CumulativeDistributionChartProps) {
+export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit = 'days', axisLabel: rawAxisLabel }: CumulativeDistributionChartProps) {
   const { t } = useTranslation();
+  const { unit: displayUnit } = useTimeUnit();
+  // El selector Horas/Dias de los filtros manda tambien en la escala horizontal
+  const { routes, unit, converted } = useMemo(
+    () => routesInDisplayUnit(rawRoutes || [], routeUnit, displayUnit, 'standardDays'),
+    [rawRoutes, routeUnit, displayUnit],
+  );
+  const axisLabel = converted ? t('common.unit_days') : rawAxisLabel;
   const { chartData, standardDay, standardPercentage } = useMemo(() => {
     if (!routes || routes.length === 0) {
       return { chartData: [], standardDay: 0, standardPercentage: 85 };

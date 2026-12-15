@@ -3,6 +3,8 @@ import type { TimeUnit } from '@/lib/accountTime';
 import { unitSuffix } from '@/lib/accountTime';
 import { formatNumber } from '@/lib/formatNumber';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useTimeUnit } from '@/hooks/useTimeUnit';
+import { routesInDisplayUnit } from '@/lib/transitMeasure';
 
 interface JKRouteData {
   originCity: string;
@@ -41,8 +43,12 @@ const RED = '#ef4444';
  * de los estandares de las rutas, ponderada por su numero de items (igual el % objetivo). Barras verdes hasta
  * ese estandar y rojas despues; lineas verticales en el estandar y donde el bloque alcanza el % objetivo.
  */
-export function PerformanceDistributionChartV2({ routeData, unit = 'days', axisLabel }: PerformanceDistributionChartV2Props) {
+export function PerformanceDistributionChartV2({ routeData: rawRouteData, unit: routeUnit = 'days', axisLabel: rawAxisLabel }: PerformanceDistributionChartV2Props) {
   const { t } = useTranslation();
+  const { unit: displayUnit } = useTimeUnit();
+  // El selector Horas/Dias de los filtros manda tambien en la escala horizontal
+  const { routes: routeData, unit, converted } = routesInDisplayUnit(rawRouteData || [], routeUnit, displayUnit, 'jkStandard');
+  const axisLabel = converted ? t('common.unit_days') : rawAxisLabel;
   if (!routeData || routeData.length === 0) {
     return (
       <div className="h-80 flex items-center justify-center text-gray-400">
