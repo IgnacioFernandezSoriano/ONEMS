@@ -1,3 +1,5 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markRows } from '@/lib/filterOptionGroups';
 import { useState, useEffect, useMemo } from 'react'
 import { usePanelists } from '@/lib/hooks/usePanelists'
 import { supabase } from '@/lib/supabase'
@@ -547,13 +549,13 @@ export function Panelists() {
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                     >
                       <option value="">{t('common.all_nodes')}</option>
-                      {nodes
-                        .filter((node: any) => !filters.city_id || node.city_id === filters.city_id)
-                        .map((node: any) => (
-                          <option key={node.id} value={node.id}>
-                            {node.auto_id} {node.city?.name ? `- ${node.city.name}` : ''}
-                          </option>
-                        ))}
+                      <GroupedOptions
+                        options={markRows(
+                          nodes.filter((node: any) => !filters.city_id || node.city_id === filters.city_id),
+                          (node: any) => node.id,
+                          (node: any) => `${node.auto_id} ${node.city?.name ? `- ${node.city.name}` : ''}`
+                        )}
+                      />
               </select>
             </div>
 

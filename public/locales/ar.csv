@@ -540,6 +540,8 @@ common.hide_filters,إخفاء الفلاتر
 common.hours,ساعات
 common.import,استيراد
 common.inactive,غير نشط
+common.filter_group_active,نشطة
+common.filter_group_inactive,غير نشطة
 common.info,معلومات
 common.information,معلومات
 common.language,اللغة

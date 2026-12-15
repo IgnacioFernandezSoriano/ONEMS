@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { ProcessedEvent, ProcessedEventsFilters as Filters } from '../../hooks/useProcessedEvents';
@@ -19,6 +22,7 @@ interface PostalCenter {
 export function ProcessedEventsFilters({ records, onFilterChange }: ProcessedEventsFiltersProps) {
   const { t } = useTranslation();
   const effectiveAccountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['postalCenters']);
   const [isExpanded, setIsExpanded] = useState(false);
   const [postalCenters, setPostalCenters] = useState<PostalCenter[]>([]);
 
@@ -156,11 +160,7 @@ export function ProcessedEventsFilters({ records, onFilterChange }: ProcessedEve
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('processed_events.all_centers')}</option>
-                {postalCenters.map((center) => (
-                  <option key={center.id} value={center.id}>
-                    {center.code} - {center.name}
-                  </option>
-                ))}
+                <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => `${center.code} - ${center.name}`, (center) => center.id)} />
               </select>
             </div>
 

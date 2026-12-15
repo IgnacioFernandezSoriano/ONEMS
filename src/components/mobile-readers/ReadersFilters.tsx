@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -31,6 +34,7 @@ interface Carrier {
 export function ReadersFilters({ onFilterChange }: ReadersFiltersProps) {
   const { t } = useTranslation();
   const effectiveAccountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['carriers', 'postalCenters']);
   const [isExpanded, setIsExpanded] = useState(false);
   const [postalCenters, setPostalCenters] = useState<PostalCenter[]>([]);
   const [carriers, setCarriers] = useState<Carrier[]>([]);
@@ -196,11 +200,7 @@ export function ReadersFilters({ onFilterChange }: ReadersFiltersProps) {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('readers_management.all_carriers')}</option>
-                {carriers.map((carrier) => (
-                  <option key={carrier.id} value={carrier.id}>
-                    {carrier.name}
-                  </option>
-                ))}
+                <GroupedOptions options={markById(carriers, masterIdx.carriers, (carrier) => carrier.id, (carrier) => carrier.name, (carrier) => carrier.id)} />
               </select>
             </div>
 
@@ -216,11 +216,7 @@ export function ReadersFilters({ onFilterChange }: ReadersFiltersProps) {
               >
                 <option value="">{t('readers_management.all_centers')}</option>
                 <option value="unassigned">{t('readers_management.unassigned')}</option>
-                {postalCenters.map((center) => (
-                  <option key={center.id} value={center.id}>
-                    {center.name}
-                  </option>
-                ))}
+                <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => center.name, (center) => center.id)} />
               </select>
             </div>
 

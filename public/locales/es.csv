@@ -540,6 +540,8 @@ common.hide_filters,Ocultar Filtros
 common.hours,horas
 common.import,Importar
 common.inactive,Inactivo
+common.filter_group_active,Activos
+common.filter_group_inactive,Inactivos
 common.info,Información
 common.information,Información
 common.language,Idioma

@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName, markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAccount } from '@/contexts/AccountContext';
@@ -41,6 +44,7 @@ interface SegmentData {
 export default function JKPerformanceSegments() {
   const { profile } = useAuth();
   const { effectiveAccountId } = useAccount();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['carriers', 'cities', 'postalCenters', 'products']);
   const [searchParams] = useSearchParams();
   const { t } = useTranslation();
   
@@ -552,9 +556,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('common.all', undefined, 'All')}</option>
-                {carriers.map(c => (
-                  <option key={c.id} value={c.name}>{c.name}</option>
-                ))}
+                <GroupedOptions options={markById(carriers, masterIdx.carriers, (c) => c.id, (c) => c.name, (c) => c.name)} />
               </select>
             </div>
 
@@ -566,9 +568,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('common.all', undefined, 'All')}</option>
-                {filteredProducts.map(p => (
-                  <option key={p.id} value={`${p.code} - ${p.description}`}>{p.code} - {p.description}</option>
-                ))}
+                <GroupedOptions options={markById(filteredProducts, masterIdx.products, (p) => p.id, (p) => `${p.code} - ${p.description}`, (p) => `${p.code} - ${p.description}`)} />
               </select>
             </div>
 
@@ -580,9 +580,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('common.all', undefined, 'All')}</option>
-                {cities.map(city => (
-                  <option key={city} value={city}>{city}</option>
-                ))}
+                <GroupedOptions options={markByName(cities, masterIdx.cities)} />
               </select>
             </div>
 
@@ -594,9 +592,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('common.all', undefined, 'All')}</option>
-                {cities.map(city => (
-                  <option key={city} value={city}>{city}</option>
-                ))}
+                <GroupedOptions options={markByName(cities, masterIdx.cities)} />
               </select>
             </div>
 
@@ -608,9 +604,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('hc.jk_performance_segments.all')}</option>
-                {postalCenters.map(center => (
-                  <option key={center.id} value={center.name}>{center.name}</option>
-                ))}
+                <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => center.name, (center) => center.name)} />
               </select>
             </div>
 
@@ -622,9 +616,7 @@ export default function JKPerformanceSegments() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               >
                 <option value="">{t('hc.jk_performance_segments.all')}</option>
-                {postalCenters.map(center => (
-                  <option key={center.id} value={center.name}>{center.name}</option>
-                ))}
+                <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => center.name, (center) => center.name)} />
               </select>
             </div>
 

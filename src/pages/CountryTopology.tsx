@@ -1,3 +1,5 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markRows } from '@/lib/filterOptionGroups';
 import { useState, useMemo } from 'react'
 import { useTopology } from '@/hooks/useTopology'
 import { TopologyTree } from '@/components/topology/TopologyTree'
@@ -345,9 +347,7 @@ export function CountryTopology() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="all">{t('topology.all_regions')}</option>
-                {regions.map(region => (
-                  <option key={region.id} value={region.id}>{region.name}</option>
-                ))}
+                <GroupedOptions options={markRows(regions, (region) => region.id, (region) => region.name)} />
               </select>
             </div>
 
@@ -360,9 +360,13 @@ export function CountryTopology() {
                 disabled={filterRegion !== 'all'}
               >
                 <option value="all">{t('topology.all_cities')}</option>
-                {(filterRegion === 'all' ? cities : cities.filter(c => c.region_id === filterRegion)).map(city => (
-                  <option key={city.id} value={city.id}>{city.name}</option>
-                ))}
+                <GroupedOptions
+                  options={markRows(
+                    filterRegion === 'all' ? cities : cities.filter(c => c.region_id === filterRegion),
+                    (city) => city.id,
+                    (city) => city.name
+                  )}
+                />
               </select>
             </div>
 
