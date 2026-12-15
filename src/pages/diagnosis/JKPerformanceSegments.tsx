@@ -534,7 +534,7 @@ export default function JKPerformanceSegments() {
             <h1 className="text-2xl font-bold text-gray-900">{t('diagnosis.jk_performance_segments.title', undefined, 'J+K Performance (Segments)')}</h1>
           </div>
           <p className="text-sm text-gray-600">
-            {t('diagnosis.jk_performance_segments.description', undefined, 'Segment-level performance analysis with J+K metrics (days)')}
+            {t('diagnosis.jk_performance_segments.description', undefined, 'Segment-level performance analysis with D+n metrics (days)')}
           </p>
         </div>
 

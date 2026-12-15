@@ -295,7 +295,7 @@ export function generatePackingListPDF(shipments: any[], accountName: string = '
     html += `
   <div class="shipment-section">
     <div class="shipment-header">
-      <h3>Shipment #${index + 1} - ${shipment.panelist_name || 'Unknown Panelist'}</h3>
+      <h3>Test item #${index + 1} - ${shipment.panelist_name || 'Unknown Panellist'}</h3>
       <p><strong>Panelist Code:</strong> ${shipment.panelist_code || 'N/A'}</p>
       <p><strong>Expected Date:</strong> ${expectedDate}</p>
       <p><strong>Total Items:</strong> ${shipment.items?.length || 0}</p>

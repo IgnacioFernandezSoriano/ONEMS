@@ -114,8 +114,8 @@ export function useSLAs() {
       throw new Error(
         'Ya existe un SLA para esta combinación de ' +
         (data.sla_type === 'operational' 
-          ? 'Centro Postal, Carrier y Producto' 
-          : 'Origen, Destino, Carrier y Producto') +
+          ? 'Centro Postal, Operador y Producto' 
+          : 'Origen, Destino, Operador y Producto') +
         '. Por favor, modifica alguno de estos valores o edita el SLA existente.'
       )
     }

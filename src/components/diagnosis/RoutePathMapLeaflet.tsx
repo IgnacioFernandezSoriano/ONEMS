@@ -355,7 +355,7 @@ export default function RoutePathMapLeaflet({ routePaths }: Props) {
                       <span className="font-medium">{segment.tags}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">J+K STD:</span>
+                      <span className="text-gray-600">D+n Std:</span>
                       <span className="font-medium">{formatTime(segment.jkStd)}</span>
                     </div>
                     <div className="flex justify-between">
@@ -488,7 +488,7 @@ export default function RoutePathMapLeaflet({ routePaths }: Props) {
                       <span className="font-medium">{totalTags}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">J+K STD:</span>
+                      <span className="text-gray-600">D+n Std:</span>
                       <span className="font-medium">{formatTime(avgJkStd)}</span>
                     </div>
                     <div className="flex justify-between">

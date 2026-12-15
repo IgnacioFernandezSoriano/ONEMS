@@ -1,7 +1,7 @@
 {
   "journey_segments": {
     "title": "Segmentos de Percurso",
-    "description": "Reconstrução de percursos completos com tempos de trânsito e cumprimento de SLA",
+    "description": "Reconstrução de percursos completos com tempos de trânsito e conformidade de SLA",
     "loading": "A carregar segmentos...",
     "error": "Erro ao carregar segmentos",
     "run_reconstruction": "Executar Reconstrução",
@@ -18,7 +18,7 @@
     "kpi": {
       "total": "Total",
       "segments": "Segmentos",
-      "on_time": "A Tempo",
+      "on_time": "No Prazo",
       "warning": "Aviso",
       "critical": "Crítico",
       "avg_time": "Tempo Médio",
@@ -36,9 +36,9 @@
       "all_centers": "Todos os Centros",
       "from_center": "Centro de Origem",
       "to_center": "Centro de Destino",
-      "sla_compliance": "Cumprimento do SLA",
+      "sla_compliance": "Conformidade do SLA",
       "all_compliance": "Todos os Estados",
-      "on_time": "A Tempo",
+      "on_time": "No Prazo",
       "warning": "Aviso",
       "critical": "Crítico",
       "violated": "Violado",
@@ -57,7 +57,7 @@
       "duration": "Duração",
       "actual": "Real",
       "sla": "SLA",
-      "compliance": "Cumprimento",
+      "compliance": "Conformidade",
       "no_segments": "Não foram encontrados segmentos",
       "no_sla": "Sem SLA"
     },
@@ -66,7 +66,7 @@
       "distribution": "Distribuição"
     },
     "compliance": {
-      "on_time": "A Tempo",
+      "on_time": "No Prazo",
       "warning": "Aviso",
       "critical": "Crítico",
       "violated": "Violado",

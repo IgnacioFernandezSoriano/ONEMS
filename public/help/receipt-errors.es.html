@@ -312,7 +312,7 @@
       <div class="grid">
         <div class="card"><h4>Ningún fallo se pierde</h4><p>Cada recepción con un problema abre un <strong>caso</strong>: quién la declaró, qué etiqueta escribió, el motivo y cómo terminó.</p></div>
         <div class="card"><h4>ONEMS arregla lo seguro</h4><p>Un dígito mal tecleado o una recepción en otro punto de la misma ciudad se corrigen solos, con la <strong>fecha del primer intento</strong>.</p></div>
-        <div class="card"><h4>Lo que no vale se compensa</h4><p>Si la recepción no sirve para la medición, el envío se anula y pasa a <strong>compensar</strong>: el balanceo lo vuelve a programar.</p></div>
+        <div class="card"><h4>Lo que no vale se compensa</h4><p>Si la recepción no sirve para la medición, el ítem de prueba se anula y pasa a <strong>compensar</strong>: el equilibrado lo vuelve a programar.</p></div>
         <div class="card"><h4>Usted decide el resto</h4><p>Los casos dudosos esperan en <strong>Decisiones pendientes</strong>, con los botones <em>Arreglar</em> y <em>Pasar a compensar / Descartar</em>.</p></div>
       </div>
     </section>
@@ -322,7 +322,7 @@
       <div class="flow">
         <div class="node"><span class="tag">1 &middot; Telegram</span><b>El panelista declara</b>Envía la foto o el número de la etiqueta del paquete recibido.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Busca el envío</b>Si todo cuadra, la recepción queda registrada y no se abre ningún caso.</div>
+        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Busca el ítem de prueba</b>Si todo cuadra, la recepción queda registrada y no se abre ningún caso.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">3 &middot; ONEMS</span><b>Clasifica el problema</b>Arregla, compensa, informa o deja el caso pendiente.</div>
         <div class="arrow">&rarr;</div>
@@ -381,14 +381,14 @@
             <thead><tr><th>Fecha</th><th>Panelista</th><th>Etiqueta</th><th>Motivo &#9432;</th><th>Estado</th><th>Intentos</th><th>Responsable</th><th></th></tr></thead>
             <tbody>
               <tr><td>2026-11-03 10:42</td><td>Grace Wanjiru</td><td><code>00010813</code></td><td>Etiqueta no encontrada</td><td>Pendiente</td><td>2</td><td>-</td><td><span class="m-link">Arreglar</span> &nbsp;<span class="m-muted">Pasar a compensar / Descartar</span></td></tr>
-              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Etiqueta de un envío de otra ciudad</td><td>Requiere decisión</td><td>1</td><td>-</td><td><span class="m-link">Arreglar</span> &nbsp;<span class="m-muted">Pasar a compensar / Descartar</span></td></tr>
+              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Etiqueta de un ítem de prueba de otra ciudad</td><td>Requiere decisión</td><td>1</td><td>-</td><td><span class="m-link">Arreglar</span> &nbsp;<span class="m-muted">Pasar a compensar / Descartar</span></td></tr>
             </tbody>
           </table></div>
           <div class="m-h3" style="font-size:13px;margin-top:14px">Panelistas reincidentes (últimos 30 días)<span class="pin">4</span></div>
           <div class="m-card"><table>
             <thead><tr><th>Panelista</th><th class="num">Fallos 7 días</th><th class="num">Fallos 30 días</th><th>Motivo principal</th><th>Último aviso</th><th></th></tr></thead>
             <tbody>
-              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Aún no enviada, anulada</td><td>2026-11-03</td><td><span class="m-link">Enviar aviso</span></td></tr>
+              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Aún no depositada, anulada</td><td>2026-11-03</td><td><span class="m-link">Enviar aviso</span></td></tr>
               <tr><td>Mary Achieng</td><td class="num">1</td><td class="num">2</td><td>Apartado sin visitar</td><td>Nunca</td><td><span class="m-link">Enviar aviso</span></td></tr>
             </tbody>
           </table></div>
@@ -418,12 +418,12 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Estado</th><th>Significado</th><th>¿Tiene que hacer algo?</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-yellow">Pendiente</span></td><td>La etiqueta todavía no se encuentra. ONEMS sigue buscando durante unos días.</td><td>Puede esperar, o arreglarlo si ya sabe cuál es el envío.</td></tr>
+          <tr><td><span class="badge b-yellow">Pendiente</span></td><td>La etiqueta todavía no se encuentra. ONEMS sigue buscando durante unos días.</td><td>Puede esperar, o arreglarlo si ya sabe cuál es el ítem de prueba.</td></tr>
           <tr><td><span class="badge b-red">Requiere decisión</span></td><td>ONEMS no puede saber con seguridad qué pasó.</td><td><strong>Sí</strong>: arreglar o cerrar.</td></tr>
-          <tr><td><span class="badge b-blue">Arreglado</span></td><td>La recepción quedó registrada en el envío correcto, con la fecha del primer intento.</td><td>No.</td></tr>
-          <tr><td><span class="badge b-purple">Compensado</span></td><td>La recepción no vale para la medición: el envío se anuló y pasa a compensar.</td><td>No. El balanceo lo vuelve a programar.</td></tr>
-          <tr><td><span class="badge b-gray">Informativo</span></td><td>Solo deja constancia (ya recibida, envío anulado antes, texto que no es una etiqueta).</td><td>No.</td></tr>
-          <tr><td><span class="badge b-gray">Descartado</span></td><td>Usted lo cerró sin arreglo y no había envío que compensar.</td><td>No.</td></tr>
+          <tr><td><span class="badge b-blue">Arreglado</span></td><td>La recepción quedó registrada en el ítem de prueba correcto, con la fecha del primer intento.</td><td>No.</td></tr>
+          <tr><td><span class="badge b-purple">Compensado</span></td><td>La recepción no vale para la medición: el ítem de prueba se anuló y pasa a compensar.</td><td>No. El equilibrado lo vuelve a programar.</td></tr>
+          <tr><td><span class="badge b-gray">Informativo</span></td><td>Solo deja constancia (ya recibida, ítem de prueba anulado antes, texto que no es una etiqueta).</td><td>No.</td></tr>
+          <tr><td><span class="badge b-gray">Descartado</span></td><td>Usted lo cerró sin arreglo y no había ítem de prueba que compensar.</td><td>No.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -434,18 +434,18 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Motivo</th><th>Estado</th><th>Qué ha pasado</th><th>Responsable</th><th>Qué hace usted</th></tr></thead>
         <tbody>
-          <tr><td>Etiqueta no encontrada</td><td><span class="badge b-yellow">Pendiente</span></td><td>Ningún envío con esa etiqueta va hacia este panelista. Si el remitente lo declara más tarde, la recepción se registra sola.</td><td>-</td><td>Esperar. Si no aparece, revisar la etiqueta con el panelista y <em>Arreglar</em>.</td></tr>
-          <tr><td>Error de tecleo ambiguo</td><td><span class="badge b-red">Requiere decisión</span></td><td>La etiqueta se parece a varios envíos que el panelista debe recibir.</td><td>-</td><td><em>Arreglar</em> eligiendo el envío correcto.</td></tr>
-          <tr><td>Etiqueta de un envío de otra ciudad</td><td><span class="badge b-red">Requiere decisión</span></td><td>La etiqueta existe, pero es de un envío a otra ciudad. El envío <strong>no se toca</strong>: puede ser un tecleo que coincide con un envío sano.</td><td>-</td><td>Preguntar al panelista. Si se equivocó, <em>Arreglar</em>; si el paquete llegó de verdad a otra ciudad, cerrar.</td></tr>
+          <tr><td>Etiqueta no encontrada</td><td><span class="badge b-yellow">Pendiente</span></td><td>Ningún ítem de prueba con esa etiqueta va hacia este panelista. Si el remitente lo declara más tarde, la recepción se registra sola.</td><td>-</td><td>Esperar. Si no aparece, revisar la etiqueta con el panelista y <em>Arreglar</em>.</td></tr>
+          <tr><td>Error de tecleo ambiguo</td><td><span class="badge b-red">Requiere decisión</span></td><td>La etiqueta se parece a varios ítems de prueba que el panelista debe recibir.</td><td>-</td><td><em>Arreglar</em> eligiendo el ítem de prueba correcto.</td></tr>
+          <tr><td>Etiqueta de un ítem de prueba de otra ciudad</td><td><span class="badge b-red">Requiere decisión</span></td><td>La etiqueta existe, pero es de un ítem de prueba dirigido a otra ciudad. El ítem de prueba <strong>no se toca</strong>: puede ser un tecleo que coincide con un ítem de prueba sano.</td><td>-</td><td>Preguntar al panelista. Si se equivocó, <em>Arreglar</em>; si el paquete llegó de verdad a otra ciudad, cerrar.</td></tr>
           <tr><td>Usuario de Telegram no registrado como panelista</td><td><span class="badge b-red">Requiere decisión</span></td><td>Quien escribió no está vinculado a ningún panelista.</td><td>-</td><td>Solo se puede cerrar. Revise la ficha si es un panelista real.</td></tr>
           <tr><td>Sin nodo</td><td><span class="badge b-red">Requiere decisión</span></td><td>El panelista no tiene ningún punto asignado.</td><td>-</td><td>Asignarle un punto en su ficha y cerrar el caso.</td></tr>
-          <tr><td>Error de tecleo corregido</td><td><span class="badge b-blue">Arreglado</span></td><td>Había un único envío con la etiqueta casi igual (un dígito distinto o dos cambiados de sitio). ONEMS la corrigió.</td><td>Emisor</td><td>Nada.</td></tr>
-          <tr><td>Misma ciudad, otro nodo</td><td><span class="badge b-blue">Arreglado</span></td><td>El envío iba a otro punto de la misma ciudad. Se registra a nombre de quien lo recibió y se actualiza el destino.</td><td>Emisor</td><td>Nada.</td></tr>
-          <tr><td>Apartado sin visitar</td><td><span class="badge b-purple">Compensado</span></td><td>Carta de apartado de correos y el panelista no declaró ningún envío el día laborable anterior: no se sabe cuándo llegó.</td><td>Receptor</td><td>Nada. Si se repite, envíele un aviso.</td></tr>
+          <tr><td>Error de tecleo corregido</td><td><span class="badge b-blue">Arreglado</span></td><td>Había un único ítem de prueba con la etiqueta casi igual (un dígito distinto o dos cambiados de sitio). ONEMS la corrigió.</td><td>Emisor</td><td>Nada.</td></tr>
+          <tr><td>Misma ciudad, otro nodo</td><td><span class="badge b-blue">Arreglado</span></td><td>El ítem de prueba iba a otro punto de la misma ciudad. Se registra a nombre de quien lo recibió y se actualiza el destino.</td><td>Emisor</td><td>Nada.</td></tr>
+          <tr><td>Apartado sin visitar</td><td><span class="badge b-purple">Compensado</span></td><td>Carta de apartado de correos y el panelista no declaró ningún depósito el día laborable anterior: no se sabe cuándo llegó.</td><td>Receptor</td><td>Nada. Si se repite, envíele un aviso.</td></tr>
           <tr><td>Apartado sin visitar (indisponibilidad declarada)</td><td><span class="badge b-purple">Compensado</span></td><td>Igual, pero el día anterior el panelista estaba declarado no disponible.</td><td>-</td><td>Nada. No es culpa del panelista.</td></tr>
-          <tr><td>Aún no enviada, anulada</td><td><span class="badge b-purple">Compensado</span></td><td>El paquete llegó pero el remitente nunca lo declaró como enviado: falta la fecha de salida.</td><td>Emisor</td><td>Nada. Si se repite, envíe un aviso al remitente.</td></tr>
+          <tr><td>Aún no depositada, anulada</td><td><span class="badge b-purple">Compensado</span></td><td>El paquete llegó pero el remitente nunca lo declaró como depositado: falta la fecha de depósito.</td><td>Emisor</td><td>Nada. Si se repite, envíe un aviso al remitente.</td></tr>
           <tr><td>Ya recibida</td><td><span class="badge b-gray">Informativo</span></td><td>Esa etiqueta ya estaba registrada como recibida.</td><td>-</td><td>Nada.</td></tr>
-          <tr><td>Bloqueada</td><td><span class="badge b-gray">Informativo</span></td><td>El envío ya estaba anulado (por ejemplo, pasó a compensar o tiene una incidencia abierta).</td><td>-</td><td>Nada.</td></tr>
+          <tr><td>Bloqueada</td><td><span class="badge b-gray">Informativo</span></td><td>El ítem de prueba ya estaba anulado (por ejemplo, pasó a compensar o tiene una incidencia abierta).</td><td>-</td><td>Nada.</td></tr>
           <tr><td>Formato no válido</td><td><span class="badge b-gray">Informativo</span></td><td>Lo escrito no tiene forma de etiqueta (texto suelto o código incompleto). El bot pide que lo repita.</td><td>-</td><td>Nada.</td></tr>
           <tr><td>Ciudad equivocada, anulada</td><td><span class="badge b-purple">Compensado</span></td><td>Solo en casos antiguos. ONEMS ya no genera este motivo.</td><td>Emisor</td><td>Nada.</td></tr>
         </tbody>
@@ -455,13 +455,13 @@
 
     <section id="fix">
       <h2>Arreglar un caso</h2>
-      <p>Úselo cuando sepa cuál es el envío que el panelista recibió de verdad.</p>
+      <p>Úselo cuando sepa cuál es el ítem de prueba que el panelista recibió de verdad.</p>
       <div class="app">
         <div class="app-bar"><i></i><i></i><i></i><span>ONEMS &rsaquo; Recepciones &rsaquo; Arreglar</span></div>
         <div class="app-body">
           <div class="m-box" style="max-width:560px;margin:0">
-            <div class="m-h3">Arreglar caso: elige el envío correcto</div>
-            <p class="m-muted">El panelista declaró la etiqueta 00010813. Elige el envío enviado dirigido a su ciudad que le corresponda.</p>
+            <div class="m-h3">Arreglar caso: elige el ítem de prueba correcto</div>
+            <p class="m-muted">El panelista declaró la etiqueta 00010813. Elige el ítem de prueba depositado dirigido a su ciudad que le corresponda.</p>
             <table>
               <thead><tr><th></th><th>Etiqueta</th><th>Panelista de origen</th><th>Fecha</th></tr></thead>
               <tbody>
@@ -469,15 +469,15 @@
                 <tr style="background:var(--b50)"><td>&#9673;</td><td><code>00010815</code></td><td>Manasseh Ouma</td><td>2026-11-02</td></tr>
               </tbody>
             </table>
-            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Arreglar con este envío</span></div>
+            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Arreglar con este ítem de prueba</span></div>
           </div>
         </div>
       </div>
       <ol class="steps">
         <li>En <em>Decisiones pendientes</em>, pulse <strong>Arreglar</strong> en el caso.</li>
-        <li>ONEMS lista los envíos <strong>enviados</strong> hacia la ciudad del panelista que todavía no se han recibido, con su etiqueta, el panelista de origen y la fecha. Si no hay ninguno, lo indica: <em>No hay envíos enviados dirigidos a la ciudad de este panelista.</em></li>
+        <li>ONEMS lista los ítems de prueba <strong>depositados</strong> hacia la ciudad del panelista que todavía no se han recibido, con su etiqueta, el panelista de origen y la fecha. Si no hay ninguno, lo indica: <em>No hay ítems de prueba depositados dirigidos a la ciudad de este panelista.</em></li>
         <li>Si duda, pregunte al panelista quién le envió el paquete: los panelistas reconocen al remitente, no el producto.</li>
-        <li>Marque el envío correcto y pulse <strong>Arreglar con este envío</strong>.</li>
+        <li>Marque el ítem de prueba correcto y pulse <strong>Arreglar con este ítem de prueba</strong>.</li>
       </ol>
       <div class="callout ok"><strong>Y después:</strong> el caso pasa a <span class="badge b-blue">Arreglado</span>, la recepción queda con la fecha del primer intento y ONEMS guarda quién lo arregló y cuándo. La regla del apartado de correos se aplica igualmente: si no se cumple, el caso termina <span class="badge b-purple">Compensado</span>.</div>
       <div class="callout warn">Los casos <em>Usuario de Telegram no registrado como panelista</em> y <em>Sin nodo</em> no tienen botón <strong>Arreglar</strong>: sin panelista o sin punto no hay ciudad en la que buscar. Solo se pueden cerrar.</div>
@@ -488,10 +488,10 @@
       <p>Úselo cuando la recepción no se puede dar por buena.</p>
       <ol class="steps">
         <li>Pulse <strong>Pasar a compensar / Descartar</strong> en el caso.</li>
-        <li>Lea el aviso: si el caso tiene un envío asociado y aún no recibido, ese envío se anulará y pasará a compensar; si no tiene envío, el caso simplemente se descarta.</li>
+        <li>Lea el aviso: si el caso tiene un ítem de prueba asociado y aún no recibido, ese ítem de prueba se anulará y pasará a compensar; si no tiene ítem de prueba, el caso simplemente se descarta.</li>
         <li>Escriba una <strong>nota</strong> si quiere dejar el motivo (opcional) y pulse <strong>Cerrar caso</strong>.</li>
       </ol>
-      <div class="callout ok"><strong>Y después:</strong> el caso queda <span class="badge b-purple">Compensado</span> o <span class="badge b-gray">Descartado</span>, sale de <em>Decisiones pendientes</em> y la insignia del menú baja. Un envío compensado vuelve a programarse en el siguiente balanceo. Esto no se puede deshacer desde la pantalla.</div>
+      <div class="callout ok"><strong>Y después:</strong> el caso queda <span class="badge b-purple">Compensado</span> o <span class="badge b-gray">Descartado</span>, sale de <em>Decisiones pendientes</em> y la insignia del menú baja. Un ítem de prueba compensado vuelve a programarse en el siguiente equilibrado. Esto no se puede deshacer desde la pantalla.</div>
     </section>
 
     <section id="reminders">
@@ -501,7 +501,7 @@
         <li>Como máximo <strong>un recordatorio al día</strong> por panelista y motivo.</li>
         <li>Solo entre las <strong>08:00 y las 20:00</strong>, hora local de la cuenta. Fuera de ese horario espera a las 08:00.</li>
         <li>A partir del <strong>tercer fallo en 7 días</strong>, el mensaje dice que su responsable está informado.</li>
-        <li>No se envía si el panelista había declarado indisponibilidad, ni en los casos sin responsable (por ejemplo, <em>Etiqueta de un envío de otra ciudad</em>).</li>
+        <li>No se envía si el panelista había declarado indisponibilidad, ni en los casos sin responsable (por ejemplo, <em>Etiqueta de un ítem de prueba de otra ciudad</em>).</li>
       </ul>
     </section>
 
@@ -520,7 +520,7 @@
       <p>Para un error que cometen muchos, mejor que un aviso a cada uno.</p>
       <ol class="steps">
         <li>Pulse <span class="btn primary">Mensaje a todos los panelistas</span> en la barra superior.</li>
-        <li>Elija una <strong>Plantilla</strong>: <em>Lección: visitar el apartado postal cada día</em>, <em>Recepción anulada: sin visita el día anterior</em>, <em>Remitente: envío no declarado en el bot</em>, <em>Remitente: etiqueta declarada distinta de la del sobre</em> o <em>Remitente: la carta llegó a otra ciudad</em>. Edite el texto si hace falta.</li>
+        <li>Elija una <strong>Plantilla</strong>: <em>Lección: visitar el apartado postal cada día</em>, <em>Recepción anulada: sin visita el día anterior</em>, <em>Remitente: ítem de prueba no declarado en el bot</em>, <em>Remitente: etiqueta declarada distinta de la del sobre</em> o <em>Remitente: la carta llegó a otra ciudad</em>. Edite el texto si hace falta.</li>
         <li>Compruebe los <em>Destinatarios</em>: los panelistas activos de la cuenta con Telegram.</li>
         <li>Pulse <strong>Confirmar: enviar a N panelistas</strong>.</li>
       </ol>
@@ -543,7 +543,7 @@
         <div>
           <h3 style="margin-top:8px">Conviene saber</h3>
           <ul>
-            <li>La respuesta depende del motivo: etiqueta no encontrada, ya recibida, envío no declarado por el remitente, apartado sin visitar, etc.</li>
+            <li>La respuesta depende del motivo: etiqueta no encontrada, ya recibida, ítem de prueba no declarado por el remitente, apartado sin visitar, etc.</li>
             <li>Si ONEMS arregla un tecleo, el panelista ve su recepción confirmada normalmente.</li>
             <li>Si la regla del apartado anula la recepción, el bot <strong>no</strong> dice «recibido».</li>
           </ul>
@@ -554,7 +554,7 @@
 
     <section id="unreadable">
       <h2>Etiqueta ilegible</h2>
-      <p>Si el panelista no puede leer la etiqueta, la reporta con <strong>Reportar incidente</strong> (<em>Etiqueta / recibo ilegible</em>). El bot le muestra los paquetes que tiene en camino, <strong>los más recientes primero</strong>, con <strong>el remitente, su ciudad y la fecha de envío</strong>, para que reconozca el suyo.</p>
+      <p>Si el panelista no puede leer la etiqueta, la reporta con <strong>Reportar incidente</strong> (<em>Etiqueta / recibo ilegible</em>). El bot le muestra los paquetes que tiene en camino, <strong>los más recientes primero</strong>, con <strong>el remitente, su ciudad y la fecha de depósito</strong>, para que reconozca el suyo.</p>
       <div class="two">
         <div class="tg" aria-label="Ejemplo: elegir el paquete en la lista">
           <div class="tg-head"><span class="tg-back">&larr;</span><span class="tg-av">ONE</span><span class="tg-name"><b>ONE bot</b><small>bot</small></span></div>
@@ -572,7 +572,7 @@
             <li><strong>Pulsa «Ninguno»:</strong> el bot le pide que se lo cuente a su responsable; la incidencia queda abierta para usted en <em>Incidencias reportadas</em>.</li>
             <li><strong>La lista ha caducado:</strong> el bot le pide que empiece de nuevo.</li>
           </ul>
-          <div class="callout info"><strong>Foto de la etiqueta tras dos intentos.</strong> Si un panelista escribe una etiqueta que no existe <strong>dos veces en 30 minutos</strong>, el bot le pide una foto de la etiqueta. ONEMS abre (o reutiliza) una incidencia <em>Etiqueta / recibo ilegible</em> en <strong>Incidencias reportadas</strong> con la etiqueta tecleada, y la foto llega a la conversación de esa incidencia. Con la foto puede encontrar el envío correcto y arreglar el caso en Recepciones.</div>
+          <div class="callout info"><strong>Foto de la etiqueta tras dos intentos.</strong> Si un panelista escribe una etiqueta que no existe <strong>dos veces en 30 minutos</strong>, el bot le pide una foto de la etiqueta. ONEMS abre (o reutiliza) una incidencia <em>Etiqueta / recibo ilegible</em> en <strong>Incidencias reportadas</strong> con la etiqueta tecleada, y la foto llega a la conversación de esa incidencia. Con la foto puede encontrar el ítem de prueba correcto y arreglar el caso en Recepciones.</div>
         </div>
       </div>
       <p class="cap">Los mensajes del bot pueden cambiar ligeramente.</p>
@@ -583,11 +583,11 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Regla</th><th>Qué hace ONEMS</th></tr></thead>
         <tbody>
-          <tr><td>Etiqueta no encontrada</td><td>Vuelve a buscarla <strong>cada 30 minutos durante 5 días laborables</strong>, incluida la búsqueda de tecleos. Solo valen envíos declarados antes del primer intento. Si aparece, el caso se arregla solo; si no, pasa a <span class="badge b-red">Requiere decisión</span>.</td></tr>
-          <tr><td>Error de tecleo</td><td>Solo se corrige si hay <strong>un único</strong> envío enviado a la ciudad del panelista cuya etiqueta difiere en un dígito o en dos dígitos adyacentes intercambiados. Con varios, decide usted.</td></tr>
-          <tr><td>Apartado de correos</td><td>Una carta de apartado solo vale si el panelista declaró algún envío el día laborable anterior (señal de que visitó el apartado). Si no, se anula y se compensa.</td></tr>
-          <tr><td>Paquete no recibido</td><td>Si un envío no se recibe en <strong>15 días</strong> desde su salida, se anula y usted recibe un correo. Si después llega y el panelista lo declara, el envío se reactiva y la recepción vale con la fecha del intento.</td></tr>
-          <tr><td>Otra ciudad</td><td>Un envío nunca se reasigna a otra ciudad: cambiaría la ruta medida. Por eso ese caso lo decide usted.</td></tr>
+          <tr><td>Etiqueta no encontrada</td><td>Vuelve a buscarla <strong>cada 30 minutos durante 5 días laborables</strong>, incluida la búsqueda de tecleos. Solo valen ítems de prueba declarados antes del primer intento. Si aparece, el caso se arregla solo; si no, pasa a <span class="badge b-red">Requiere decisión</span>.</td></tr>
+          <tr><td>Error de tecleo</td><td>Solo se corrige si hay <strong>un único</strong> ítem de prueba depositado dirigido a la ciudad del panelista cuya etiqueta difiere en un dígito o en dos dígitos adyacentes intercambiados. Con varios, decide usted.</td></tr>
+          <tr><td>Apartado de correos</td><td>Una carta de apartado solo vale si el panelista declaró algún depósito el día laborable anterior (señal de que visitó el apartado). Si no, se anula y se compensa.</td></tr>
+          <tr><td>Ítem perdido (no recibido)</td><td>Si un ítem de prueba no se recibe en <strong>15 días</strong> desde su fecha de depósito, se da por perdido: se anula y usted recibe un correo. Si después llega y el panelista lo declara, el ítem de prueba se reactiva y la recepción vale con la fecha del intento.</td></tr>
+          <tr><td>Otra ciudad</td><td>Un ítem de prueba nunca se reasigna a otra ciudad: cambiaría la ruta medida. Por eso ese caso lo decide usted.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -601,7 +601,7 @@
         <h3>Etiqueta con un dígito cambiado</h3>
         <p class="sit">El remitente pegó la etiqueta 00010884 pero declaró 00010894 en el bot.</p>
         <ul>
-          <li>La receptora escribe 00010884, que no existe. ONEMS ve un único envío hacia su ciudad con un dígito distinto (00010894) y lo corrige.</li>
+          <li>La receptora escribe 00010884, que no existe. ONEMS ve un único ítem de prueba hacia su ciudad con un dígito distinto (00010894) y lo corrige.</li>
           <li>El caso aparece como <em>Error de tecleo corregido</em>, <span class="badge b-blue">Arreglado</span>, con el remitente como responsable. El remitente recibe un recordatorio.</li>
           <li><strong>Usted:</strong> nada. Si el mismo remitente aparece en <em>Panelistas reincidentes</em>, envíele un aviso.</li>
         </ul>
@@ -609,27 +609,27 @@
 
       <article class="case" id="case-notfound">
         <h3>Etiqueta que no existe</h3>
-        <p class="sit">Una panelista escribe 00010813 dos veces. No hay ningún envío con esa etiqueta ni ninguno parecido.</p>
+        <p class="sit">Una panelista escribe 00010813 dos veces. No hay ningún ítem de prueba con esa etiqueta ni ninguno parecido.</p>
         <ol class="steps">
           <li>El caso queda <span class="badge b-yellow">Pendiente</span> y el bot le pide una foto de la etiqueta. En <em>Incidencias reportadas</em> aparece una incidencia <em>Etiqueta / recibo ilegible</em> con la foto.</li>
-          <li>En la foto se lee 00010815, enviado por Manasseh Ouma. En Recepciones, pulse <strong>Arreglar</strong>, elija 00010815 y pulse <strong>Arreglar con este envío</strong>.</li>
+          <li>En la foto se lee 00010815, depositado por Manasseh Ouma. En Recepciones, pulse <strong>Arreglar</strong>, elija 00010815 y pulse <strong>Arreglar con este ítem de prueba</strong>.</li>
           <li>Si no se puede saber cuál es, espere: si el remitente lo declara en los próximos 5 días laborables, se arregla solo.</li>
         </ol>
         <div class="callout ok"><strong>Y después:</strong> resuelva también la incidencia en <em>Incidencias reportadas</em> con una nota.</div>
       </article>
 
       <article class="case" id="case-notsent">
-        <h3>Remitente que no declaró el envío</h3>
-        <p class="sit">El paquete llega, la etiqueta es correcta, pero el remitente nunca lo marcó como enviado.</p>
+        <h3>Remitente que no declaró el ítem de prueba</h3>
+        <p class="sit">El paquete llega, la etiqueta es correcta, pero el remitente nunca lo marcó como depositado.</p>
         <ul>
-          <li>Sin fecha de salida no se puede medir el tiempo. El envío se anula y pasa a compensar: <em>Aún no enviada, anulada</em>, <span class="badge b-purple">Compensado</span>, responsable el emisor.</li>
-          <li><strong>Usted:</strong> nada. Si ocurre con varios remitentes, use la plantilla <em>Remitente: envío no declarado en el bot</em> en el mensaje a todos.</li>
+          <li>Sin fecha de depósito no se puede medir el tiempo. El ítem de prueba se anula y pasa a compensar: <em>Aún no depositada, anulada</em>, <span class="badge b-purple">Compensado</span>, responsable el emisor.</li>
+          <li><strong>Usted:</strong> nada. Si ocurre con varios remitentes, use la plantilla <em>Remitente: ítem de prueba no declarado en el bot</em> en el mensaje a todos.</li>
         </ul>
       </article>
 
       <article class="case" id="case-pobox">
         <h3>Apartado sin visitar</h3>
-        <p class="sit">Un panelista con apartado de correos declara una carta el lunes, pero el viernes anterior no declaró ningún envío.</p>
+        <p class="sit">Un panelista con apartado de correos declara una carta el lunes, pero el viernes anterior no declaró ningún depósito.</p>
         <ul>
           <li>No se sabe qué día llegó la carta, así que no vale: <em>Apartado sin visitar</em>, <span class="badge b-purple">Compensado</span>, responsable el receptor.</li>
           <li>Si ese viernes estaba declarado no disponible, el motivo es <em>Apartado sin visitar (indisponibilidad declarada)</em> y no se le atribuye.</li>
@@ -639,17 +639,17 @@
 
       <article class="case" id="case-city">
         <h3>Etiqueta de otra ciudad</h3>
-        <p class="sit">Un panelista de Nairobi declara una etiqueta que corresponde a un envío hacia Mombasa.</p>
+        <p class="sit">Un panelista de Nairobi declara una etiqueta que corresponde a un ítem de prueba hacia Mombasa.</p>
         <ol class="steps">
-          <li>El caso queda <span class="badge b-red">Requiere decisión</span> y el envío de Mombasa sigue intacto.</li>
-          <li>Pregunte al panelista por el remitente o pídale una foto. Si fue un error de tecleo, pulse <strong>Arreglar</strong> y elija su envío de verdad.</li>
+          <li>El caso queda <span class="badge b-red">Requiere decisión</span> y el ítem de prueba de Mombasa sigue intacto.</li>
+          <li>Pregunte al panelista por el remitente o pídale una foto. Si fue un error de tecleo, pulse <strong>Arreglar</strong> y elija su ítem de prueba de verdad.</li>
           <li>Si el paquete llegó de verdad a la ciudad equivocada, pulse <strong>Pasar a compensar / Descartar</strong> y deje una nota.</li>
         </ol>
       </article>
 
       <article class="case" id="case-repeat">
         <h3>Un panelista que repite</h3>
-        <p class="sit">John Mwangi tiene 3 fallos en 7 días por envíos no declarados.</p>
+        <p class="sit">John Mwangi tiene 3 fallos en 7 días por ítems de prueba no declarados.</p>
         <ul>
           <li>Desde el tercer fallo, su recordatorio automático dice que su responsable está informado.</li>
           <li><strong>Usted:</strong> en <em>Panelistas reincidentes</em>, pulse <strong>Enviar aviso</strong>, revise el texto preparado y pulse <strong>Enviar</strong>. Si no mejora, llámele.</li>
@@ -662,7 +662,7 @@
       <details><summary>¿Por qué no veo la insignia roja en Recepciones?</summary><div>Porque no hay casos abiertos en la cuenta. Solo aparece cuando hay alguno <em>Pendiente</em> o que <em>Requiere decisión</em>.</div></details>
       <details><summary>¿Por qué la lista «Decisiones pendientes» no cambia al elegir otra fecha?</summary><div>Porque muestra los casos abiertos de cualquier día. La fecha solo cambia el resumen y la lista <em>Casos</em>.</div></details>
       <details><summary>Si arreglo un caso días después, ¿se mide mal el tiempo?</summary><div>No. La recepción se registra con la hora del primer intento del panelista.</div></details>
-      <details><summary>¿Qué pasa con un envío compensado?</summary><div>Se anula y queda en la lista de muestras por compensar. El balanceo lo vuelve a programar más adelante.</div></details>
+      <details><summary>¿Qué pasa con un ítem de prueba compensado?</summary><div>Se anula y queda en la lista de ítems de prueba por compensar. El equilibrado lo vuelve a programar más adelante.</div></details>
       <details><summary>¿Puedo deshacer un cierre?</summary><div>No desde la pantalla. Contacte con soporte.</div></details>
       <details><summary>¿El resumen diario de las 09:00 incluye estos casos?</summary><div>No. El seguimiento de recepciones es solo en esta pantalla.</div></details>
       <details><summary>¿Quién ve estos casos?</summary><div>Los usuarios admin de la cuenta y superadmin. Cada cuenta ve únicamente sus propios panelistas.</div></details>
