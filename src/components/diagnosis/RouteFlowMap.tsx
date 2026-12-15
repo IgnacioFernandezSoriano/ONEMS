@@ -181,7 +181,7 @@ export default function RouteFlowMap({ routePaths }: Props) {
 
   const formatJK = (minutes: number) => {
     const days = (minutes / (24 * 60)).toFixed(3)
-    return `J+${days}`
+    return `D+${days}`
   }
 
   const formatTimeDiff = (actual: number, expected: number) => {
