@@ -3712,11 +3712,13 @@ hc.account_table.delete,حذف
 hc.account_table.confirm_delete,هل أنت متأكد من أنك تريد حذف هذا الحساب؟
 hc.cumulative_distribution_chart.no_data,لا توجد بيانات توزيع متاحة
 hc.cumulative_distribution_chart.cumulative,التراكمي:
+hc.cumulative_distribution_chart.items_in_bar,البعائث في هذا العمود:
+hc.cumulative_distribution_chart.total_items,{n} بعيثة اختبار في الرسم
 hc.cumulative_distribution_chart.jk_standard,← معيار D+n
 hc.cumulative_distribution_chart.transit_days_jk,أيام العبور (D+n)
 hc.cumulative_distribution_chart.cumulative_pct,النسبة التراكمية %
 hc.cumulative_distribution_chart.target_label,الهدف {pct}%
-hc.cumulative_distribution_chart.std_label,معيار {days} يوم
+hc.cumulative_distribution_chart.std_label,معيار {days}
 hc.performance_distribution_chart_v2.no_data,لا توجد بيانات أداء متاحة
 hc.performance_distribution_chart_v2.cumulative,التراكمي:
 hc.performance_distribution_chart_v2.pct_of_total,% من الإجمالي:

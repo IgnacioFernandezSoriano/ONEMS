@@ -33,28 +33,34 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
     [rawRoutes, routeUnit, displayUnit],
   );
   const axisLabel = converted ? t('common.unit_days') : rawAxisLabel;
-  const { chartData, standardDay, standardPercentage } = useMemo(() => {
+  const { chartData, standardDay, standardPercentage, totalItems } = useMemo(() => {
     if (!routes || routes.length === 0) {
-      return { chartData: [], standardDay: 0, standardPercentage: 85 };
+      return { chartData: [], standardDay: 0, standardPercentage: 85, totalItems: 0 };
     }
 
     // Calculate aggregated distribution
     const aggregatedDistribution = new Map<number, number>();
     let totalSamples = 0;
+    let stdWeight = 0;
     let avgStandard = 0;
     let avgStandardPercentage = 0;
 
     routes.forEach(route => {
       route.distribution.forEach((count, day) => {
         aggregatedDistribution.set(day, (aggregatedDistribution.get(day) || 0) + count);
+        totalSamples += count;
       });
-      totalSamples += route.totalShipments;
-      avgStandard += route.standardDays * route.totalShipments;
-      avgStandardPercentage += route.standardPercentage * route.totalShipments;
+      // Estandar unico del bloque: media ponderada por items, sin las rutas que no tienen estandar
+      // (antes contaban como estandar 0 y hundian la media)
+      if (route.standardDays > 0 && route.totalShipments > 0) {
+        stdWeight += route.totalShipments;
+        avgStandard += route.standardDays * route.totalShipments;
+        avgStandardPercentage += route.standardPercentage * route.totalShipments;
+      }
     });
 
-    avgStandard = totalSamples > 0 ? avgStandard / totalSamples : 0;
-    avgStandardPercentage = totalSamples > 0 ? avgStandardPercentage / totalSamples : 85;
+    avgStandard = stdWeight > 0 ? avgStandard / stdWeight : 0;
+    avgStandardPercentage = stdWeight > 0 ? avgStandardPercentage / stdWeight : 85;
 
     // Build cumulative chart data
     const maxDisplayDays = Math.max(...Array.from(aggregatedDistribution.keys()), 10);
@@ -81,6 +87,8 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
       data.push({
         day,
         dayLabel: `${day}${unitSuffix(unit)}`,
+        count,
+        cumulativeCount,
         cumulativePercentage,
         isBeforeOrAtStandard: day <= Math.round(avgStandard),
       });
@@ -93,6 +101,7 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
       chartData: data,
       standardDay: Math.round(avgStandard),
       standardPercentage: avgStandardPercentage,
+      totalItems: totalSamples,
     };
   }, [routes, unit]);
 
@@ -111,7 +120,10 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
         <div className="bg-white border border-gray-200 rounded-lg shadow-lg p-3">
           <p className="font-semibold text-gray-900 mb-1">{data.dayLabel}</p>
           <div className="text-sm text-gray-600">
-            {t('hc.cumulative_distribution_chart.cumulative')} <span className="font-medium text-gray-900">{formatNumber(data.cumulativePercentage)}%</span>
+            {t('hc.cumulative_distribution_chart.items_in_bar')} <span className="font-medium text-gray-900">{data.count.toLocaleString()}</span>
+          </div>
+          <div className="text-sm text-gray-600">
+            {t('hc.cumulative_distribution_chart.cumulative')} <span className="font-medium text-gray-900">{data.cumulativeCount.toLocaleString()} / {totalItems.toLocaleString()} ({formatNumber(data.cumulativePercentage)}%)</span>
           </div>
           {data.day === standardDay && (
             <div className="mt-1 text-xs text-green-600 font-medium">
@@ -179,11 +191,11 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
 
           {/* Reference line for standard day */}
           <ReferenceLine 
-            x={standardDay - 1} 
+            x={`${standardDay}${unitSuffix(unit)}`} 
             stroke="#10b981" 
             strokeWidth={2}
             label={{ 
-              value: t('hc.cumulative_distribution_chart.std_label', { days: standardDay }), 
+              value: t('hc.cumulative_distribution_chart.std_label', { days: `${standardDay}${unitSuffix(unit)}` }), 
               position: 'top',
               fill: '#10b981',
               fontSize: 11,
@@ -200,6 +212,9 @@ export function CumulativeDistributionChart({ routes: rawRoutes, unit: routeUnit
             ))}
           </Bar>
         </BarChart>
+      </div>
+      <div className="text-xs text-gray-500 text-center mt-1">
+        {t('hc.cumulative_distribution_chart.total_items', { n: totalItems.toLocaleString() })}
       </div>
     </div>
   );

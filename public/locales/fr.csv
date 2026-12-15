@@ -3712,11 +3712,13 @@ hc.account_table.delete,Supprimer
 hc.account_table.confirm_delete,Voulez-vous vraiment supprimer ce compte ?
 hc.cumulative_distribution_chart.no_data,Aucune donnée de distribution disponible
 hc.cumulative_distribution_chart.cumulative,Cumulé :
+hc.cumulative_distribution_chart.items_in_bar,Envois-test dans cette barre :
+hc.cumulative_distribution_chart.total_items,{n} envois-test dans le graphique
 hc.cumulative_distribution_chart.jk_standard,← Norme J+n
 hc.cumulative_distribution_chart.transit_days_jk,Jours de transit (J+n)
 hc.cumulative_distribution_chart.cumulative_pct,% cumulé
 hc.cumulative_distribution_chart.target_label,Objectif {pct}%
-hc.cumulative_distribution_chart.std_label,Norme {days}j
+hc.cumulative_distribution_chart.std_label,Norme {days}
 hc.performance_distribution_chart_v2.no_data,Aucune donnée de performance disponible
 hc.performance_distribution_chart_v2.cumulative,Cumulé :
 hc.performance_distribution_chart_v2.pct_of_total,% du total :
