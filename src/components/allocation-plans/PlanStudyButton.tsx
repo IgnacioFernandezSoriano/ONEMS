@@ -38,6 +38,11 @@ export function PlanStudyButton({ accountId, details, filterLabels }: Props) {
     setOpen(o => !o)
   }
 
+  const statusLabel = (st: string) => {
+    const k = st === 'queued' ? 'pending' : st
+    return ['pending', 'running', 'done', 'failed'].includes(k) ? t(`allocation_plans.study_status_${k}`) : st
+  }
+
   const fmtDate = (iso: string) => {
     try { return new Date(iso).toLocaleString(locale) } catch { return iso }
   }
@@ -93,7 +98,7 @@ export function PlanStudyButton({ accountId, details, filterLabels }: Props) {
                         {(s.filters ?? []).map(f => `${f.name}: ${f.value}`).join('; ')}
                       </td>
                       <td className="py-1 pe-2 uppercase">{s.lang}</td>
-                      <td className="py-1 pe-2">{s.status}</td>
+                      <td className="py-1 pe-2">{statusLabel(s.status)}</td>
                       <td className="py-1">
                         {s.status === 'done' && (
                           <button
