@@ -3730,6 +3730,7 @@ hc.performance_distribution_chart_v2.before_standard,قبل المعيار
 hc.performance_distribution_chart_v2.on_standard,ضمن المعيار
 hc.performance_distribution_chart_v2.after_standard,بعد المعيار
 hc.performance_distribution_chart_v2.caption,توزيع بعائث الاختبار حسب زمن العبور الفعلي مقابل معيار الخدمة (بيانات E2E)
+hc.performance_distribution_chart_v2.weighted_reference,"المرجع: متوسط معيار الخدمة المرجّح {std} (الهدف {pct}٪، {routes} مسارات). تُلوَّن الأعمدة مقارنةً بهذا المعيار الموحّد؛ أما النسبة الرسمية للتسليم في الموعد فتُحسب لكل مسار على حدة."
 hc.performance_distribution_chart_v2.reached_summary,{carrier} - {product}: تم بلوغ {pct}% عند {day} (معيار D+n: {std})
 hc.top_cities_jk_performance.no_jk_data,لا توجد بيانات أداء D+n متاحة
 hc.top_cities_jk_performance.title,أداء D+n لأبرز المدن

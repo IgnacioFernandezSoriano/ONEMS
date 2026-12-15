@@ -14,7 +14,6 @@ import { ColumnTooltip } from '@/components/reporting/ColumnTooltip';
 import { SmartTooltip } from '@/components/common/SmartTooltip';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import type { TimeUnit } from '@/lib/accountTime';
 import { addJK, aggregateJK, finishJK, formatJK } from '@/lib/transitMeasure';
 
@@ -562,7 +561,6 @@ export default function JKPerformance() {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-bold text-gray-900">{t('reporting.jk_performance_report')}</h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">{t('reporting.transit_time_analysis_and_delivery_performance_tracking')}</p>
         </div>

@@ -12,7 +12,6 @@ import { TrendingUp, Package, Clock, CheckCircle, Info } from 'lucide-react';
 import { SmartTooltip } from '@/components/common/SmartTooltip';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { formatDuration } from '@/lib/accountTime';
 
 export default function Dashboard() {
@@ -93,7 +92,6 @@ export default function Dashboard() {
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold text-gray-900">{t('reporting.general_performance_dashboard')}</h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">{t('reporting.overall_compliance_and_transit_time_metrics')}</p>
         </div>

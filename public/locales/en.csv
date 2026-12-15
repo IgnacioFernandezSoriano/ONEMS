@@ -3738,6 +3738,7 @@ hc.performance_distribution_chart_v2.before_standard,Before Standard
 hc.performance_distribution_chart_v2.on_standard,On Standard
 hc.performance_distribution_chart_v2.after_standard,After Standard
 hc.performance_distribution_chart_v2.caption,Distribution of test items by actual transit time vs service standard (E2E Data)
+hc.performance_distribution_chart_v2.weighted_reference,"Reference: weighted average service standard {std} (target {pct}%, {routes} routes). Bars are coloured against this single standard; the official on-time % is calculated route by route."
 hc.performance_distribution_chart_v2.reached_summary,{carrier} - {product}: {pct}% reached at {day} (D+n Standard: {std})
 hc.top_cities_jk_performance.no_jk_data,No D+n performance data available
 hc.top_cities_jk_performance.title,Top Cities D+n Performance

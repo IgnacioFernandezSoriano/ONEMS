@@ -1,3 +1,4 @@
+import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import React, { useEffect, useState } from 'react';
 import { Calendar, Filter, RotateCcw, MapPin } from 'lucide-react';
 import { SmartTooltip } from '@/components/common/SmartTooltip';
@@ -157,14 +158,17 @@ export function ReportFilters({ filters, onChange, onReset }: ReportFiltersProps
           <h3 className="text-lg font-semibold text-gray-900">{t('stock.filters')}</h3>
           <SmartTooltip content={t('hc.report_filters.filters_tip')} />
         </div>
-        <button
-          onClick={handleReset}
-          className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
-          title={t('hc.report_filters.reset_all_filters')}
-        >
-          <RotateCcw className="w-4 h-4" />
-          {t('hc.report_filters.reset')}
-        </button>
+        <div className="flex items-center gap-3">
+          <TimeUnitToggle />
+          <button
+            onClick={handleReset}
+            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            title={t('hc.report_filters.reset_all_filters')}
+          >
+            <RotateCcw className="w-4 h-4" />
+            {t('hc.report_filters.reset')}
+          </button>
+        </div>
       </div>
       
       {!isCollapsed && (
