@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const rpc = vi.fn()
 vi.mock('@/lib/supabase', () => ({ supabase: { rpc: (...a: unknown[]) => rpc(...a) } }))
-import { mapPlanStudyError, pollPlanStudy, requestPlanStudy } from '../usePlanStudy'
+import { mapPlanStudyError, pollPlanStudy, requestPlanStudy, pdfBase64ToBlob, finishPlanStudy } from '../usePlanStudy'
 
 beforeEach(() => { rpc.mockReset() })
 
@@ -51,5 +51,28 @@ describe('mapPlanStudyError', () => {
   it('mapea codigos y cae a generic', () => {
     expect(mapPlanStudyError('plan_study: other_account')).toBe('other_account')
     expect(mapPlanStudyError('boom')).toBe('generic')
+  })
+})
+
+describe('pdfBase64ToBlob', () => {
+  it('devuelve un Blob application/pdf con los mismos bytes', async () => {
+    const src = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0, 255, 128, 10])
+    const b64 = btoa(String.fromCharCode(...src))
+    const blob = pdfBase64ToBlob(b64)
+    expect(blob.type).toBe('application/pdf')
+    expect(new Uint8Array(await blob.arrayBuffer())).toEqual(src)
+  })
+  it('base64 invalido => bad_pdf', () => {
+    expect(() => pdfBase64ToBlob('%%%no-base64%%%')).toThrow('bad_pdf')
+  })
+})
+
+describe('finishPlanStudy', () => {
+  it('descarga y despues refresca, en ese orden', async () => {
+    const calls: string[] = []
+    await finishPlanStudy('r1', 'f.pdf',
+      async (id, name) => { calls.push(`download:${id}:${name}`) },
+      async () => { calls.push('refresh') })
+    expect(calls).toEqual(['download:r1:f.pdf', 'refresh'])
   })
 })

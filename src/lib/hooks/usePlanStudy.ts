@@ -18,6 +18,7 @@ export interface PlanStudyRow {
 }
 
 const POLL_MS = 5000
+const PDF_ERRORS = new Set(['bad_pdf', 'not_found', 'agent_timeout'])
 const MAX_NET_ERRORS = 2
 
 // "plan_study: too_many" => "too_many"; agent_timeout se muestra tal cual; el resto => "generic"
@@ -69,21 +70,39 @@ export async function requestPlanStudy(
   }
 }
 
+export function pdfBase64ToBlob(b64: string): Blob {
+  let bin: string
+  try { bin = atob(b64) } catch { throw new Error('bad_pdf') }
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return new Blob([bytes], { type: 'application/pdf' })
+}
+
+// Los errores salen siempre como codigo (Error.message), nunca como texto del navegador
 export async function downloadPlanStudyPdf(id: string, fileName: string): Promise<void> {
   const { data, error } = await supabase.rpc('plan_study_pdf', { p_request_id: id })
   if (error) throw new Error(mapPlanStudyError(error.message))
   if (!data) throw new Error('not_found')
-  const bin = atob(data as string)
-  const bytes = new Uint8Array(bin.length)
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+  const blob = pdfBase64ToBlob(data as string)
+  const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
   a.download = fileName
   document.body.appendChild(a)
   a.click()
   a.remove()
-  URL.revokeObjectURL(url)
+  // Revocar en el mismo tick puede cancelar la descarga en algunos navegadores
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+// Secuencia al terminar un estudio: descarga y luego refresca la lista
+export async function finishPlanStudy(
+  id: string, fileName: string,
+  download: (id: string, fileName: string) => Promise<void>,
+  refresh: () => Promise<void>,
+): Promise<void> {
+  await download(id, fileName)
+  await refresh()
 }
 
 export function usePlanStudy(accountId: string | null) {
@@ -118,7 +137,7 @@ export function usePlanStudy(accountId: string | null) {
     try {
       await downloadPlanStudyPdf(id, fileName)
     } catch (err: any) {
-      if (alive.current) { setError(err?.message || 'generic'); setState('failed') }
+      if (alive.current) { setError(PDF_ERRORS.has(err?.message) ? err.message : 'generic'); setState('failed') }
     }
   }, [])
 
@@ -137,8 +156,7 @@ export function usePlanStudy(accountId: string | null) {
         if (r.kind === 'done') {
           stopped = true
           setError(null); setState('done')
-          await download(requestId, `plan-study-${new Date().toISOString().slice(0, 10)}.pdf`)
-          await refresh()
+          await finishPlanStudy(requestId, `plan-study-${new Date().toISOString().slice(0, 10)}.pdf`, download, refresh)
         } else if (r.kind === 'failed') {
           stopped = true
           setError(r.error); setState('failed')
