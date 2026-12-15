@@ -14,6 +14,10 @@ describe('planStudyGate', () => {
   it('dos account_id => mixed', () => {
     expect(studyDisabledReason([...mk(2, 'a'), { id: 'x', account_id: 'b' }], 'idle')).toBe('mixed')
   })
+  it('detalles de otra cuenta que la elegida => mixed', () => {
+    expect(studyDisabledReason(mk(2, 'a'), 'idle', 'b')).toBe('mixed')
+    expect(studyGate(mk(2, 'a'), 'idle', 'a')).toEqual({ reason: null, ids: ['d0', 'd1'] })
+  })
   it('habilitado => ids', () => {
     expect(studyGate(mk(3), 'idle')).toEqual({ reason: null, ids: ['d0', 'd1', 'd2'] })
     expect(studyGate(mk(1), 'failed').reason).toBeNull()

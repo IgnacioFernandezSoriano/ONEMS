@@ -70,6 +70,15 @@ export async function requestPlanStudy(
   }
 }
 
+// Nombre del PDF: estudio-<cuenta>-<fecha local AAAA-MM-DD>.pdf (cuenta en minusculas, sin acentos ni simbolos)
+export function studyFileName(accountName: string | null | undefined, date: Date): string {
+  const slug = (accountName ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'cuenta'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+  return `estudio-${slug}-${day}.pdf`
+}
+
 export function pdfBase64ToBlob(b64: string): Blob {
   let bin: string
   try { bin = atob(b64) } catch { throw new Error('bad_pdf') }
@@ -128,6 +137,21 @@ export function usePlanStudy(accountId: string | null) {
 
   useEffect(() => { void refresh() }, [refresh])
 
+  // Nombre de la cuenta, solo para el nombre del fichero PDF
+  const [accountName, setAccountName] = useState<string | null>(null)
+  useEffect(() => {
+    setAccountName(null)
+    if (!accountId) return
+    let cancelled = false
+    supabase.from('accounts').select('name').eq('id', accountId).maybeSingle()
+      .then(({ data }) => { if (!cancelled) setAccountName((data as { name?: string } | null)?.name ?? null) },
+        () => { /* sin nombre: el fichero usa "cuenta" */ })
+    return () => { cancelled = true }
+  }, [accountId])
+  // el sondeo lee el nombre por ref: que llegue el nombre no reinicia el sondeo
+  const nameRef = useRef<string | null>(null)
+  nameRef.current = accountName
+
   // Cambio de cuenta: se parte de cero
   useEffect(() => {
     setState('idle'); setError(null); setRequestId(null)
@@ -156,7 +180,7 @@ export function usePlanStudy(accountId: string | null) {
         if (r.kind === 'done') {
           stopped = true
           setError(null); setState('done')
-          await finishPlanStudy(requestId, `plan-study-${new Date().toISOString().slice(0, 10)}.pdf`, download, refresh)
+          await finishPlanStudy(requestId, studyFileName(nameRef.current, new Date()), download, refresh)
         } else if (r.kind === 'failed') {
           stopped = true
           setError(r.error); setState('failed')
@@ -178,5 +202,5 @@ export function usePlanStudy(accountId: string | null) {
     setRequestId(r.id)
   }, [accountId])
 
-  return { state, error, start, download, studies, refresh }
+  return { state, error, start, download, studies, refresh, accountName }
 }

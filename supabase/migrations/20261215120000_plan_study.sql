@@ -35,7 +35,7 @@ REVOKE ALL ON TABLE public.plan_study_request FROM PUBLIC, anon, authenticated;
 -- Encola un estudio. Una sola peticion viva por usuario y cuenta: doble clic o reintento devuelve la misma.
 CREATE OR REPLACE FUNCTION public.request_plan_study(p_account uuid, p_detail_ids uuid[], p_filters jsonb, p_lang text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE v_ids uuid[]; v_n int; v_ok int; v_id uuid; v_uid uuid := auth.uid();
+DECLARE v_ids uuid[]; v_n int; v_ok int; v_id uuid; v_uid uuid := auth.uid(); v_filters jsonb;
 BEGIN
   PERFORM public.assert_same_account(p_account);
   PERFORM public.require_access(p_account, 'view', 'allocation_plans');
@@ -54,9 +54,16 @@ BEGIN
      AND r.status IN ('queued','running') AND r.created_at > now() - interval '10 minutes'
    ORDER BY r.created_at DESC LIMIT 1;
   IF v_id IS NOT NULL THEN RETURN v_id; END IF;
+  -- filtros (solo para la portada): como mucho 30 pares {name, value} de texto, recortados; lo demas se descarta
+  SELECT COALESCE(jsonb_agg(jsonb_build_object('name', left(e.f->>'name', 100), 'value', left(e.f->>'value', 300))
+                            ORDER BY e.o), '[]'::jsonb)
+    INTO v_filters
+    FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p_filters) = 'array' THEN p_filters ELSE '[]'::jsonb END)
+         WITH ORDINALITY AS e(f, o)
+   WHERE e.o <= 30 AND jsonb_typeof(e.f) = 'object'
+     AND jsonb_typeof(e.f->'name') = 'string' AND jsonb_typeof(e.f->'value') = 'string';
   INSERT INTO public.plan_study_request (account_id, requested_by, lang, filters, detail_ids)
-  VALUES (p_account, v_uid, p_lang,
-          CASE WHEN jsonb_typeof(p_filters) = 'array' THEN p_filters ELSE '[]'::jsonb END, v_ids)
+  VALUES (p_account, v_uid, p_lang, v_filters, v_ids)
   RETURNING id INTO v_id;
   RETURN v_id;
 END $$;
@@ -112,7 +119,9 @@ END $$;
 
 -- ===== Agente (anon + token) =====
 
--- Reclama la peticion mas antigua: {request_id, account, lang} o {}. Antes caduca y limpia.
+-- Reclama la peticion mas antigua: {request_id, account, lang, expires_in_s} o {}. Antes caduca y limpia.
+-- expires_in_s = segundos que le quedan antes de caducar (a los 10 min de crearse): el agente ajusta a eso su
+-- tiempo de IA, porque un cierre tras la caducidad se ignora.
 CREATE OR REPLACE FUNCTION public.ops_study_claim(p_token text)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE r public.plan_study_request;
@@ -133,7 +142,8 @@ BEGIN
   UPDATE public.plan_study_request SET status = 'running', started_at = now() WHERE id = r.id;
   RETURN jsonb_build_object('request_id', r.id,
     'account', (SELECT a.name FROM public.accounts a WHERE a.id = r.account_id),
-    'lang', r.lang);
+    'lang', r.lang,
+    'expires_in_s', greatest(0, floor(extract(epoch FROM (r.created_at + interval '10 minutes' - now()))))::int);
 END $$;
 
 -- Datos agregados del estudio (contrato de shared-context.md). Todo sale de los envios de la peticion y de SU cuenta;
@@ -148,56 +158,65 @@ BEGIN
   SELECT a.name, a.timezone INTO v_name, v_tz FROM public.accounts a WHERE a.id = r.account_id;
   v_today := (now() AT TIME ZONE COALESCE(v_tz, 'UTC'))::date;
 
-  WITH dd AS MATERIALIZED (
+  -- Una sola pasada (rendimiento: corre como anon, con statement_timeout de 3 s): los envios de la peticion se
+  -- leen una vez (rid -> dd), los nodos con su ciudad y region una vez (ngeo) y el panelista de reserva de cada
+  -- nodo una vez (node_pan), sin subconsultas por fila.
+  WITH rid AS MATERIALIZED (SELECT DISTINCT u.id FROM unnest(r.detail_ids) AS u(id)),
+  dd AS MATERIALIZED (
     SELECT d.id, d.plan_id, d.status, d.generation_source AS gs, d.fecha_programada AS f, d.sent_at, d.received_at,
            d.cancellation_reason, d.reassignment_reason, d.origin_node_id, d.destination_node_id,
            d.origin_panelist_id, d.destination_panelist_id
-      FROM public.allocation_plan_details d
-     WHERE d.id = ANY (r.detail_ids) AND d.account_id = r.account_id),
-  act AS (SELECT * FROM dd WHERE dd.status <> 'cancelled'),
-  pl AS (
+      FROM rid JOIN public.allocation_plan_details d ON d.id = rid.id
+     WHERE d.account_id = r.account_id),
+  act AS MATERIALIZED (SELECT * FROM dd WHERE dd.status <> 'cancelled'),
+  pl AS MATERIALIZED (
     SELECT ap.id, ap.plan_name, ap.status, ap.total_samples, pr.description AS product, pr.status AS product_status,
            pr.standard_delivery_hours AS std_hours
       FROM public.allocation_plans ap
       LEFT JOIN public.products pr ON pr.id = ap.product_id AND pr.account_id = r.account_id
-     WHERE ap.account_id = r.account_id AND ap.id IN (SELECT dd.plan_id FROM dd)),
+     WHERE ap.account_id = r.account_id AND ap.id IN (SELECT DISTINCT dd.plan_id FROM dd)),
+  -- nodos de la cuenta con su ciudad (nombre, clase) y region
+  ngeo AS MATERIALIZED (
+    SELECT n.id, n.city_id, btrim(c.name) AS city, btrim(rg.name) AS region, c.classification AS class
+      FROM public.nodes n
+      LEFT JOIN public.cities c ON c.id = n.city_id AND c.account_id = r.account_id
+      LEFT JOIN public.regions rg ON rg.id = c.region_id AND rg.account_id = r.account_id
+     WHERE n.account_id = r.account_id),
+  -- primer panelista activo de cada nodo (por codigo): el de reserva cuando el envio no trae panelista
+  node_pan AS MATERIALIZED (
+    SELECT DISTINCT ON (p.node_id) p.node_id, p.id
+      FROM public.panelists p
+     WHERE p.account_id = r.account_id AND p.status = 'active' AND p.node_id IS NOT NULL
+     ORDER BY p.node_id, p.panelist_code, p.id),
   -- un lado (origen / destino) de cada envio activo, con su ciudad y su panelista (el del envio o el activo del nodo)
   sides AS (
-    SELECT s.side, s.gs, n.city_id,
-           COALESCE((SELECT p.id FROM public.panelists p WHERE p.id = s.pid AND p.account_id = r.account_id),
-                    (SELECT p.id FROM public.panelists p
-                      WHERE p.node_id = s.node AND p.account_id = r.account_id AND p.status = 'active'
-                      ORDER BY p.panelist_code LIMIT 1)) AS pan
+    SELECT s.side, s.gs, g.city_id, g.city, g.region, g.class, COALESCE(po.id, np.id) AS pan
       FROM (SELECT 'o' AS side, act.gs, act.origin_node_id AS node, act.origin_panelist_id AS pid FROM act
             UNION ALL
             SELECT 'd', act.gs, act.destination_node_id, act.destination_panelist_id FROM act) s
-      LEFT JOIN public.nodes n ON n.id = s.node AND n.account_id = r.account_id),
+      LEFT JOIN ngeo g ON g.id = s.node
+      LEFT JOIN public.panelists po ON po.id = s.pid AND po.account_id = r.account_id
+      LEFT JOIN node_pan np ON np.node_id = s.node),
   city_load AS (
-    SELECT btrim(c.name) AS city, btrim(rg.name) AS region, c.classification AS class,
-           p.panelist_code, p.name AS panelist_name,
+    SELECT s.city, s.region, s.class, p.panelist_code, p.name AS panelist_name,
            count(*) FILTER (WHERE s.side = 'o' AND s.gs <> 'pobox') AS orig_plan,
            count(*) FILTER (WHERE s.side = 'o' AND s.gs = 'pobox') AS orig_pobox,
            count(*) FILTER (WHERE s.side = 'd') AS dest,
            count(*) AS load
       FROM sides s
-      LEFT JOIN public.cities c ON c.id = s.city_id AND c.account_id = r.account_id
-      LEFT JOIN public.regions rg ON rg.id = c.region_id AND rg.account_id = r.account_id
       LEFT JOIN public.panelists p ON p.id = s.pan
-     GROUP BY s.city_id, s.pan, c.name, rg.name, c.classification, p.panelist_code, p.name),
-  geo AS (
-    SELECT act.id, act.plan_id, btrim(co.name) AS ocity, btrim(cd.name) AS dcity, btrim(ro.name) AS oreg, btrim(rd.name) AS dreg
+     GROUP BY s.city_id, s.pan, s.city, s.region, s.class, p.panelist_code, p.name),
+  geo AS MATERIALIZED (
+    SELECT act.id, act.plan_id, og.city AS ocity, dg.city AS dcity, og.region AS oreg, dg.region AS dreg
       FROM act
-      LEFT JOIN public.nodes no ON no.id = act.origin_node_id AND no.account_id = r.account_id
-      LEFT JOIN public.nodes nd ON nd.id = act.destination_node_id AND nd.account_id = r.account_id
-      LEFT JOIN public.cities co ON co.id = no.city_id AND co.account_id = r.account_id
-      LEFT JOIN public.cities cd ON cd.id = nd.city_id AND cd.account_id = r.account_id
-      LEFT JOIN public.regions ro ON ro.id = co.region_id AND ro.account_id = r.account_id
-      LEFT JOIN public.regions rd ON rd.id = cd.region_id AND rd.account_id = r.account_id),
+      LEFT JOIN ngeo og ON og.id = act.origin_node_id
+      LEFT JOIN ngeo dg ON dg.id = act.destination_node_id),
   per AS (SELECT min(act.f) AS dfrom, max(act.f) AS dto FROM act),
-  nwd AS (
+  -- festivos de la cuenta (no los cierres de un centro postal concreto)
+  nwd AS MATERIALIZED (
     SELECT w.date, min(w.reason) AS reason
       FROM public.non_working_days w
-     WHERE w.account_id = r.account_id AND w.type IS DISTINCT FROM 'weekend'
+     WHERE w.account_id = r.account_id AND w.postal_center_id IS NULL AND w.type IS DISTINCT FROM 'weekend'
      GROUP BY w.date)
   SELECT jsonb_build_object(
     'account', jsonb_build_object('name', v_name, 'timezone', v_tz),

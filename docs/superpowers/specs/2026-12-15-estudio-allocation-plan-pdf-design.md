@@ -54,7 +54,8 @@ llano, sin nombres internos (`generation_source`, `pobox compensation`…).
 - Aislamiento por `account_id`: todas las RPC comprueban la cuenta (`assert_same_account`) y el derecho
   (`require_access(account, 'view', 'allocation_plans')`).
 - Agente en Hetzner: no desplegar la carpeta entera (hay ficheros del servidor más nuevos que `main`); copiar solo
-  los ficheros cambiados. Servicio `onems-ops-agent-managerbot` (ya corre la cola de «Analizar»).
+  los ficheros cambiados. Servicio `onems-ops-agent-bot` (el bot del propietario, `ops-agent bot`, que tiene `OPS_TEST_TOKEN` y ya corre la cola
+  de «Analizar»); no `onems-ops-agent-managerbot`, que por diseño nunca tiene ese token.
 - Tope de gasto: el mismo de «Analizar», `case.manager_monthly_cap_usd` = 5 $/mes por cuenta.
 - Textos de la web en los 5 CSV `public/locales/*.csv` (CRLF).
 - Prod y dev comparten base: el botón llega a Kenya/Senegal solo cuando se lleve `develop` → `main`, tras avisar.

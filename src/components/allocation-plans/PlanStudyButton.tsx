@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FileText, ChevronDown, Download, Loader2 } from 'lucide-react'
 import { useTranslation } from '@/hooks/useTranslation'
 import { useLocale } from '@/contexts/LocaleContext'
-import { usePlanStudy } from '@/lib/hooks/usePlanStudy'
+import { usePlanStudy, studyFileName } from '@/lib/hooks/usePlanStudy'
 import { studyGate, studyLang, studyErrorKey, type StudyDetail } from './planStudyGate'
 
 interface Props {
@@ -14,11 +14,11 @@ interface Props {
 export function PlanStudyButton({ accountId, details, filterLabels }: Props) {
   const { t } = useTranslation()
   const { locale } = useLocale()
-  const { state, error, start, download, studies, refresh } = usePlanStudy(accountId)
+  const { state, error, start, download, studies, refresh, accountName } = usePlanStudy(accountId)
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
-  const { reason, ids } = studyGate(details, state)
+  const { reason, ids } = studyGate(details, state, accountId)
   const disabled = !accountId || reason !== null
   const tip = reason === 'mixed' ? t('allocation_plans.study_disabled_mixed')
     : reason === 'too_many' ? t('allocation_plans.study_error_too_many') : undefined
@@ -103,7 +103,7 @@ export function PlanStudyButton({ accountId, details, filterLabels }: Props) {
                         {s.status === 'done' && (
                           <button
                             type="button"
-                            onClick={() => void download(s.id, `plan-study-${s.created_at.slice(0, 10)}.pdf`)}
+                            onClick={() => void download(s.id, studyFileName(accountName, new Date(s.created_at)))}
                             className="flex items-center gap-1 text-blue-600 hover:text-blue-800"
                           >
                             <Download className="w-3 h-3" />

@@ -659,6 +659,14 @@ export function AllocationPlans() {
     add('allocation_plans.status', filters.status)
     add('allocation_plans.tag_id', filters.tagId)
     add('allocation_plans.event_id', filters.eventId)
+    const availabilityKey: Record<string, string> = {
+      unavailable: 'allocation_plans.unavailable',
+      unassigned: 'allocation_plans.unassigned',
+      inactive: 'allocation_plans.inactive',
+      any_issue: 'allocation_plans.any_issue',
+    }
+    const avKey = availabilityKey[filters.availabilityIssue]
+    add('allocation_plans.availability_issues', avKey ? t(avKey) : filters.availabilityIssue)
     return out
   })()
 

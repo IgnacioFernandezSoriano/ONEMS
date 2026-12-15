@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const rpc = vi.fn()
 vi.mock('@/lib/supabase', () => ({ supabase: { rpc: (...a: unknown[]) => rpc(...a) } }))
-import { mapPlanStudyError, pollPlanStudy, requestPlanStudy, pdfBase64ToBlob, finishPlanStudy } from '../usePlanStudy'
+import { mapPlanStudyError, pollPlanStudy, requestPlanStudy, pdfBase64ToBlob, finishPlanStudy, studyFileName } from '../usePlanStudy'
 
 beforeEach(() => { rpc.mockReset() })
 
@@ -74,5 +74,16 @@ describe('finishPlanStudy', () => {
       async (id, name) => { calls.push(`download:${id}:${name}`) },
       async () => { calls.push('refresh') })
     expect(calls).toEqual(['download:r1:f.pdf', 'refresh'])
+  })
+})
+
+describe('studyFileName', () => {
+  it('estudio-<cuenta>-<fecha local>.pdf, cuenta sin acentos ni simbolos', () => {
+    expect(studyFileName('Kenya', new Date(2026, 11, 5, 23, 30))).toBe('estudio-kenya-2026-12-05.pdf')
+    expect(studyFileName(' Côte d\'Ivoire ', new Date(2026, 0, 9))).toBe('estudio-cote-d-ivoire-2026-01-09.pdf')
+  })
+  it('sin nombre => cuenta', () => {
+    expect(studyFileName(null, new Date(2026, 0, 9))).toBe('estudio-cuenta-2026-01-09.pdf')
+    expect(studyFileName('---', new Date(2026, 0, 9))).toBe('estudio-cuenta-2026-01-09.pdf')
   })
 })

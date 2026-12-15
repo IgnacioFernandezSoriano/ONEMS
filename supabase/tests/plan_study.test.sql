@@ -78,6 +78,11 @@ INSERT INTO public.one_db (account_id, allocation_detail_id, tag_id, plan_name, 
    now() - interval '3 days', now() - interval '1 day', 2, '{}', 60, 3, false);
 INSERT INTO public.non_working_days (account_id, date, reason, type) VALUES
   ('a0000000-0000-0000-0000-000000000001', current_date + 5, 'Fiesta', 'holiday');
+-- cierre de un centro postal concreto (no es festivo de la cuenta): no cuenta en holidays
+INSERT INTO public.postal_centers (id, account_id, code, name) VALUES
+  ('fc000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'PC1', 'Centro1');
+INSERT INTO public.non_working_days (account_id, postal_center_id, date, reason, type) VALUES
+  ('a0000000-0000-0000-0000-000000000001', 'fc000000-0000-0000-0000-000000000001', current_date + 6, 'Cierre centro', 'holiday');
 
 DO $$
 DECLARE
@@ -140,6 +145,7 @@ BEGIN
     ('f0000000-0000-0000-0000-000000000004', a1, 'en', '{}', 'failed', now() - interval '29 days');
   r := public.ops_study_claim(t);
   PERFORM pg_temp.fail_if(r->>'request_id' <> v_req::text OR r->>'account' <> 'Acc' OR r->>'lang' <> 'es', 'claim: ' || r::text);
+  PERFORM pg_temp.fail_if((r->>'expires_in_s')::int NOT BETWEEN 590 AND 600, 'claim expires_in_s: ' || r::text);
   PERFORM pg_temp.fail_if(EXISTS (SELECT 1 FROM public.plan_study_request WHERE id IN ('f0000000-0000-0000-0000-000000000001','f0000000-0000-0000-0000-000000000003')), 'retencion borra viejas');
   PERFORM pg_temp.fail_if((SELECT count(*) FROM public.plan_study_request WHERE id IN ('f0000000-0000-0000-0000-000000000002','f0000000-0000-0000-0000-000000000004')) <> 2, 'retencion conserva recientes');
   PERFORM pg_temp.fail_if(public.ops_study_claim(t) <> '{}'::jsonb, 'cola vacia = {}');
@@ -217,7 +223,7 @@ BEGIN
 END $$;
 
 DO $$
-DECLARE r jsonb; v_req uuid; v_err text;
+DECLARE r jsonb; v_req uuid; v_req2 uuid; v_err text; f jsonb;
   a1 uuid := 'a0000000-0000-0000-0000-000000000001';
 BEGIN
   -- ===== caducidad: peticion de 11 min => failed/agent_timeout =====
@@ -229,7 +235,14 @@ BEGIN
   PERFORM pg_temp.fail_if(r <> '{"status":"failed","error":"agent_timeout"}'::jsonb, 'timeout: ' || r::text);
   PERFORM pg_temp.fail_if(public.plan_study_pdf(v_req) IS NOT NULL, 'pdf de failed = null');
   -- una peticion caducada no bloquea una nueva
-  PERFORM pg_temp.fail_if(public.request_plan_study(a1, ARRAY['d1000000-0000-0000-0000-000000000001']::uuid[], '[]', 'pt') = v_req, 'caducada no se reutiliza');
+  -- filtros saneados: como mucho 30 pares {name, value} de texto, recortados; el resto se descarta
+  v_req2 := public.request_plan_study(a1, ARRAY['d1000000-0000-0000-0000-000000000001']::uuid[],
+    jsonb_build_array(jsonb_build_object('name', 'N', 'value', repeat('x', 500)), 'basura', jsonb_build_object('name', 1, 'value', 'v'))
+      || (SELECT jsonb_agg(jsonb_build_object('name', 'F' || i, 'value', 'v')) FROM generate_series(1, 40) i), 'pt');
+  PERFORM pg_temp.fail_if(v_req2 = v_req, 'caducada no se reutiliza');
+  f := (SELECT q.filters FROM public.plan_study_request q WHERE q.id = v_req2);
+  PERFORM pg_temp.fail_if(jsonb_array_length(f) <> 28 OR length(f->0->>'value') <> 300 OR f->1 <> '{"name":"F1","value":"v"}'::jsonb,
+                          'filtros saneados: ' || left(f::text, 200));
   -- inexistente
   v_err := pg_temp.err_of('SELECT public.plan_study_status(gen_random_uuid())');
   PERFORM pg_temp.fail_if(v_err <> 'plan_study: not_found', 'not_found: ' || v_err);
