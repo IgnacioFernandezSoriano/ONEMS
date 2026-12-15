@@ -3720,11 +3720,13 @@ hc.account_table.delete,Eliminar
 hc.account_table.confirm_delete,Tem a certeza de que pretende eliminar esta conta?
 hc.cumulative_distribution_chart.no_data,Não existem dados de distribuição disponíveis
 hc.cumulative_distribution_chart.cumulative,Acumulado:
+hc.cumulative_distribution_chart.items_in_bar,Objetos nesta barra:
+hc.cumulative_distribution_chart.total_items,{n} objetos de teste no gráfico
 hc.cumulative_distribution_chart.jk_standard,← D+n padrão
 hc.cumulative_distribution_chart.transit_days_jk,Dias de trânsito (D+n)
 hc.cumulative_distribution_chart.cumulative_pct,% acumulada
 hc.cumulative_distribution_chart.target_label,Objetivo {pct}%
-hc.cumulative_distribution_chart.std_label,Padrão {days}d
+hc.cumulative_distribution_chart.std_label,Padrão {days}
 hc.performance_distribution_chart_v2.no_data,Não existem dados de desempenho disponíveis
 hc.performance_distribution_chart_v2.cumulative,Acumulado:
 hc.performance_distribution_chart_v2.pct_of_total,% do total:
