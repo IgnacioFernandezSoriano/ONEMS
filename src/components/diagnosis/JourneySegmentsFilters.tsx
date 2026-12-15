@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAccount } from '@/contexts/AccountContext';
@@ -12,6 +15,7 @@ interface JourneySegmentsFiltersProps {
 export function JourneySegmentsFilters({ onFilterChange }: JourneySegmentsFiltersProps) {
   const { t } = useTranslation();
   const { effectiveAccountId } = useAccount();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['postalCenters']);
 
   const [search, setSearch] = useState('');
   const [segmentType, setSegmentType] = useState<string>('');
@@ -133,11 +137,7 @@ export function JourneySegmentsFilters({ onFilterChange }: JourneySegmentsFilter
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
             <option value="">{t('journey_segments.filters.all_centers')}</option>
-            {postalCenters.map((center) => (
-              <option key={center.id} value={center.id}>
-                {center.code} - {center.name}
-              </option>
-            ))}
+            <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => `${center.code} - ${center.name}`, (center) => center.id)} />
           </select>
         </div>
 
@@ -171,11 +171,7 @@ export function JourneySegmentsFilters({ onFilterChange }: JourneySegmentsFilter
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
             <option value="">{t('journey_segments.filters.all_centers')}</option>
-            {postalCenters.map((center) => (
-              <option key={center.id} value={center.id}>
-                {center.code} - {center.name}
-              </option>
-            ))}
+            <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => `${center.code} - ${center.name}`, (center) => center.id)} />
           </select>
         </div>
 
@@ -190,11 +186,7 @@ export function JourneySegmentsFilters({ onFilterChange }: JourneySegmentsFilter
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
             <option value="">{t('journey_segments.filters.all_centers')}</option>
-            {postalCenters.map((center) => (
-              <option key={center.id} value={center.id}>
-                {center.code} - {center.name}
-              </option>
-            ))}
+            <GroupedOptions options={markById(postalCenters, masterIdx.postalCenters, (center) => center.id, (center) => `${center.code} - ${center.name}`, (center) => center.id)} />
           </select>
         </div>
 

@@ -1,3 +1,7 @@
+import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName, markById } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useMemo } from 'react'
 import { AlertTriangle, Filter, X, ChevronUp, ChevronDown } from 'lucide-react'
 import { useStockAlerts } from '../../hooks/useStockAlerts'
@@ -14,6 +18,7 @@ type SortDirection = 'asc' | 'desc'
 
 export default function StockAlertsTab({ onNavigateToRegulatorStock, onNavigateToPanelistStock }: StockAlertsTabProps) {
   const { t } = useTranslation();
+  const masterIdx = useMasterStatusIndex(useEffectiveAccountId(), ['materials', 'panelists']);
   const { alerts, loading } = useStockAlerts()
   
   // Filters
@@ -161,11 +166,7 @@ export default function StockAlertsTab({ onNavigateToRegulatorStock, onNavigateT
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="all">{t('stock.all_materials')}</option>
-              {materials.map(material => (
-                <option key={material.id} value={material.id}>
-                  {material.code} - {material.name}
-                </option>
-              ))}
+              <GroupedOptions options={markById(materials, masterIdx.materials, (material) => material.id, (material) => `${material.code} - ${material.name}`, (material) => material.id)} />
             </select>
           </div>
 
@@ -179,11 +180,7 @@ export default function StockAlertsTab({ onNavigateToRegulatorStock, onNavigateT
               disabled={filterType === 'regulator_insufficient'}
             >
               <option value="all">{t('stock.all_panelists')}</option>
-              {panelists.map(panelist => (
-                <option key={panelist} value={panelist}>
-                  {panelist}
-                </option>
-              ))}
+              <GroupedOptions options={markByName(panelists, masterIdx.panelists)} />
             </select>
           </div>
         </div>

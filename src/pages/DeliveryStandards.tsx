@@ -165,7 +165,7 @@ export function DeliveryStandards() {
     // Define headers
     const headers = [
       'ID',
-      'Carrier',
+      'Operator',
       'Product',
       'Origin City',
       'Origin Classification',
@@ -300,8 +300,8 @@ export function DeliveryStandards() {
                   <p><strong>{t('hc.delivery_standards.about_purpose_label')}</strong> {t('hc.delivery_standards.about_purpose')}</p>
                   <p><strong>{t('hc.delivery_standards.about_key_metrics')}</strong></p>
                   <ul className="list-disc list-inside ml-2 space-y-1">
-                    <li><strong>J+K:</strong> {t('hc.delivery_standards.about_jk_desc')}</li>
-                    <li><strong>Std %:</strong> {t('hc.delivery_standards.about_std_desc')}</li>
+                    <li><strong>D+n:</strong> {t('hc.delivery_standards.about_jk_desc')}</li>
+                    <li><strong>Target on-time %:</strong> {t('hc.delivery_standards.about_std_desc')}</li>
                     <li><strong>{t('hc.delivery_standards.about_thresholds_label')}</strong> {t('hc.delivery_standards.about_thresholds_desc')}</li>
                   </ul>
                   <p><strong>{t('hc.delivery_standards.about_usage_label')}</strong> {t('hc.delivery_standards.about_usage_desc')}</p>
@@ -833,7 +833,7 @@ export function DeliveryStandards() {
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                   <div className="flex items-center gap-1">
-                    J+K
+                    D+n
                     <span className="group relative">
                       <svg className="w-3 h-3 text-gray-400 cursor-help" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />

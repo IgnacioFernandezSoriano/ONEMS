@@ -1,3 +1,5 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markRows } from '@/lib/filterOptionGroups';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Pencil, Trash2, Eye, Power, PowerOff } from 'lucide-react';
@@ -181,11 +183,7 @@ export function ReadersList({ accountId, readOnly = false }: ReadersListProps) {
             >
               <option value="all">{t('common.all')}</option>
               <option value="unassigned">{t('readers.unassigned')}</option>
-              {postalCenters.map((center) => (
-                <option key={center.id} value={center.id.toString()}>
-                  {center.name}
-                </option>
-              ))}
+              <GroupedOptions options={markRows(postalCenters, (center) => center.id.toString(), (center) => center.name)} />
             </select>
           </div>
 

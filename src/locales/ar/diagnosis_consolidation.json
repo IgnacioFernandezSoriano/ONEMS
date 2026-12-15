@@ -29,7 +29,7 @@
         "missing_entry": "دخول مفقود",
         "exit_before_entry": "خروج قبل الدخول",
         "sla_violation": "انتهاك SLA",
-        "stuck_sample": "عينة عالقة",
+        "stuck_sample": "بعيثة اختبار عالقة",
         "missroute": "مسار خاطئ",
         "duplicate_event": "حدث مكرر",
         "invalid_sequence": "تسلسل غير صالح"

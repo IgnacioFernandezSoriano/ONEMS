@@ -18,7 +18,7 @@
     "kpi": {
       "total": "Total",
       "segments": "Segments",
-      "on_time": "À Temps",
+      "on_time": "Dans les délais",
       "warning": "Avertissement",
       "critical": "Critique",
       "avg_time": "Temps Moyen",
@@ -38,7 +38,7 @@
       "to_center": "Centre de Destination",
       "sla_compliance": "Conformité SLA",
       "all_compliance": "Tous les Statuts",
-      "on_time": "À Temps",
+      "on_time": "Dans les délais",
       "warning": "Avertissement",
       "critical": "Critique",
       "violated": "Violé",
@@ -66,7 +66,7 @@
       "distribution": "Distribution"
     },
     "compliance": {
-      "on_time": "À Temps",
+      "on_time": "Dans les délais",
       "warning": "Avertissement",
       "critical": "Critique",
       "violated": "Violé",

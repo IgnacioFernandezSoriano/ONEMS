@@ -312,7 +312,7 @@
       <div class="grid">
         <div class="card"><h4>Nenhuma falha se perde</h4><p>Cada receção com um problema abre um <strong>caso</strong>: quem a declarou, que etiqueta escreveu, o motivo e como terminou.</p></div>
         <div class="card"><h4>O ONEMS corrige o que é seguro</h4><p>Um dígito mal digitado ou uma receção noutro ponto da mesma cidade corrigem-se sozinhos, com a <strong>data da primeira tentativa</strong>.</p></div>
-        <div class="card"><h4>O que não serve é compensado</h4><p>Se a receção não serve para a medição, o envio é anulado e passa a <strong>compensar</strong>: o balanceamento volta a programá-lo.</p></div>
+        <div class="card"><h4>O que não serve é compensado</h4><p>Se a receção não serve para a medição, o objeto de teste é anulado e passa a <strong>compensar</strong>: o balanceamento volta a programá-lo.</p></div>
         <div class="card"><h4>O utilizador decide o resto</h4><p>Os casos duvidosos esperam em <strong>Decisões pendentes</strong>, com os botões <em>Corrigir</em> e <em>Compensar / Descartar</em>.</p></div>
       </div>
     </section>
@@ -322,7 +322,7 @@
       <div class="flow">
         <div class="node"><span class="tag">1 &middot; Telegram</span><b>O painelista declara</b>Envia a foto ou o número da etiqueta do pacote recebido.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Procura o envio</b>Se tudo bater certo, a receção fica registada e não se abre nenhum caso.</div>
+        <div class="node"><span class="tag">2 &middot; ONEMS</span><b>Procura o objeto de teste</b>Se tudo bater certo, a receção fica registada e não se abre nenhum caso.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">3 &middot; ONEMS</span><b>Classifica o problema</b>Corrige, compensa, informa ou deixa o caso pendente.</div>
         <div class="arrow">&rarr;</div>
@@ -381,14 +381,14 @@
             <thead><tr><th>Data</th><th>Painelista</th><th>Etiqueta</th><th>Motivo &#9432;</th><th>Estado</th><th>Tentativas</th><th>Responsável</th><th></th></tr></thead>
             <tbody>
               <tr><td>2026-11-03 10:42</td><td>Grace Wanjiru</td><td><code>00010813</code></td><td>Etiqueta não encontrada</td><td>Pendente</td><td>2</td><td>-</td><td><span class="m-link">Corrigir</span> &nbsp;<span class="m-muted">Compensar / Descartar</span></td></tr>
-              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Etiqueta de um envio para outra cidade</td><td>Requer decisão</td><td>1</td><td>-</td><td><span class="m-link">Corrigir</span> &nbsp;<span class="m-muted">Compensar / Descartar</span></td></tr>
+              <tr><td>2026-11-04 09:15</td><td>Peter Otieno</td><td><code>00010490</code></td><td>Etiqueta de um objeto de teste para outra cidade</td><td>Requer decisão</td><td>1</td><td>-</td><td><span class="m-link">Corrigir</span> &nbsp;<span class="m-muted">Compensar / Descartar</span></td></tr>
             </tbody>
           </table></div>
           <div class="m-h3" style="font-size:13px;margin-top:14px">Painelistas reincidentes (últimos 30 dias)<span class="pin">4</span></div>
           <div class="m-card"><table>
             <thead><tr><th>Painelista</th><th class="num">Falhas 7 dias</th><th class="num">Falhas 30 dias</th><th>Motivo principal</th><th>Último aviso</th><th></th></tr></thead>
             <tbody>
-              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Ainda não enviada, anulada</td><td>2026-11-03</td><td><span class="m-link">Enviar aviso</span></td></tr>
+              <tr><td>John Mwangi</td><td class="num">3</td><td class="num">5</td><td>Ainda não postado, anulado</td><td>2026-11-03</td><td><span class="m-link">Enviar aviso</span></td></tr>
               <tr><td>Mary Achieng</td><td class="num">1</td><td class="num">2</td><td>Caixa postal não visitada</td><td>Nunca</td><td><span class="m-link">Enviar aviso</span></td></tr>
             </tbody>
           </table></div>
@@ -398,7 +398,7 @@
             <tbody>
               <tr><td>2026-11-04 08:31</td><td>Anne Njeri</td><td><code>00010894</code></td><td>Erro de digitação corrigido</td><td>Corrigido</td><td>1</td><td>John Mwangi (remetente)</td></tr>
               <tr><td>2026-11-04 11:05</td><td>Mary Achieng</td><td><code>00010702</code></td><td>Caixa postal não visitada</td><td>Compensado</td><td>1</td><td>Mary Achieng (destinatário)</td></tr>
-              <tr><td>2026-11-04 12:20</td><td>Samuel Kiprop</td><td><code>00010655</code></td><td>Já recebida</td><td>Informativo</td><td>2</td><td>-</td></tr>
+              <tr><td>2026-11-04 12:20</td><td>Samuel Kiprop</td><td><code>00010655</code></td><td>Já recebido</td><td>Informativo</td><td>2</td><td>-</td></tr>
             </tbody>
           </table></div>
         </div>
@@ -418,12 +418,12 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Estado</th><th>Significado</th><th>Tem de fazer alguma coisa?</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-yellow">Pendente</span></td><td>A etiqueta ainda não se encontra. O ONEMS continua a procurar durante alguns dias.</td><td>Pode esperar, ou corrigi-lo se já souber qual é o envio.</td></tr>
+          <tr><td><span class="badge b-yellow">Pendente</span></td><td>A etiqueta ainda não se encontra. O ONEMS continua a procurar durante alguns dias.</td><td>Pode esperar, ou corrigi-lo se já souber qual é o objeto de teste.</td></tr>
           <tr><td><span class="badge b-red">Requer decisão</span></td><td>O ONEMS não consegue saber com segurança o que aconteceu.</td><td><strong>Sim</strong>: corrigir ou fechar.</td></tr>
-          <tr><td><span class="badge b-blue">Corrigido</span></td><td>A receção ficou registada no envio correto, com a data da primeira tentativa.</td><td>Não.</td></tr>
-          <tr><td><span class="badge b-purple">Compensado</span></td><td>A receção não serve para a medição: o envio foi anulado e passa a compensar.</td><td>Não. O balanceamento volta a programá-lo.</td></tr>
-          <tr><td><span class="badge b-gray">Informativo</span></td><td>Apenas deixa registo (já recebida, envio anulado antes, texto que não é uma etiqueta).</td><td>Não.</td></tr>
-          <tr><td><span class="badge b-gray">Descartado</span></td><td>O utilizador fechou-o sem correção e não havia envio a compensar.</td><td>Não.</td></tr>
+          <tr><td><span class="badge b-blue">Corrigido</span></td><td>A receção ficou registada no objeto de teste correto, com a data da primeira tentativa.</td><td>Não.</td></tr>
+          <tr><td><span class="badge b-purple">Compensado</span></td><td>A receção não serve para a medição: o objeto de teste foi anulado e passa a compensar.</td><td>Não. O balanceamento volta a programá-lo.</td></tr>
+          <tr><td><span class="badge b-gray">Informativo</span></td><td>Apenas deixa registo (já recebido, objeto de teste anulado antes, texto que não é uma etiqueta).</td><td>Não.</td></tr>
+          <tr><td><span class="badge b-gray">Descartado</span></td><td>O utilizador fechou-o sem correção e não havia objeto de teste a compensar.</td><td>Não.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -434,18 +434,18 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Motivo</th><th>Estado</th><th>O que aconteceu</th><th>Responsável</th><th>O que faz o utilizador</th></tr></thead>
         <tbody>
-          <tr><td>Etiqueta não encontrada</td><td><span class="badge b-yellow">Pendente</span></td><td>Nenhum envio com essa etiqueta vai a caminho deste painelista. Se o remetente o declarar mais tarde, a receção regista-se sozinha.</td><td>-</td><td>Esperar. Se não aparecer, rever a etiqueta com o painelista e <em>Corrigir</em>.</td></tr>
-          <tr><td>Erro de digitação ambíguo</td><td><span class="badge b-red">Requer decisão</span></td><td>A etiqueta parece-se com vários envios que o painelista deve receber.</td><td>-</td><td><em>Corrigir</em> escolhendo o envio correto.</td></tr>
-          <tr><td>Etiqueta de um envio para outra cidade</td><td><span class="badge b-red">Requer decisão</span></td><td>A etiqueta existe, mas é de um envio para outra cidade. O envio <strong>não é alterado</strong>: pode ser uma digitação que coincide com um envio saudável.</td><td>-</td><td>Perguntar ao painelista. Se se enganou, <em>Corrigir</em>; se o pacote chegou mesmo a outra cidade, fechar.</td></tr>
+          <tr><td>Etiqueta não encontrada</td><td><span class="badge b-yellow">Pendente</span></td><td>Nenhum objeto de teste com essa etiqueta vai a caminho deste painelista. Se o remetente declarar a postagem mais tarde, a receção regista-se sozinha.</td><td>-</td><td>Esperar. Se não aparecer, rever a etiqueta com o painelista e <em>Corrigir</em>.</td></tr>
+          <tr><td>Erro de digitação ambíguo</td><td><span class="badge b-red">Requer decisão</span></td><td>A etiqueta parece-se com vários objetos de teste que o painelista deve receber.</td><td>-</td><td><em>Corrigir</em> escolhendo o objeto de teste correto.</td></tr>
+          <tr><td>Etiqueta de um objeto de teste para outra cidade</td><td><span class="badge b-red">Requer decisão</span></td><td>A etiqueta existe, mas é de um objeto de teste para outra cidade. O objeto de teste <strong>não é alterado</strong>: pode ser uma digitação que coincide com um objeto de teste correto.</td><td>-</td><td>Perguntar ao painelista. Se se enganou, <em>Corrigir</em>; se o pacote chegou mesmo a outra cidade, fechar.</td></tr>
           <tr><td>Utilizador do Telegram não registado como painelista</td><td><span class="badge b-red">Requer decisão</span></td><td>Quem escreveu não está ligado a nenhum painelista.</td><td>-</td><td>Só se pode fechar. Reveja a ficha se for um painelista real.</td></tr>
           <tr><td>Sem nó</td><td><span class="badge b-red">Requer decisão</span></td><td>O painelista não tem nenhum ponto atribuído.</td><td>-</td><td>Atribuir-lhe um ponto na sua ficha e fechar o caso.</td></tr>
-          <tr><td>Erro de digitação corrigido</td><td><span class="badge b-blue">Corrigido</span></td><td>Havia um único envio com a etiqueta quase igual (um dígito diferente ou dois trocados). O ONEMS corrigiu-a.</td><td>Remetente</td><td>Nada.</td></tr>
-          <tr><td>Mesma cidade, outro nó</td><td><span class="badge b-blue">Corrigido</span></td><td>O envio ia para outro ponto da mesma cidade. Regista-se em nome de quem o recebeu e atualiza-se o destino.</td><td>Remetente</td><td>Nada.</td></tr>
-          <tr><td>Caixa postal não visitada</td><td><span class="badge b-purple">Compensado</span></td><td>Carta de caixa postal e o painelista não declarou nenhum envio no dia útil anterior: não se sabe quando chegou.</td><td>Destinatário</td><td>Nada. Se se repetir, envie-lhe um aviso.</td></tr>
+          <tr><td>Erro de digitação corrigido</td><td><span class="badge b-blue">Corrigido</span></td><td>Havia um único objeto de teste com a etiqueta quase igual (um dígito diferente ou dois trocados). O ONEMS corrigiu-a.</td><td>Remetente</td><td>Nada.</td></tr>
+          <tr><td>Mesma cidade, outro nó</td><td><span class="badge b-blue">Corrigido</span></td><td>O objeto de teste ia para outro ponto da mesma cidade. Regista-se em nome de quem o recebeu e atualiza-se o destino.</td><td>Remetente</td><td>Nada.</td></tr>
+          <tr><td>Caixa postal não visitada</td><td><span class="badge b-purple">Compensado</span></td><td>Carta de caixa postal e o painelista não declarou nenhuma postagem no dia útil anterior: não se sabe quando chegou.</td><td>Destinatário</td><td>Nada. Se se repetir, envie-lhe um aviso.</td></tr>
           <tr><td>Caixa postal não visitada (indisponibilidade declarada)</td><td><span class="badge b-purple">Compensado</span></td><td>Igual, mas no dia anterior o painelista estava declarado indisponível.</td><td>-</td><td>Nada. Não é culpa do painelista.</td></tr>
-          <tr><td>Ainda não enviada, anulada</td><td><span class="badge b-purple">Compensado</span></td><td>O pacote chegou, mas o remetente nunca o declarou como enviado: falta a data de saída.</td><td>Remetente</td><td>Nada. Se se repetir, envie um aviso ao remetente.</td></tr>
-          <tr><td>Já recebida</td><td><span class="badge b-gray">Informativo</span></td><td>Essa etiqueta já estava registada como recebida.</td><td>-</td><td>Nada.</td></tr>
-          <tr><td>Bloqueada</td><td><span class="badge b-gray">Informativo</span></td><td>O envio já estava anulado (por exemplo, passou a compensar ou tem uma incidência aberta).</td><td>-</td><td>Nada.</td></tr>
+          <tr><td>Ainda não postado, anulado</td><td><span class="badge b-purple">Compensado</span></td><td>O pacote chegou, mas o remetente nunca o declarou como postado: falta a data de postagem.</td><td>Remetente</td><td>Nada. Se se repetir, envie um aviso ao remetente.</td></tr>
+          <tr><td>Já recebido</td><td><span class="badge b-gray">Informativo</span></td><td>Esse objeto de teste já estava registado como recebido.</td><td>-</td><td>Nada.</td></tr>
+          <tr><td>Bloqueada</td><td><span class="badge b-gray">Informativo</span></td><td>O objeto de teste já estava anulado (por exemplo, passou a compensar ou tem uma incidência aberta).</td><td>-</td><td>Nada.</td></tr>
           <tr><td>Formato inválido</td><td><span class="badge b-gray">Informativo</span></td><td>O que foi escrito não tem forma de etiqueta (texto solto ou código incompleto). O bot pede que o repita.</td><td>-</td><td>Nada.</td></tr>
           <tr><td>Cidade errada, anulada</td><td><span class="badge b-purple">Compensado</span></td><td>Apenas em casos antigos. O ONEMS já não gera este motivo.</td><td>Remetente</td><td>Nada.</td></tr>
         </tbody>
@@ -455,13 +455,13 @@
 
     <section id="fix">
       <h2>Corrigir um caso</h2>
-      <p>Use-o quando souber qual é o envio que o painelista recebeu de facto.</p>
+      <p>Use-o quando souber qual é o objeto de teste que o painelista recebeu de facto.</p>
       <div class="app">
         <div class="app-bar"><i></i><i></i><i></i><span>ONEMS &rsaquo; Receções &rsaquo; Corrigir</span></div>
         <div class="app-body">
           <div class="m-box" style="max-width:560px;margin:0">
-            <div class="m-h3">Corrigir caso: escolha o envio correto</div>
-            <p class="m-muted">O painelista declarou a etiqueta 00010813. Escolha o envio enviado para a sua cidade que corresponda.</p>
+            <div class="m-h3">Corrigir caso: escolha o objeto de teste correto</div>
+            <p class="m-muted">O painelista declarou a etiqueta 00010813. Escolha o objeto de teste postado para a sua cidade que corresponda.</p>
             <table>
               <thead><tr><th></th><th>Etiqueta</th><th>Painelista de origem</th><th>Data</th></tr></thead>
               <tbody>
@@ -469,15 +469,15 @@
                 <tr style="background:var(--b50)"><td>&#9673;</td><td><code>00010815</code></td><td>Manasseh Ouma</td><td>2026-11-02</td></tr>
               </tbody>
             </table>
-            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Corrigir com este envio</span></div>
+            <div style="margin-top:10px;text-align:right"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Corrigir com este objeto de teste</span></div>
           </div>
         </div>
       </div>
       <ol class="steps">
         <li>Em <em>Decisões pendentes</em>, prima <strong>Corrigir</strong> no caso.</li>
-        <li>O ONEMS lista os envios <strong>enviados</strong> para a cidade do painelista que ainda não foram recebidos, com a sua etiqueta, o painelista de origem e a data. Se não houver nenhum, indica-o: <em>Não há envios enviados para a cidade deste painelista.</em></li>
+        <li>O ONEMS lista os objetos de teste <strong>postados</strong> para a cidade do painelista que ainda não foram recebidos, com a sua etiqueta, o painelista de origem e a data. Se não houver nenhum, indica-o: <em>Não há objetos de teste postados para a cidade deste painelista.</em></li>
         <li>Em caso de dúvida, pergunte ao painelista quem lhe enviou o pacote: os painelistas reconhecem o remetente, não o produto.</li>
-        <li>Marque o envio correto e prima <strong>Corrigir com este envio</strong>.</li>
+        <li>Marque o objeto de teste correto e prima <strong>Corrigir com este objeto de teste</strong>.</li>
       </ol>
       <div class="callout ok"><strong>E depois:</strong> o caso passa a <span class="badge b-blue">Corrigido</span>, a receção fica com a data da primeira tentativa e o ONEMS guarda quem o corrigiu e quando. A regra da caixa postal aplica-se na mesma: se não se cumprir, o caso termina <span class="badge b-purple">Compensado</span>.</div>
       <div class="callout warn">Os casos <em>Utilizador do Telegram não registado como painelista</em> e <em>Sem nó</em> não têm o botão <strong>Corrigir</strong>: sem painelista ou sem ponto não há cidade onde procurar. Só se podem fechar.</div>
@@ -488,10 +488,10 @@
       <p>Use-o quando a receção não pode ser dada como boa.</p>
       <ol class="steps">
         <li>Prima <strong>Compensar / Descartar</strong> no caso.</li>
-        <li>Leia o aviso: se o caso tem um envio associado e ainda não recebido, esse envio será anulado e passará a compensar; se não tem envio, o caso é simplesmente descartado.</li>
+        <li>Leia o aviso: se o caso tem um objeto de teste associado e ainda não recebido, esse objeto de teste será anulado e passará a compensar; se não tem objeto de teste, o caso é simplesmente descartado.</li>
         <li>Escreva uma <strong>nota</strong> se quiser deixar o motivo (opcional) e prima <strong>Fechar caso</strong>.</li>
       </ol>
-      <div class="callout ok"><strong>E depois:</strong> o caso fica <span class="badge b-purple">Compensado</span> ou <span class="badge b-gray">Descartado</span>, sai de <em>Decisões pendentes</em> e o indicador do menu desce. Um envio compensado volta a ser programado no balanceamento seguinte. Isto não se pode desfazer a partir do ecrã.</div>
+      <div class="callout ok"><strong>E depois:</strong> o caso fica <span class="badge b-purple">Compensado</span> ou <span class="badge b-gray">Descartado</span>, sai de <em>Decisões pendentes</em> e o indicador do menu desce. Um objeto de teste compensado volta a ser programado no balanceamento seguinte. Isto não se pode desfazer a partir do ecrã.</div>
     </section>
 
     <section id="reminders">
@@ -501,7 +501,7 @@
         <li>No máximo <strong>um lembrete por dia</strong> por painelista e motivo.</li>
         <li>Apenas entre as <strong>08:00 e as 20:00</strong>, hora local da conta. Fora desse horário espera pelas 08:00.</li>
         <li>A partir da <strong>terceira falha em 7 dias</strong>, a mensagem diz que o seu responsável está informado.</li>
-        <li>Não se envia se o painelista tinha declarado indisponibilidade, nem nos casos sem responsável (por exemplo, <em>Etiqueta de um envio para outra cidade</em>).</li>
+        <li>Não se envia se o painelista tinha declarado indisponibilidade, nem nos casos sem responsável (por exemplo, <em>Etiqueta de um objeto de teste para outra cidade</em>).</li>
       </ul>
     </section>
 
@@ -520,7 +520,7 @@
       <p>Para um erro que muitos cometem, é melhor do que um aviso a cada um.</p>
       <ol class="steps">
         <li>Prima <span class="btn primary">Mensagem a todos os painelistas</span> na barra superior.</li>
-        <li>Escolha um <strong>Modelo</strong>: <em>Lição: visitar a caixa postal todos os dias</em>, <em>Receção anulada: sem visita no dia anterior</em>, <em>Remetente: envio não declarado no bot</em>, <em>Remetente: etiqueta declarada diferente da do envelope</em> ou <em>Remetente: a carta chegou a outra cidade</em>. Edite o texto se for preciso.</li>
+        <li>Escolha um <strong>Modelo</strong>: <em>Lição: visitar a caixa postal todos os dias</em>, <em>Receção anulada: sem visita no dia anterior</em>, <em>Remetente: objeto de teste não declarado no bot</em>, <em>Remetente: etiqueta declarada diferente da do envelope</em> ou <em>Remetente: a carta chegou a outra cidade</em>. Edite o texto se for preciso.</li>
         <li>Verifique os <em>Destinatários</em>: os painelistas ativos da conta com Telegram.</li>
         <li>Prima <strong>Confirmar: enviar a N painelistas</strong>.</li>
       </ol>
@@ -543,7 +543,7 @@
         <div>
           <h3 style="margin-top:8px">Convém saber</h3>
           <ul>
-            <li>A resposta depende do motivo: etiqueta não encontrada, já recebida, envio não declarado pelo remetente, caixa postal não visitada, etc.</li>
+            <li>A resposta depende do motivo: etiqueta não encontrada, já recebido, objeto de teste não declarado pelo remetente, caixa postal não visitada, etc.</li>
             <li>Se o ONEMS corrigir uma digitação, o painelista vê a sua receção confirmada normalmente.</li>
             <li>Se a regra da caixa postal anular a receção, o bot <strong>não</strong> diz «recebido».</li>
           </ul>
@@ -554,7 +554,7 @@
 
     <section id="unreadable">
       <h2>Etiqueta ilegível</h2>
-      <p>Se o painelista não consegue ler a etiqueta, reporta-a com <strong>Reportar incidência</strong> (<em>Etiqueta / recibo ilegível</em>). O bot mostra-lhe os pacotes que tem a caminho, <strong>os mais recentes primeiro</strong>, com <strong>o remetente, a sua cidade e a data de envio</strong>, para que reconheça o seu.</p>
+      <p>Se o painelista não consegue ler a etiqueta, reporta-a com <strong>Reportar incidência</strong> (<em>Etiqueta / recibo ilegível</em>). O bot mostra-lhe os pacotes que tem a caminho, <strong>os mais recentes primeiro</strong>, com <strong>o remetente, a sua cidade e a data de postagem</strong>, para que reconheça o seu.</p>
       <div class="two">
         <div class="tg" aria-label="Exemplo: escolher o pacote na lista">
           <div class="tg-head"><span class="tg-back">&larr;</span><span class="tg-av">ONE</span><span class="tg-name"><b>ONE bot</b><small>bot</small></span></div>
@@ -572,7 +572,7 @@
             <li><strong>Prime «Nenhum»:</strong> o bot pede-lhe que o conte ao seu responsável; a incidência fica aberta para o utilizador em <em>Incidências reportadas</em>.</li>
             <li><strong>A lista caducou:</strong> o bot pede-lhe que comece de novo.</li>
           </ul>
-          <div class="callout info"><strong>Foto da etiqueta após duas tentativas.</strong> Se um painelista escrever uma etiqueta que não existe <strong>duas vezes em 30 minutos</strong>, o bot pede-lhe uma foto da etiqueta. O ONEMS abre (ou reutiliza) uma incidência <em>Etiqueta / recibo ilegível</em> em <strong>Incidências reportadas</strong> com a etiqueta digitada, e a foto chega à conversa dessa incidência. Com a foto pode encontrar o envio correto e corrigir o caso em Receções.</div>
+          <div class="callout info"><strong>Foto da etiqueta após duas tentativas.</strong> Se um painelista escrever uma etiqueta que não existe <strong>duas vezes em 30 minutos</strong>, o bot pede-lhe uma foto da etiqueta. O ONEMS abre (ou reutiliza) uma incidência <em>Etiqueta / recibo ilegível</em> em <strong>Incidências reportadas</strong> com a etiqueta digitada, e a foto chega à conversa dessa incidência. Com a foto pode encontrar o objeto de teste correto e corrigir o caso em Receções.</div>
         </div>
       </div>
       <p class="cap">As mensagens do bot podem mudar ligeiramente.</p>
@@ -583,11 +583,11 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Regra</th><th>O que faz o ONEMS</th></tr></thead>
         <tbody>
-          <tr><td>Etiqueta não encontrada</td><td>Volta a procurá-la <strong>a cada 30 minutos durante 5 dias úteis</strong>, incluindo a pesquisa de digitações. Só servem envios declarados antes da primeira tentativa. Se aparecer, o caso corrige-se sozinho; se não, passa a <span class="badge b-red">Requer decisão</span>.</td></tr>
-          <tr><td>Erro de digitação</td><td>Só se corrige se houver <strong>um único</strong> envio enviado para a cidade do painelista cuja etiqueta difere num dígito ou em dois dígitos adjacentes trocados. Com vários, decide o utilizador.</td></tr>
-          <tr><td>Caixa postal</td><td>Uma carta de caixa postal só serve se o painelista declarou algum envio no dia útil anterior (sinal de que visitou a caixa postal). Se não, é anulada e compensada.</td></tr>
-          <tr><td>Pacote não recebido</td><td>Se um envio não for recebido em <strong>15 dias</strong> desde a sua saída, é anulado e o utilizador recebe um e-mail. Se depois chegar e o painelista o declarar, o envio é reativado e a receção vale com a data da tentativa.</td></tr>
-          <tr><td>Outra cidade</td><td>Um envio nunca é reatribuído a outra cidade: alteraria a rota medida. Por isso esse caso é decidido pelo utilizador.</td></tr>
+          <tr><td>Etiqueta não encontrada</td><td>Volta a procurá-la <strong>a cada 30 minutos durante 5 dias úteis</strong>, incluindo a pesquisa de digitações. Só servem objetos de teste declarados antes da primeira tentativa. Se aparecer, o caso corrige-se sozinho; se não, passa a <span class="badge b-red">Requer decisão</span>.</td></tr>
+          <tr><td>Erro de digitação</td><td>Só se corrige se houver <strong>um único</strong> objeto de teste postado para a cidade do painelista cuja etiqueta difere num dígito ou em dois dígitos adjacentes trocados. Com vários, decide o utilizador.</td></tr>
+          <tr><td>Caixa postal</td><td>Uma carta de caixa postal só serve se o painelista declarou alguma postagem no dia útil anterior (sinal de que visitou a caixa postal). Se não, é anulada e compensada.</td></tr>
+          <tr><td>Objeto perdido</td><td>Se um objeto de teste não for recebido em <strong>15 dias</strong> desde a sua postagem, é considerado perdido e anulado e o utilizador recebe um e-mail. Se depois chegar e o painelista o declarar, o objeto de teste é reativado e a receção vale com a data da tentativa.</td></tr>
+          <tr><td>Outra cidade</td><td>Um objeto de teste nunca é reatribuído a outra cidade: alteraria a rota medida. Por isso esse caso é decidido pelo utilizador.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -601,7 +601,7 @@
         <h3>Etiqueta com um dígito trocado</h3>
         <p class="sit">O remetente colou a etiqueta 00010884, mas declarou 00010894 no bot.</p>
         <ul>
-          <li>A destinatária escreve 00010884, que não existe. O ONEMS vê um único envio para a sua cidade com um dígito diferente (00010894) e corrige-o.</li>
+          <li>A destinatária escreve 00010884, que não existe. O ONEMS vê um único objeto de teste para a sua cidade com um dígito diferente (00010894) e corrige-o.</li>
           <li>O caso aparece como <em>Erro de digitação corrigido</em>, <span class="badge b-blue">Corrigido</span>, com o remetente como responsável. O remetente recebe um lembrete.</li>
           <li><strong>O utilizador:</strong> nada. Se o mesmo remetente aparecer em <em>Painelistas reincidentes</em>, envie-lhe um aviso.</li>
         </ul>
@@ -609,27 +609,27 @@
 
       <article class="case" id="case-notfound">
         <h3>Etiqueta que não existe</h3>
-        <p class="sit">Uma painelista escreve 00010813 duas vezes. Não há nenhum envio com essa etiqueta nem nenhum parecido.</p>
+        <p class="sit">Uma painelista escreve 00010813 duas vezes. Não há nenhum objeto de teste com essa etiqueta nem nenhum parecido.</p>
         <ol class="steps">
           <li>O caso fica <span class="badge b-yellow">Pendente</span> e o bot pede-lhe uma foto da etiqueta. Em <em>Incidências reportadas</em> aparece uma incidência <em>Etiqueta / recibo ilegível</em> com a foto.</li>
-          <li>Na foto lê-se 00010815, enviado por Manasseh Ouma. Em Receções, prima <strong>Corrigir</strong>, escolha 00010815 e prima <strong>Corrigir com este envio</strong>.</li>
+          <li>Na foto lê-se 00010815, postado por Manasseh Ouma. Em Receções, prima <strong>Corrigir</strong>, escolha 00010815 e prima <strong>Corrigir com este objeto de teste</strong>.</li>
           <li>Se não for possível saber qual é, espere: se o remetente o declarar nos próximos 5 dias úteis, corrige-se sozinho.</li>
         </ol>
         <div class="callout ok"><strong>E depois:</strong> resolva também a incidência em <em>Incidências reportadas</em> com uma nota.</div>
       </article>
 
       <article class="case" id="case-notsent">
-        <h3>Remetente que não declarou o envio</h3>
-        <p class="sit">O pacote chega, a etiqueta está correta, mas o remetente nunca o marcou como enviado.</p>
+        <h3>Remetente que não declarou a postagem</h3>
+        <p class="sit">O pacote chega, a etiqueta está correta, mas o remetente nunca o marcou como postado.</p>
         <ul>
-          <li>Sem data de saída não se pode medir o tempo. O envio é anulado e passa a compensar: <em>Ainda não enviada, anulada</em>, <span class="badge b-purple">Compensado</span>, responsável o remetente.</li>
-          <li><strong>O utilizador:</strong> nada. Se acontecer com vários remetentes, use o modelo <em>Remetente: envio não declarado no bot</em> na mensagem a todos.</li>
+          <li>Sem data de saída não se pode medir o tempo. O objeto de teste é anulado e passa a compensar: <em>Ainda não postado, anulado</em>, <span class="badge b-purple">Compensado</span>, responsável o remetente.</li>
+          <li><strong>O utilizador:</strong> nada. Se acontecer com vários remetentes, use o modelo <em>Remetente: objeto de teste não declarado no bot</em> na mensagem a todos.</li>
         </ul>
       </article>
 
       <article class="case" id="case-pobox">
         <h3>Caixa postal não visitada</h3>
-        <p class="sit">Um painelista com caixa postal declara uma carta na segunda-feira, mas na sexta-feira anterior não declarou nenhum envio.</p>
+        <p class="sit">Um painelista com caixa postal declara uma carta na segunda-feira, mas na sexta-feira anterior não declarou nenhuma postagem.</p>
         <ul>
           <li>Não se sabe em que dia chegou a carta, por isso não serve: <em>Caixa postal não visitada</em>, <span class="badge b-purple">Compensado</span>, responsável o destinatário.</li>
           <li>Se nessa sexta-feira estava declarado indisponível, o motivo é <em>Caixa postal não visitada (indisponibilidade declarada)</em> e não lhe é atribuído.</li>
@@ -639,17 +639,17 @@
 
       <article class="case" id="case-city">
         <h3>Etiqueta de outra cidade</h3>
-        <p class="sit">Um painelista de Nairobi declara uma etiqueta que corresponde a um envio para Mombaça.</p>
+        <p class="sit">Um painelista de Nairobi declara uma etiqueta que corresponde a um objeto de teste para Mombaça.</p>
         <ol class="steps">
-          <li>O caso fica <span class="badge b-red">Requer decisão</span> e o envio de Mombaça continua intacto.</li>
-          <li>Pergunte ao painelista pelo remetente ou peça-lhe uma foto. Se foi um erro de digitação, prima <strong>Corrigir</strong> e escolha o seu envio verdadeiro.</li>
+          <li>O caso fica <span class="badge b-red">Requer decisão</span> e o objeto de teste de Mombaça continua intacto.</li>
+          <li>Pergunte ao painelista pelo remetente ou peça-lhe uma foto. Se foi um erro de digitação, prima <strong>Corrigir</strong> e escolha o seu objeto de teste verdadeiro.</li>
           <li>Se o pacote chegou mesmo à cidade errada, prima <strong>Compensar / Descartar</strong> e deixe uma nota.</li>
         </ol>
       </article>
 
       <article class="case" id="case-repeat">
         <h3>Um painelista que repete</h3>
-        <p class="sit">John Mwangi tem 3 falhas em 7 dias por envios não declarados.</p>
+        <p class="sit">John Mwangi tem 3 falhas em 7 dias por postagens não declaradas.</p>
         <ul>
           <li>A partir da terceira falha, o seu lembrete automático diz que o seu responsável está informado.</li>
           <li><strong>O utilizador:</strong> em <em>Painelistas reincidentes</em>, prima <strong>Enviar aviso</strong>, reveja o texto preparado e prima <strong>Enviar</strong>. Se não melhorar, telefone-lhe.</li>
@@ -662,7 +662,7 @@
       <details><summary>Porque não vejo o indicador vermelho em Receções?</summary><div>Porque não há casos abertos na conta. Só aparece quando há algum <em>Pendente</em> ou que <em>Requer decisão</em>.</div></details>
       <details><summary>Porque é que a lista «Decisões pendentes» não muda ao escolher outra data?</summary><div>Porque mostra os casos abertos de qualquer dia. A data só altera o resumo e a lista <em>Casos</em>.</div></details>
       <details><summary>Se corrigir um caso dias depois, o tempo é medido mal?</summary><div>Não. A receção regista-se com a hora da primeira tentativa do painelista.</div></details>
-      <details><summary>O que acontece a um envio compensado?</summary><div>É anulado e fica na lista de amostras por compensar. O balanceamento volta a programá-lo mais tarde.</div></details>
+      <details><summary>O que acontece a um objeto de teste compensado?</summary><div>É anulado e fica na lista de objetos de teste a compensar. O balanceamento volta a programá-lo mais tarde.</div></details>
       <details><summary>Posso desfazer um fecho?</summary><div>Não a partir do ecrã. Contacte o suporte.</div></details>
       <details><summary>O resumo diário das 09:00 inclui estes casos?</summary><div>Não. O acompanhamento das receções é apenas neste ecrã.</div></details>
       <details><summary>Quem vê estes casos?</summary><div>Os utilizadores admin da conta e superadmin. Cada conta vê unicamente os seus próprios painelistas.</div></details>

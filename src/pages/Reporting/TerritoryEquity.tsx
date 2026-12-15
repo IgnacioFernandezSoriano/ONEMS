@@ -1,3 +1,6 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
 import { useState, useEffect, useMemo } from 'react';
 import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
 import { supabase } from '@/lib/supabase';
@@ -27,7 +30,6 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useFilterScenario } from '@/hooks/reporting/useFilterScenario';
 import { useSearchParams } from 'react-router-dom';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { toUnit, unitSuffix } from '@/lib/accountTime';
 import type { TimeUnit } from '@/lib/accountTime';
 import { convertUnit, formatJK } from '@/lib/transitMeasure';
@@ -36,6 +38,7 @@ export default function TerritoryEquity() {
   const [searchParams] = useSearchParams();
   const { t } = useTranslation();
   const effectiveAccountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(effectiveAccountId, ['regions']);
   const { unit: displayUnit } = useTimeUnit();
   // Unidad de las graficas de distribucion (solo si hay rutas en horas Y en dias se puede elegir)
   const [chartUnitChoice, setChartUnitChoice] = useState<TimeUnit | null>(null);
@@ -152,23 +155,23 @@ export default function TerritoryEquity() {
       'Region',
       'Classification',
       'Population',
-      'Shipments',
+      'Test Items',
       'Compliant',
       'Standard %',
       'Actual %',
       'Deviation',
-      `J+K Std (${unitSuffix(displayUnit)})`,
-      `J+K Actual (${unitSuffix(displayUnit)})`,
+      `D+n Std (${unitSuffix(displayUnit)})`,
+      `Achieved D+n (${unitSuffix(displayUnit)})`,
       'Status',
-      'Carrier',
+      'Operator',
       'Product',
-      'CP Shipments',
+      'CP Test Items',
       'CP Compliant',
       'CP Standard %',
       'CP Actual %',
       'CP Deviation',
-      `CP J+K Std (${unitSuffix(displayUnit)})`,
-      `CP J+K Actual (${unitSuffix(displayUnit)})`,
+      `CP D+n Std (${unitSuffix(displayUnit)})`,
+      `CP Achieved D+n (${unitSuffix(displayUnit)})`,
     ];
 
     const rows: string[][] = [];
@@ -332,19 +335,19 @@ export default function TerritoryEquity() {
       'Standard %',
       'Actual %',
       'Deviation',
-      `J+K Std (${unitSuffix(displayUnit)})`,
-      `J+K Actual (${unitSuffix(displayUnit)})`,
+      `D+n Std (${unitSuffix(displayUnit)})`,
+      `Achieved D+n (${unitSuffix(displayUnit)})`,
       'Status',
       'Underserved Cities',
-      'Carrier',
+      'Operator',
       'Product',
-      'CP Shipments',
+      'CP Test Items',
       'CP Compliant',
       'CP Standard %',
       'CP Actual %',
       'CP Deviation',
-      `CP J+K Std (${unitSuffix(displayUnit)})`,
-      `CP J+K Actual (${unitSuffix(displayUnit)})`,
+      `CP D+n Std (${unitSuffix(displayUnit)})`,
+      `CP Achieved D+n (${unitSuffix(displayUnit)})`,
     ];
 
     const rows: string[][] = [];
@@ -525,7 +528,6 @@ export default function TerritoryEquity() {
                 ? t('hc.territory_equity.inbound_title', { destination: scenarioInfo.destinationCityName })
                 : t('reporting.territory_equity_report')}
             </h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">
             {scenarioInfo.isRouteView
@@ -972,9 +974,7 @@ export default function TerritoryEquity() {
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">{t('hc.territory_equity.all_regions_treemap')}</option>
-                  {availableRegions.map(region => (
-                    <option key={region} value={region}>{region}</option>
-                  ))}
+                  <GroupedOptions options={markByName(availableRegions, masterIdx.regions)} />
                 </select>
               </div>
 

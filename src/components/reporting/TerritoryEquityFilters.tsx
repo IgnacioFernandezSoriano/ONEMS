@@ -1,3 +1,7 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
+import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Calendar, Filter, RotateCcw, MapPin, Navigation, AlertCircle } from 'lucide-react';
 import { SmartTooltip } from '@/components/common/SmartTooltip';
@@ -18,6 +22,7 @@ interface TerritoryEquityFiltersProps {
 export function TerritoryEquityFilters({ filters, onChange, onReset }: TerritoryEquityFiltersProps) {
   const { t } = useTranslation();
   const accountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(accountId, ['carriers', 'products', 'cities']);
   const [carriers, setCarriers] = useState<string[]>([]);
   const [products, setProducts] = useState<string[]>([]);
   const [regions, setRegions] = useState<string[]>([]);
@@ -211,14 +216,17 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
           <h3 className="text-lg font-semibold text-gray-900">{t('stock.filters')}</h3>
           <SmartTooltip content={t('hc.territory_equity_filters.filters_tip')} />
         </div>
-        <button
-          onClick={handleReset}
-          className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
-          title={t('hc.territory_equity_filters.reset_all_filters')}
-        >
-          <RotateCcw className="w-4 h-4" />
-          {t('hc.territory_equity_filters.reset')}
-        </button>
+        <div className="flex items-center gap-3">
+          <TimeUnitToggle />
+          <button
+            onClick={handleReset}
+            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            title={t('hc.territory_equity_filters.reset_all_filters')}
+          >
+            <RotateCcw className="w-4 h-4" />
+            {t('hc.territory_equity_filters.reset')}
+          </button>
+        </div>
       </div>
       
       {!isCollapsed && (
@@ -267,9 +275,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_carriers')}</option>
-            {carriers.map(carrier => (
-              <option key={carrier} value={carrier}>{carrier}</option>
-            ))}
+            <GroupedOptions options={markByName(carriers, masterIdx.carriers)} />
           </select>
         </div>
 
@@ -286,9 +292,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_products')}</option>
-            {filteredProducts.map(product => (
-              <option key={product} value={product}>{product}</option>
-            ))}
+            <GroupedOptions options={markByName(filteredProducts, masterIdx.products)} />
           </select>
         </div>
 
@@ -306,9 +310,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_origins')}</option>
-            {originCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(originCities, masterIdx.cities)} />
           </select>
         </div>
 
@@ -326,9 +328,7 @@ export function TerritoryEquityFilters({ filters, onChange, onReset }: Territory
             disabled={loading}
           >
             <option value="">{t('hc.territory_equity_filters.all_destinations')}</option>
-            {destinationCities.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
+            <GroupedOptions options={markByName(destinationCities, masterIdx.cities)} />
           </select>
         </div>
 

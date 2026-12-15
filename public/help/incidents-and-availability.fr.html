@@ -264,8 +264,8 @@
     <section id="overview">
       <h2>Vue d&rsquo;ensemble</h2>
       <div class="grid">
-        <div class="card"><h4>Les panélistes utilisent Telegram</h4><p>Ils discutent avec le bot ONE dans leur propre langue (anglais, espagnol, français ou arabe) pour confirmer des envois, signaler un problème ou déclarer des jours d&rsquo;indisponibilité.</p></div>
-        <div class="card"><h4>ONEMS résout ce qu&rsquo;il peut</h4><p>De nombreux signalements sont clos automatiquement. Les jours d&rsquo;indisponibilité sont replanifiés en déplaçant les échantillons vers une date ultérieure ou vers un autre nœud de la même ville.</p></div>
+        <div class="card"><h4>Les panélistes utilisent Telegram</h4><p>Ils discutent avec le bot ONE dans leur propre langue (anglais, espagnol, français ou arabe) pour confirmer des dépôts, signaler un problème ou déclarer des jours d&rsquo;indisponibilité.</p></div>
+        <div class="card"><h4>ONEMS résout ce qu&rsquo;il peut</h4><p>De nombreux signalements sont clos automatiquement. Les jours d&rsquo;indisponibilité sont replanifiés en déplaçant les envois-test vers une date ultérieure ou vers un autre nœud de la même ville.</p></div>
         <div class="card"><h4>Les managers décident du reste</h4><p>Ce qui ne peut pas être résolu automatiquement apparaît dans <strong>Incidents</strong> avec une proposition prête, et chaque message est conservé dans l&rsquo;incident.</p></div>
       </div>
       <p>Cette page s&rsquo;adresse à deux publics. Les <a href="#telegram-start">sections panélistes et bot</a> décrivent ce que voit le panéliste. Les <a href="#manager-screens">sections managers</a> décrivent ce que vous voyez dans ONEMS.</p>
@@ -317,9 +317,9 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Bouton</th><th>Ce qu&rsquo;il fait</th></tr></thead>
         <tbody>
-          <tr><td>Voir envois en attente</td><td>Liste les échantillons que le panéliste doit envoyer, cinq à la fois, avec un bouton <em>Voir plus</em>.</td></tr>
-          <tr><td>Voir colis à recevoir</td><td>Liste les échantillons en route vers le panéliste.</td></tr>
-          <tr><td>Confirmer un envoi</td><td>Choisir un envoi en attente, puis le confirmer avec la photo de l&rsquo;étiquette ou son numéro.</td></tr>
+          <tr><td>Voir envois en attente</td><td>Liste les envois-test que le panéliste doit déposer, cinq à la fois, avec un bouton <em>Voir plus</em>.</td></tr>
+          <tr><td>Voir colis à recevoir</td><td>Liste les envois-test en route vers le panéliste.</td></tr>
+          <tr><td>Confirmer un envoi</td><td>Choisir un envoi-test en attente, puis le confirmer avec la photo de l&rsquo;étiquette ou son numéro.</td></tr>
           <tr><td>Confirmer une réception</td><td>Confirmer qu&rsquo;un colis est arrivé en envoyant une photo de son étiquette.</td></tr>
           <tr><td>Signaler un incident</td><td>Décrire un problème en un seul message (voir <a href="#telegram-incident">Signaler un incident</a>).</td></tr>
           <tr><td>Jours d&rsquo;indisponibilité</td><td>Déclarer les jours où le panéliste ne peut ni envoyer ni recevoir (voir <a href="#telegram-unavailable">Jours d&rsquo;indisponibilité</a>).</td></tr>
@@ -332,17 +332,17 @@
       <h2>Envoyer et recevoir</h2>
       <h3>Confirmer un envoi</h3>
       <ol class="steps">
-        <li>Le panéliste touche <span class="btn">Confirmer un envoi</span> ou <span class="btn">Voir envois en attente</span> et choisit l&rsquo;envoi.</li>
+        <li>Le panéliste touche <span class="btn">Confirmer un envoi</span> ou <span class="btn">Voir envois en attente</span> et choisit l&rsquo;envoi-test.</li>
         <li>Il envoie une <strong>photo de l&rsquo;étiquette</strong> ou tape le <strong>numéro de l&rsquo;étiquette</strong>.</li>
-        <li>Le bot répond que l&rsquo;envoi est déclaré comme expédié. Si le format de l&rsquo;étiquette n&rsquo;est pas valide, rien n&rsquo;est enregistré et le bot redemande.</li>
+        <li>Le bot répond que l&rsquo;envoi-test est déclaré comme déposé. Si le format de l&rsquo;étiquette n&rsquo;est pas valide, rien n&rsquo;est enregistré et le bot redemande.</li>
       </ol>
       <h3>Confirmer une réception</h3>
       <ol class="steps">
         <li>Le panéliste touche <span class="btn">Confirmer une réception</span>.</li>
         <li>Il envoie une <strong>photo de l&rsquo;étiquette</strong> du colis reçu.</li>
-        <li>ONEMS marque cet échantillon comme reçu. Si l&rsquo;étiquette est illisible, le panéliste le signale comme incident (<em>Étiquette / reçu illisible</em>), choisit le colis dans sa liste et il est enregistré automatiquement.</li>
+        <li>ONEMS marque cet envoi-test comme reçu. Si l&rsquo;étiquette est illisible, le panéliste le signale comme incident (<em>Étiquette / reçu illisible</em>), choisit le colis dans sa liste et il est enregistré automatiquement.</li>
       </ol>
-      <div class="callout info"><strong>Rappel quotidien.</strong> Chaque jour à 09h00, le bot envoie à chaque panéliste les envois à effectuer ce jour-là. Les envois impossibles à réaliser faute de matériel sont exclus du rappel.</div>
+      <div class="callout info"><strong>Rappel quotidien.</strong> Chaque jour à 09h00, le bot envoie à chaque panéliste les dépôts à effectuer ce jour-là. Les dépôts impossibles à réaliser faute de matériel sont exclus du rappel.</div>
     </section>
 
     <section id="telegram-incident">
@@ -432,7 +432,7 @@
       </div>
       <ol class="legend">
         <li><strong>Incidents signalés</strong>&nbsp;: tout ce que les panélistes signalent via Telegram. Le badge <span class="badge b-red">rouge</span> compte les incidents qui vous attendent&nbsp;; le badge <span class="badge b-blue">bleu</span> compte les conversations dont une réponse n&rsquo;a pas été lue.</li>
-        <li><strong>Disponibilité des panélistes</strong>&nbsp;: chaque période d&rsquo;indisponibilité, avec les échantillons concernés et ce qu&rsquo;ONEMS a fait pour chacun. Le badge rouge compte les incidents en attente de votre décision.</li>
+        <li><strong>Disponibilité des panélistes</strong>&nbsp;: chaque période d&rsquo;indisponibilité, avec les envois-test concernés et ce qu&rsquo;ONEMS a fait pour chacun. Le badge rouge compte les incidents en attente de votre décision.</li>
         <li><strong>Aide&nbsp;: Incidents</strong>&nbsp;: cette page.</li>
       </ol>
       <p>Statuts dans <em>Incidents signalés</em>&nbsp;:
@@ -477,10 +477,10 @@
           <div class="m-muted" style="line-height:1.7">Pablo Ruiz &middot; <code>PAN-BAL-01</code><br>&#128222; 600 111 222 &middot; &#9993; pablo@example.com &middot; Telegram&nbsp;: oui &middot; es &middot; Palma<br><span class="badge b-blue">Expéditeur</span> &nbsp;BAL-01 &rarr; SAC-01 &middot; Correos &middot; Lettre standard &middot; 18/11/2026 &nbsp;<code>TAG-00412</code><span class="pin">1</span></div>
           <div class="m-note">On m&rsquo;a renvoyé mon colis, l&rsquo;adresse était incorrecte.<span class="pin">2</span></div>
           <div class="m-box">
-            <div class="m-h3" style="font-size:13px">Renvoyer l&rsquo;échantillon retourné<span class="pin">3</span></div>
+            <div class="m-h3" style="font-size:13px">Renvoyer l&rsquo;envoi-test retourné<span class="pin">3</span></div>
             <div style="margin:8px 0">Nœud de destination <span class="m-in">SAC-02 &#9662;</span> &nbsp; Semaine <span class="m-in">S48 &middot; 23/11/2026 &#9662;</span></div>
             <div class="m-muted">Possible&nbsp;: 24/11/2026 (charge 4)</div>
-            <div style="margin-top:8px"><span class="m-pbtn">Confirmer le renvoi</span><span class="m-sbtn">Annuler l&rsquo;envoi</span></div>
+            <div style="margin-top:8px"><span class="m-pbtn">Confirmer le renvoi</span><span class="m-sbtn">Annuler l&rsquo;envoi-test</span></div>
           </div>
           <div class="m-box">
             <div class="m-h3" style="font-size:13px">Conversation avec le panéliste<span class="pin">4</span></div>
@@ -499,7 +499,7 @@
         </div>
       </div>
       <ol class="legend">
-        <li><strong>En-tête.</strong> Nom et code du panéliste, coordonnées (téléphone, e-mail, Telegram associé ou non, langue, ville) et envoi concerné&nbsp;: rôle (<span class="badge b-blue">Expéditeur</span> ou <span class="badge b-green">Destinataire</span>), trajet, transporteur, produit, date et tag.</li>
+        <li><strong>En-tête.</strong> Nom et code du panéliste, coordonnées (téléphone, e-mail, Telegram associé ou non, langue, ville) et envoi-test concerné&nbsp;: rôle (<span class="badge b-blue">Expéditeur</span> ou <span class="badge b-green">Destinataire</span>), trajet, opérateur postal, produit, date et tag.</li>
         <li><strong>Ce qu&rsquo;a écrit le panéliste</strong>, et la photo s&rsquo;il en a envoyé une.</li>
         <li><strong>Bloc d&rsquo;action.</strong> Il change selon le type&nbsp;: renvoyer ou annuler pour un colis retourné, l&rsquo;assistant d&rsquo;approvisionnement pour le matériel manquant, un résumé en lecture seule pour les types automatiques, ou «&nbsp;Aucune action disponible ; support uniquement.&nbsp;» pour les autres. Lorsque l&rsquo;incident est clos, ce bloc est en lecture seule.</li>
         <li><strong>Conversation avec le panéliste.</strong> Tous les messages du bot, du panéliste et les vôtres, avec leur statut (<em>En attente</em>, <em>Envoyé</em>, <em>Échec</em>). Tapez et appuyez sur <em>Envoyer</em> pour écrire au panéliste. Voir <a href="#conversation">Conversation et alertes</a>.</li>
@@ -517,10 +517,10 @@
           <tr><td>Matériel manquant</td><td>«&nbsp;Je n&rsquo;ai plus d&rsquo;enveloppes ni de scellés&nbsp;»</td><td>Calcule ce qui est nécessaire pour la période et propose où l&rsquo;obtenir.</td><td>Vérifier et <em>Confirmer l&rsquo;approvisionnement</em>.</td></tr>
           <tr><td>Étiquette / reçu illisible <span class="badge b-purple">Auto</span></td><td>«&nbsp;Je n&rsquo;arrive pas à lire l&rsquo;étiquette&nbsp;»</td><td>Affiche les colis en route&nbsp;; le panéliste en choisit un et la réception est enregistrée.</td><td>Rien, sauf si aucun colis ne correspond.</td></tr>
           <tr><td>Colis endommagé <span class="badge b-purple">Auto</span></td><td>«&nbsp;Il est arrivé cassé&nbsp;»</td><td>L&rsquo;enregistre et remercie.</td><td>Rien. Simple trace.</td></tr>
-          <tr><td>Colis retourné</td><td>«&nbsp;On me l&rsquo;a renvoyé&nbsp;»</td><td>Ouvre l&rsquo;incident et vous envoie un e-mail.</td><td>Annuler l&rsquo;envoi ou le renvoyer vers un autre nœud.</td></tr>
+          <tr><td>Colis retourné</td><td>«&nbsp;On me l&rsquo;a renvoyé&nbsp;»</td><td>Ouvre l&rsquo;incident et vous envoie un e-mail.</td><td>Annuler l&rsquo;envoi-test ou le renvoyer vers un autre nœud.</td></tr>
           <tr><td>Comment envoyer</td><td>«&nbsp;Je ne sais pas comment envoyer ceci&nbsp;»</td><td>Ouvre l&rsquo;incident et vous envoie un e-mail.</td><td>Contacter le panéliste. Il n&rsquo;y a pas encore de vidéos.</td></tr>
           <tr><td>Demande d&rsquo;indisponibilité</td><td>«&nbsp;Je ne peux pas participer la semaine prochaine&nbsp;»</td><td>L&rsquo;oriente vers <em>Jours d&rsquo;indisponibilité</em>.</td><td>Voir <a href="#availability">Disponibilité des panélistes</a>.</td></tr>
-          <tr><td>Problème de photo d&rsquo;étiquette <span class="badge b-purple">Auto</span></td><td>«&nbsp;Je n&rsquo;arrive pas à photographier le tag&nbsp;»</td><td>Demande le numéro de l&rsquo;étiquette et enregistre l&rsquo;envoi.</td><td>Rien. Aucun incident n&rsquo;est créé.</td></tr>
+          <tr><td>Problème de photo d&rsquo;étiquette <span class="badge b-purple">Auto</span></td><td>«&nbsp;Je n&rsquo;arrive pas à photographier le tag&nbsp;»</td><td>Demande le numéro de l&rsquo;étiquette et enregistre l&rsquo;envoi-test.</td><td>Rien. Aucun incident n&rsquo;est créé.</td></tr>
           <tr><td>Changement de coordonnées <span class="badge b-purple">Auto</span></td><td>«&nbsp;Mon nouveau téléphone est le 600 123 456&nbsp;»</td><td>Valide, demande confirmation et met à jour la fiche.</td><td>Rien. L&rsquo;avant et l&rsquo;après sont conservés.</td></tr>
           <tr><td>Autre</td><td>Tout le reste</td><td>Ouvre l&rsquo;incident et vous envoie un e-mail.</td><td>Répondre et <em>Résoudre</em>.</td></tr>
         </tbody>
@@ -533,12 +533,12 @@
       <p>Ce que le bloc d&rsquo;action affiche pour chaque type, et ce qu&rsquo;il faut faire. Les noms et les chiffres sont illustratifs.</p>
 
       <h3>Colis retourné &mdash; vous décidez</h3>
-      <p>Un colis retourné revient à l&rsquo;<strong>expéditeur</strong>, qui conserve l&rsquo;étiquette. Le bloc d&rsquo;action est <strong>Renvoyer l&rsquo;échantillon retourné</strong> (visible dans le détail ci-dessus).</p>
+      <p>Un colis retourné revient à l&rsquo;<strong>expéditeur</strong>, qui conserve l&rsquo;étiquette. Le bloc d&rsquo;action est <strong>Renvoyer l&rsquo;envoi-test retourné</strong> (visible dans le détail ci-dessus).</p>
       <ol class="steps">
         <li>Choisissez un <strong>Nœud de destination</strong>. Seuls les nœuds de la <strong>même ville</strong> que la destination actuelle sont proposés&nbsp;; s&rsquo;il n&rsquo;y en a aucun, l&rsquo;écran indique <em>Aucun autre nœud dans cette ville</em>.</li>
         <li>Choisissez une <strong>Semaine</strong>, à partir de la semaine en cours. ONEMS vérifie le jour et la charge et affiche <em>Possible&nbsp;: date (charge n)</em>, ou la raison pour laquelle le déplacement est impossible.</li>
-        <li>Appuyez sur <strong>Confirmer le renvoi</strong>. L&rsquo;échantillon conserve son tag et retourne dans le plan comme en attente. Les panélistes concernés sont prévenus sur Telegram.</li>
-        <li>Ou appuyez sur <strong>Annuler l&rsquo;envoi</strong> si l&rsquo;échantillon n&rsquo;est plus nécessaire. Cette action est irréversible depuis cet écran.</li>
+        <li>Appuyez sur <strong>Confirmer le renvoi</strong>. L&rsquo;envoi-test conserve son tag et retourne dans le plan comme en attente. Les panélistes concernés sont prévenus sur Telegram.</li>
+        <li>Ou appuyez sur <strong>Annuler l&rsquo;envoi-test</strong> si l&rsquo;envoi-test n&rsquo;est plus nécessaire. Cette action est irréversible depuis cet écran.</li>
         <li>Écrivez au panéliste si utile, ajoutez une note de résolution et appuyez sur <strong>Résoudre</strong>.</li>
       </ol>
 
@@ -558,7 +558,7 @@
       </div>
       <ul>
         <li><strong>Changement de coordonnées&nbsp;:</strong> un tableau avant / après des champs modifiés par le panéliste.</li>
-        <li><strong>Étiquette / reçu illisible&nbsp;:</strong> l&rsquo;envoi choisi par le panéliste, ou <em>Aucun envoi en transit n&rsquo;a été trouvé</em> (le seul cas qui reste ouvert pour vous).</li>
+        <li><strong>Étiquette / reçu illisible&nbsp;:</strong> l&rsquo;envoi-test choisi par le panéliste, ou <em>Aucun envoi-test en transit n&rsquo;a été trouvé</em> (le seul cas qui reste ouvert pour vous).</li>
         <li><strong>Colis endommagé</strong> et <strong>Problème de photo d&rsquo;étiquette</strong> ne demandent rien de votre part.</li>
       </ul>
 
@@ -594,7 +594,7 @@
               </tbody>
             </table>
             <div style="margin:8px 0">Date d&rsquo;arrivée prévue <span class="m-in">03/11/2026</span> &nbsp; <span class="m-muted">7 jours ouvrés sans stock</span></div>
-            <div class="m-muted">Échantillons concernés&nbsp;: NY-03 &rarr; BOS-01 (26/10), NY-03 &rarr; CHI-02 (28/10), NY-03 &rarr; LA-02 (30/10)</div>
+            <div class="m-muted">Envois-test concernés&nbsp;: NY-03 &rarr; BOS-01 (26/10), NY-03 &rarr; CHI-02 (28/10), NY-03 &rarr; LA-02 (30/10)</div>
             <div style="margin-top:8px"><span class="m-pbtn">Confirmer l&rsquo;approvisionnement</span></div>
           </div>
           <div class="m-box">
@@ -616,9 +616,9 @@
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Stock.</strong> Ce qu&rsquo;ONEMS pense que le panéliste possède. Vous pouvez corriger une quantité, ou appuyer sur <em>Mettre le stock à zéro</em> lorsque le panéliste dit n&rsquo;avoir rien. <span class="badge b-red">Bloquant</span> signale le matériel sans lequel aucun envoi n&rsquo;est possible.</li>
-        <li><strong>Besoins et approvisionnement.</strong> Le besoin pour la période (jusqu&rsquo;à la fin du mois, ou le nombre de jours que vous saisissez). Pour chaque matériel, ONEMS propose d&rsquo;où il provient, dans cet ordre&nbsp;: les <strong>Voisins</strong> de la même ville disposant d&rsquo;un surplus, puis le stock <strong>Central</strong>, puis l&rsquo;<strong>Achat</strong>. Utilisez <em>Changer l&rsquo;origine</em> pour forcer <em>Voisins uniquement</em>, <em>Central uniquement</em> ou <em>Tout acheter</em>. En dessous figurent la <em>Date d&rsquo;arrivée prévue</em> (modifiable), les jours ouvrés sans stock et les échantillons concernés. <strong>Confirmer l&rsquo;approvisionnement</strong> crée les envois&nbsp;; cela ne peut être fait qu&rsquo;une seule fois.</li>
-        <li><strong>Replanifier.</strong> Si le panéliste doit rester quelques jours sans matériel bloquant, <em>Créer le congé pour manque de matériel et replanifier</em> déclare une période d&rsquo;indisponibilité d&rsquo;aujourd&rsquo;hui jusqu&rsquo;à l&rsquo;arrivée prévue&nbsp;; le <a href="#availability">moteur de disponibilité</a> déplace les échantillons concernés. Ensuite, le bouton devient <em>Ouvrir l&rsquo;incident d&rsquo;indisponibilité</em>. Lorsque tout le matériel provient des voisins ou du stock central dans le délai, l&rsquo;écran indique qu&rsquo;aucun congé n&rsquo;est nécessaire.</li>
+        <li><strong>Stock.</strong> Ce qu&rsquo;ONEMS pense que le panéliste possède. Vous pouvez corriger une quantité, ou appuyer sur <em>Mettre le stock à zéro</em> lorsque le panéliste dit n&rsquo;avoir rien. <span class="badge b-red">Bloquant</span> signale le matériel sans lequel aucun envoi-test n&rsquo;est possible.</li>
+        <li><strong>Besoins et approvisionnement.</strong> Le besoin pour la période (jusqu&rsquo;à la fin du mois, ou le nombre de jours que vous saisissez). Pour chaque matériel, ONEMS propose d&rsquo;où il provient, dans cet ordre&nbsp;: les <strong>Voisins</strong> de la même ville disposant d&rsquo;un surplus, puis le stock <strong>Central</strong>, puis l&rsquo;<strong>Achat</strong>. Utilisez <em>Changer l&rsquo;origine</em> pour forcer <em>Voisins uniquement</em>, <em>Central uniquement</em> ou <em>Tout acheter</em>. En dessous figurent la <em>Date d&rsquo;arrivée prévue</em> (modifiable), les jours ouvrés sans stock et les envois-test concernés. <strong>Confirmer l&rsquo;approvisionnement</strong> crée les envois-test&nbsp;; cela ne peut être fait qu&rsquo;une seule fois.</li>
+        <li><strong>Replanifier.</strong> Si le panéliste doit rester quelques jours sans matériel bloquant, <em>Créer le congé pour manque de matériel et replanifier</em> déclare une période d&rsquo;indisponibilité d&rsquo;aujourd&rsquo;hui jusqu&rsquo;à l&rsquo;arrivée prévue&nbsp;; le <a href="#availability">moteur de disponibilité</a> déplace les envois-test concernés. Ensuite, le bouton devient <em>Ouvrir l&rsquo;incident d&rsquo;indisponibilité</em>. Lorsque tout le matériel provient des voisins ou du stock central dans le délai, l&rsquo;écran indique qu&rsquo;aucun congé n&rsquo;est nécessaire.</li>
         <li><strong>Feuille d&rsquo;expéditions de matériel.</strong> Une ligne par origine, destination et matériel, avec <em>En attente</em>, <em>Expédié</em>, <em>Partiellement reçu</em>, <em>Reçu</em> ou <em>Annulé</em>. Les envois du stock central sont marqués comme expédiés par vous (<em>Marquer comme expédié</em>, ce qui met le stock à jour)&nbsp;; les voisins confirment les leurs sur Telegram. <em>Imprimer / PDF</em> et <em>Télécharger Excel (CSV)</em> vous donnent la feuille pour l&rsquo;entrepôt. Une liste <em>À acheter</em> apparaît lorsqu&rsquo;il faut acheter quelque chose.</li>
       </ol>
 
@@ -626,7 +626,7 @@
       <ol class="steps">
         <li>Le donneur reçoit les matériels, les quantités et uniquement le <strong>nom et l&rsquo;adresse</strong> du destinataire, avec un bouton <em>Je l&rsquo;ai envoyé</em>.</li>
         <li>À l&rsquo;arrivée de la date, on demande au destinataire si le matériel est arrivé et en quelle quantité&nbsp;: <em>Tout</em> ou <em>Autre quantité</em>. Si une partie seulement est arrivée, ONEMS l&rsquo;enregistre et redemande plus tard pour le reste.</li>
-        <li>Les envois qui nécessitent le matériel manquant sont exclus du rappel quotidien du destinataire. Lorsque le matériel arrive, le bot l&rsquo;en informe&nbsp;: <em>Vous pouvez maintenant envoyer ces&hellip;</em></li>
+        <li>Les envois-test qui nécessitent le matériel manquant sont exclus du rappel quotidien du destinataire. Lorsque le matériel arrive, le bot l&rsquo;en informe&nbsp;: <em>Vous pouvez maintenant envoyer ces&hellip;</em></li>
         <li><strong>L&rsquo;incident se clôt de lui-même</strong> quand tout a été reçu. Le congé, le cas échéant, n&rsquo;est pas annulé&nbsp;: il se termine à sa propre date.</li>
       </ol>
       <div class="callout warn"><strong>Pas de réponse d&rsquo;un donneur ou d&rsquo;un destinataire&nbsp;?</strong> Après deux questions sans réponse à un donneur, ou trois à un destinataire, vous recevez un e-mail. Si un destinataire n&rsquo;a pas Telegram, ONEMS saute la question et vous envoie un seul e-mail.</div>
@@ -634,7 +634,7 @@
 
     <section id="availability">
       <h2>Disponibilité des panélistes</h2>
-      <p>Une <strong>période d&rsquo;indisponibilité</strong> est un moment où un panéliste ne peut ni envoyer ni recevoir d&rsquo;échantillons (vacances, maladie, manque de matériel&hellip;). <strong>Chaque période devient un incident</strong>, et ONEMS tente de corriger sans vous les échantillons concernés.</p>
+      <p>Une <strong>période d&rsquo;indisponibilité</strong> est un moment où un panéliste ne peut ni déposer ni recevoir d&rsquo;envois-test (vacances, maladie, manque de matériel&hellip;). <strong>Chaque période devient un incident</strong>, et ONEMS tente de corriger sans vous les envois-test concernés.</p>
 
       <h3>Comment une période est déclarée</h3>
       <ul>
@@ -644,26 +644,26 @@
       </ul>
       <p>Dans tous les cas, le panéliste voit <em>Bien reçu. Merci de nous avoir prévenus</em>.</p>
 
-      <h3>Ce que fait ONEMS pour chaque échantillon concerné</h3>
-      <p>Pour chaque échantillon prévu pendant la période où le panéliste envoie ou reçoit, ONEMS essaie dans l&rsquo;ordre&nbsp;:</p>
+      <h3>Ce que fait ONEMS pour chaque envoi-test concerné</h3>
+      <p>Pour chaque envoi-test prévu pendant la période où le panéliste dépose ou reçoit, ONEMS essaie dans l&rsquo;ordre&nbsp;:</p>
       <ol class="steps">
-        <li><strong>Déplacer à une date ultérieure.</strong> Le premier jour ouvré (du lundi au vendredi) après la fin de la période, <strong>dans le même mois</strong>, lorsque le nœud est disponible. Les échantillons sont répartis sur plusieurs jours.</li>
+        <li><strong>Déplacer à une date ultérieure.</strong> Le premier jour ouvré (du lundi au vendredi) après la fin de la période, <strong>dans le même mois</strong>, lorsque le nœud est disponible. Les envois-test sont répartis sur plusieurs jours.</li>
         <li><strong>Déplacer vers un autre nœud de la même ville.</strong> Le nœud dont la charge est la plus faible et qui ne serait pas saturé&nbsp;; d&rsquo;abord la même semaine, puis d&rsquo;autres dates du mois.</li>
-        <li><strong>Vous le laisser.</strong> Si rien ne fonctionne, l&rsquo;échantillon attend votre décision avec une proposition déjà calculée.</li>
+        <li><strong>Vous le laisser.</strong> Si rien ne fonctionne, l&rsquo;envoi-test attend votre décision avec une proposition déjà calculée.</li>
       </ol>
-      <div class="callout ok"><strong>Règles jamais enfreintes.</strong> Un échantillon déjà envoyé ou reçu n&rsquo;est jamais modifié. Un échantillon ne change jamais de ville. Un nœud n&rsquo;est jamais surchargé juste pour résoudre rapidement. Les envois ne tombent que des jours ouvrés.</div>
+      <div class="callout ok"><strong>Règles jamais enfreintes.</strong> Un envoi-test déjà déposé ou reçu n&rsquo;est jamais modifié. Un envoi-test ne change jamais de ville. Un nœud n&rsquo;est jamais surchargé juste pour résoudre rapidement. Les dépôts ne tombent que des jours ouvrés.</div>
 
       <h3>Statuts</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Statut</th><th>Signification</th></tr></thead>
         <tbody>
           <tr><td><span class="badge b-gray">Nouvelle</span></td><td>Vient d&rsquo;être déclarée&nbsp;; ONEMS calcule.</td></tr>
-          <tr><td><span class="badge b-green">Résolue automatiquement</span></td><td>Tous les échantillons ont été déplacés, ou aucun n&rsquo;était concerné.</td></tr>
-          <tr><td><span class="badge b-yellow">En attente de décision du gestionnaire</span></td><td>Au moins un échantillon a besoin de vous.</td></tr>
-          <tr><td><span class="badge b-blue">Résolue</span></td><td>Vous avez décidé de tous les échantillons en attente.</td></tr>
+          <tr><td><span class="badge b-green">Résolue automatiquement</span></td><td>Tous les envois-test ont été déplacés, ou aucun n&rsquo;était concerné.</td></tr>
+          <tr><td><span class="badge b-yellow">En attente de décision du gestionnaire</span></td><td>Au moins un envoi-test a besoin de vous.</td></tr>
+          <tr><td><span class="badge b-blue">Résolue</span></td><td>Vous avez décidé de tous les envois-test en attente.</td></tr>
         </tbody>
       </table></div>
-      <p>Si le plan change après la déclaration de la période, ONEMS le recalcule. Les panélistes touchés par un changement de la semaine en cours reçoivent sur Telegram le détail du nouvel envoi.</p>
+      <p>Si le plan change après la déclaration de la période, ONEMS le recalcule. Les panélistes touchés par un changement de la semaine en cours reçoivent sur Telegram le détail du nouvel envoi-test.</p>
     </section>
 
     <section id="availability-declare">
@@ -673,7 +673,7 @@
         <div class="app-bar"><i></i><i></i><i></i><span>ONEMS &rsaquo; Panélistes &rsaquo; Périodes d&rsquo;indisponibilité</span></div>
         <div class="app-body">
           <div class="m-h">Périodes d&rsquo;indisponibilité</div>
-          <p class="m-muted" style="margin-top:-8px">Gérer les périodes d&rsquo;indisponibilité des panélistes pour la réaffectation automatique des échantillons</p>
+          <p class="m-muted" style="margin-top:-8px">Gérer les périodes d&rsquo;indisponibilité des panélistes pour la réaffectation automatique des envois-test</p>
           <div style="margin:8px 0 12px"><span class="m-sel">Tous les panélistes</span><span class="m-sel">Toutes les périodes</span><span class="m-sel">Toutes les raisons</span> <span class="m-pbtn">+ Ajouter une période d&rsquo;indisponibilité</span><span class="pin">1</span></div>
           <div class="m-box" style="max-width:460px;background:var(--g50)">
             <div class="m-h3" style="font-size:13px">Ajouter une période d&rsquo;indisponibilité<span class="pin">2</span></div>
@@ -708,7 +708,7 @@
           <div class="m-h">Incidents de disponibilité des panélistes</div>
           <div style="margin-bottom:10px">Statut <span class="m-sel">Ouvertes</span><span class="pin">1</span></div>
           <div class="m-card"><table>
-            <thead><tr><th>Panéliste</th><th>Nœud / ville</th><th>Dates d&rsquo;indisponibilité</th><th>Déclarée</th><th class="num">Échantillons concernés</th><th>Envoi / réception</th><th class="num">En attente</th><th>Statut</th><th>Examiner</th></tr></thead>
+            <thead><tr><th>Panéliste</th><th>Nœud / ville</th><th>Dates d&rsquo;indisponibilité</th><th>Déclarée</th><th class="num">Envois-test concernés</th><th>Dépôt / réception</th><th class="num">En attente</th><th>Statut</th><th>Examiner</th></tr></thead>
             <tbody>
               <tr><td>Elena Garc&iacute;a<br><span class="m-muted">PAN-NY-01</span></td><td>NY-01 &middot; New York</td><td>10/11/2026 &ndash; 21/11/2026</td><td>22/10/2026</td><td class="num">14</td><td>9 / 5</td><td class="num">2<span class="pin">2</span></td><td><span class="badge b-yellow">En attente de décision du gestionnaire</span></td><td><span class="m-link">Examiner</span><span class="pin">3</span></td></tr>
               <tr><td>Luc&iacute;a Torres<br><span class="m-muted">PAN-NY-03</span></td><td>NY-03 &middot; New York</td><td>22/10/2026 &ndash; 03/11/2026</td><td>22/10/2026</td><td class="num">3</td><td>3 / 0</td><td class="num">0</td><td><span class="badge b-green">Résolue automatiquement</span></td><td><span class="m-link">Examiner</span></td></tr>
@@ -718,7 +718,7 @@
       </div>
       <ol class="legend">
         <li><strong>Filtre de statut.</strong> <em>Ouvertes</em> (par défaut) affiche ce qui n&rsquo;est pas terminé&nbsp;; <em>Toutes</em>, ou un seul statut, affiche le reste.</li>
-        <li><strong>En attente</strong> est le nombre d&rsquo;échantillons qui attendent votre décision. <em>Envoi / réception</em> répartit les échantillons concernés selon le rôle du panéliste.</li>
+        <li><strong>En attente</strong> est le nombre d&rsquo;envois-test qui attendent votre décision. <em>Dépôt / réception</em> répartit les envois-test concernés selon le rôle du panéliste.</li>
         <li><strong>Examiner</strong> ouvre l&rsquo;incident.</li>
       </ol>
 
@@ -740,14 +740,14 @@
               <tr><td style="text-align:left">NY-04 <span class="m-muted">Omar</span></td><td class="ok">2 / 1</td><td class="sat">8 / 3</td><td class="hi">6 / 3</td><td class="ok">2 / 2</td><td>18 / 9</td></tr>
             </tbody>
           </table></div>
-          <div class="m-muted">Env / Reç par nœud et par semaine &middot; <span class="badge b-green">Normal</span> <span class="badge b-yellow">Élevée</span> <span class="badge b-red">Saturé</span> &middot; Cliquez sur une case pour voir ses échantillons&nbsp;; faites glisser un échantillon ou une ligne en attente vers une case pour le déplacer</div>
+          <div class="m-muted">Env / Reç par nœud et par semaine &middot; <span class="badge b-green">Normal</span> <span class="badge b-yellow">Élevée</span> <span class="badge b-red">Saturé</span> &middot; Cliquez sur une case pour voir ses envois-test&nbsp;; faites glisser un envoi-test ou une ligne en attente vers une case pour le déplacer</div>
 
           <div class="m-h3" style="font-size:13px;margin-top:14px">En attente de votre décision<span class="pin">3</span></div>
           <div class="m-card"><table>
-            <thead><tr><th></th><th>Échantillon</th><th>Transporteur &middot; produit</th><th>Rôle</th><th>Date d&rsquo;origine</th><th>Proposition du système</th><th>Actions</th></tr></thead>
+            <thead><tr><th></th><th>Envoi-test</th><th>Opérateur postal &middot; produit</th><th>Rôle</th><th>Date d&rsquo;origine</th><th>Proposition du système</th><th>Actions</th></tr></thead>
             <tbody>
-              <tr><td>&#9745;</td><td><code>TAG-00517</code> NY-01 &rarr; BOS-02</td><td>USPS &middot; Priority</td><td>Envoi</td><td>12/11/2026</td><td>Déplacer à la première semaine ultérieure disposant de capacité &rarr; NY-02, 24/11/2026</td><td><span class="m-sbtn">Confirmer</span><span class="m-sbtn">Annuler l&rsquo;échantillon</span></td></tr>
-              <tr><td>&#9745;</td><td><code>TAG-00521</code> CHI-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Réception</td><td>17/11/2026</td><td>Aucun créneau sous 8 semaines&nbsp;; annulation suggérée</td><td><span class="m-sbtn">Confirmer</span><span class="m-sbtn">Annuler l&rsquo;échantillon</span></td></tr>
+              <tr><td>&#9745;</td><td><code>TAG-00517</code> NY-01 &rarr; BOS-02</td><td>USPS &middot; Priority</td><td>Dépôt</td><td>12/11/2026</td><td>Déplacer à la première semaine ultérieure disposant de capacité &rarr; NY-02, 24/11/2026</td><td><span class="m-sbtn">Confirmer</span><span class="m-sbtn">Annuler l&rsquo;envoi-test</span></td></tr>
+              <tr><td>&#9745;</td><td><code>TAG-00521</code> CHI-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Réception</td><td>17/11/2026</td><td>Aucun créneau sous 8 semaines&nbsp;; annulation suggérée</td><td><span class="m-sbtn">Confirmer</span><span class="m-sbtn">Annuler l&rsquo;envoi-test</span></td></tr>
             </tbody>
           </table></div>
           <div style="margin:6px 0"><span class="m-muted">2 sélectionnées</span> &nbsp;<span class="m-pbtn">Accepter la sélection</span><span class="m-sbtn">Annuler la sélection</span><span class="pin">4</span></div>
@@ -761,10 +761,10 @@
 
           <div class="m-h3" style="font-size:13px;margin-top:14px">Résolues<span class="pin">6</span></div>
           <div class="m-card"><table>
-            <thead><tr><th>Statut</th><th>Échantillon</th><th>Transporteur &middot; produit</th><th>Rôle</th><th>Date d&rsquo;origine</th><th>Action réalisée</th><th>Par</th><th>Quand</th></tr></thead>
+            <thead><tr><th>Statut</th><th>Envoi-test</th><th>Opérateur postal &middot; produit</th><th>Rôle</th><th>Date d&rsquo;origine</th><th>Action réalisée</th><th>Par</th><th>Quand</th></tr></thead>
             <tbody>
-              <tr><td>Résolue automatiquement</td><td><code>TAG-00502</code> NY-01 &rarr; LA-02</td><td>USPS &middot; Priority</td><td>Envoi</td><td>10/11/2026</td><td>Déplacée à une date ultérieure &rarr; 23/11/2026</td><td>Système</td><td>22/10/2026</td></tr>
-              <tr><td>Résolue automatiquement</td><td><code>TAG-00509</code> NY-01 &rarr; SEA-01</td><td>USPS &middot; Priority</td><td>Envoi</td><td>13/11/2026</td><td>Déplacée vers un autre nœud &rarr; NY-02</td><td>Système</td><td>22/10/2026</td></tr>
+              <tr><td>Résolue automatiquement</td><td><code>TAG-00502</code> NY-01 &rarr; LA-02</td><td>USPS &middot; Priority</td><td>Dépôt</td><td>10/11/2026</td><td>Déplacée à une date ultérieure &rarr; 23/11/2026</td><td>Système</td><td>22/10/2026</td></tr>
+              <tr><td>Résolue automatiquement</td><td><code>TAG-00509</code> NY-01 &rarr; SEA-01</td><td>USPS &middot; Priority</td><td>Dépôt</td><td>13/11/2026</td><td>Déplacée vers un autre nœud &rarr; NY-02</td><td>Système</td><td>22/10/2026</td></tr>
               <tr><td>Informative</td><td><code>TAG-00498</code> MIA-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Réception</td><td>11/11/2026</td><td>Aucun changement (déjà en transit)</td><td>Système</td><td>22/10/2026</td></tr>
             </tbody>
           </table></div>
@@ -778,14 +778,14 @@
       </div>
       <ol class="legend">
         <li><strong>Résumé automatique.</strong> Ce qu&rsquo;a fait le moteur&nbsp;: déplacé à une date ultérieure, déplacé vers un autre nœud, annulé, informatif, en attente.</li>
-        <li><strong>Équilibre de la ville.</strong> Envois / réceptions par nœud et par semaine dans la ville du panéliste, colorés <span class="badge b-green">Normal</span>, <span class="badge b-yellow">Élevée</span> ou <span class="badge b-red">Saturé</span> selon la <em>Charge de référence</em> et l&rsquo;<em>Écart %</em> que vous définissez. Les cases rayées sont des semaines où le panéliste est indisponible. Modifiez <em>Semaines affichées</em> pour regarder plus loin en arrière ou en avant. Cliquez sur une semaine pour filtrer les lignes ci-dessous&nbsp;; cliquez sur une case pour lister ses échantillons&nbsp;; <strong>faites glisser une ligne en attente vers une case</strong> pour y déplacer l&rsquo;échantillon (ONEMS vérifie le meilleur jour et affiche la charge obtenue avant que vous ne confirmiez).</li>
-        <li><strong>En attente de votre décision.</strong> Une ligne par échantillon que le moteur n&rsquo;a pas pu résoudre, avec son rôle, sa date d&rsquo;origine, la <em>Proposition du système</em> et sa cause. <strong>Confirmer</strong> applique la proposition à cette ligne&nbsp;; <strong>Annuler l&rsquo;échantillon</strong> annule l&rsquo;échantillon.</li>
-        <li><strong>Accepter la sélection / Annuler la sélection</strong> font de même pour plusieurs lignes à la fois. Annuler un échantillon le retire du plan d&rsquo;allocation et est irréversible depuis cet écran&nbsp;; ONEMS vous demande donc de confirmer.</li>
-        <li><strong>Modifier la résolution.</strong> Pour faire autre chose que la proposition, choisissez une <em>Action finale</em>&nbsp;: <em>Réacheminer vers un autre nœud</em> (choisissez le <em>Nœud cible</em>), <em>Changer la date</em> (choisissez la <em>Nouvelle date</em>) ou <em>Annuler l&rsquo;échantillon</em>, puis <strong>Appliquer</strong>.</li>
-        <li><strong>Résolues.</strong> Toutes les lignes déjà traitées, par le <em>Système</em> ou par un <em>Gestionnaire</em>, avec ce qui a été fait et quand. Les lignes <em>Informative</em> sont des échantillons déjà en transit&nbsp;: rien ne peut être modifié.</li>
+        <li><strong>Équilibre de la ville.</strong> Dépôts / réceptions par nœud et par semaine dans la ville du panéliste, colorés <span class="badge b-green">Normal</span>, <span class="badge b-yellow">Élevée</span> ou <span class="badge b-red">Saturé</span> selon la <em>Charge de référence</em> et l&rsquo;<em>Écart %</em> que vous définissez. Les cases rayées sont des semaines où le panéliste est indisponible. Modifiez <em>Semaines affichées</em> pour regarder plus loin en arrière ou en avant. Cliquez sur une semaine pour filtrer les lignes ci-dessous&nbsp;; cliquez sur une case pour lister ses envois-test&nbsp;; <strong>faites glisser une ligne en attente vers une case</strong> pour y déplacer l&rsquo;envoi-test (ONEMS vérifie le meilleur jour et affiche la charge obtenue avant que vous ne confirmiez).</li>
+        <li><strong>En attente de votre décision.</strong> Une ligne par envoi-test que le moteur n&rsquo;a pas pu résoudre, avec son rôle, sa date d&rsquo;origine, la <em>Proposition du système</em> et sa cause. <strong>Confirmer</strong> applique la proposition à cette ligne&nbsp;; <strong>Annuler l&rsquo;envoi-test</strong> annule l&rsquo;envoi-test.</li>
+        <li><strong>Accepter la sélection / Annuler la sélection</strong> font de même pour plusieurs lignes à la fois. Annuler un envoi-test le retire du plan de dépôt et est irréversible depuis cet écran&nbsp;; ONEMS vous demande donc de confirmer.</li>
+        <li><strong>Modifier la résolution.</strong> Pour faire autre chose que la proposition, choisissez une <em>Action finale</em>&nbsp;: <em>Réacheminer vers un autre nœud</em> (choisissez le <em>Nœud cible</em>), <em>Changer la date</em> (choisissez la <em>Nouvelle date</em>) ou <em>Annuler l&rsquo;envoi-test</em>, puis <strong>Appliquer</strong>.</li>
+        <li><strong>Résolues.</strong> Toutes les lignes déjà traitées, par le <em>Système</em> ou par un <em>Gestionnaire</em>, avec ce qui a été fait et quand. Les lignes <em>Informative</em> sont des envois-test déjà en transit&nbsp;: rien ne peut être modifié.</li>
         <li><strong>Résolution finale.</strong> Une note libre sur la façon dont l&rsquo;incident a été clos. Appuyez sur <strong>Enregistrer</strong>. Lorsqu&rsquo;aucune ligne n&rsquo;est en attente, l&rsquo;incident devient <span class="badge b-blue">Résolue</span>.</li>
       </ol>
-      <div class="callout info"><strong>Les panélistes sont informés.</strong> Chaque modification que vous appliquez à un échantillon de la semaine en cours est envoyée sur Telegram aux panélistes concernés, avec la nouvelle date ou le nouveau nœud.</div>
+      <div class="callout info"><strong>Les panélistes sont informés.</strong> Chaque modification que vous appliquez à un envoi-test de la semaine en cours est envoyée sur Telegram aux panélistes concernés, avec la nouvelle date ou le nouveau nœud.</div>
     </section>
 
     <section id="availability-example">
@@ -799,7 +799,7 @@
         <div class="msg me">Oui</div>
         <div class="msg bot">Bien reçu. Merci de nous avoir prévenus.</div>
       </div>
-      <p><strong>Elena</strong> avait 14 échantillons prévus pendant cette période. ONEMS résume son travail dans l&rsquo;incident&nbsp;:</p>
+      <p><strong>Elena</strong> avait 14 envois-test prévus pendant cette période. ONEMS résume son travail dans l&rsquo;incident&nbsp;:</p>
       <div class="card"><strong>9 déplacés à une date ultérieure &middot; 3 déplacés vers un autre nœud &middot; 2 en attente</strong></div>
       <ul>
         <li><strong>9 déplacés&nbsp;:</strong> vers les premiers jours ouvrés libres après le 21 novembre, au sein de novembre.</li>
@@ -808,8 +808,8 @@
       </ul>
       <h3>Ce que vous faites</h3>
       <ol class="steps">
-        <li>Ouvrez <strong>Disponibilité des panélistes</strong> et appuyez sur <em>Examiner</em> pour l&rsquo;incident d&rsquo;Elena. Vous voyez le résumé, l&rsquo;équilibre de la ville et ses échantillons, résolus et en attente (l&rsquo;écran ci-dessus).</li>
-        <li>Le premier échantillon en attente propose NY-02 en semaine 48, et l&rsquo;équilibre montre que NY-02 est <span class="badge b-green">Normal</span> cette semaine-là&nbsp;: appuyez sur <strong>Confirmer</strong>.</li>
+        <li>Ouvrez <strong>Disponibilité des panélistes</strong> et appuyez sur <em>Examiner</em> pour l&rsquo;incident d&rsquo;Elena. Vous voyez le résumé, l&rsquo;équilibre de la ville et ses envois-test, résolus et en attente (l&rsquo;écran ci-dessus).</li>
+        <li>Le premier envoi-test en attente propose NY-02 en semaine 48, et l&rsquo;équilibre montre que NY-02 est <span class="badge b-green">Normal</span> cette semaine-là&nbsp;: appuyez sur <strong>Confirmer</strong>.</li>
         <li>Le second propose l&rsquo;annulation. Vous préférez le conserver&nbsp;: appuyez sur <strong>Modifier la résolution</strong>, choisissez <em>Changer la date</em>, sélectionnez le premier jour ouvré de décembre et <strong>Appliquer</strong>.</li>
         <li>Rédigez une note de <em>Résolution finale</em> et <strong>Enregistrer</strong>. L&rsquo;incident devient <span class="badge b-blue">Résolue</span>&nbsp;; Elena et les autres panélistes concernés sont prévenus sur Telegram.</li>
       </ol>
@@ -822,25 +822,25 @@
       <div class="callout info"><strong>Guide complet.</strong> L’écran Réceptions, tous les motifs, comment corriger ou clôturer chaque cas et des exemples : <a href="receipt-errors.fr.html">Aide : Erreurs de réception</a>.</div>
       <h3>Ce que le système corrige seul</h3>
       <ul>
-        <li><strong>Une faute de frappe sur l&rsquo;étiquette.</strong> Si l&rsquo;étiquette n&rsquo;existe pas mais qu&rsquo;un seul envoi expédié vers la ville du destinataire a une étiquette différente d&rsquo;un chiffre, ou de deux chiffres adjacents inversés, la réception est enregistrée sur cet envoi avec la <strong>date de la première tentative</strong>, et non celle de la correction.</li>
-        <li><strong>Reçu à un autre point de la même ville.</strong> La réception est valide et la destination de l&rsquo;envoi est mise à jour avec le point qui l&rsquo;a réellement reçu.</li>
+        <li><strong>Une faute de frappe sur l&rsquo;étiquette.</strong> Si l&rsquo;étiquette n&rsquo;existe pas mais qu&rsquo;un seul envoi-test déposé vers la ville du destinataire a une étiquette différente d&rsquo;un chiffre, ou de deux chiffres adjacents inversés, la réception est enregistrée sur cet envoi-test avec la <strong>date de la première tentative</strong>, et non celle de la correction.</li>
+        <li><strong>Reçu à un autre point de la même ville.</strong> La réception est valide et la destination de l&rsquo;envoi-test est mise à jour avec le point qui l&rsquo;a réellement reçu.</li>
       </ul>
       <h3>Ce qui passe en compensation</h3>
       <ul>
-        <li><strong>L&rsquo;expéditeur n&rsquo;avait pas déclaré l&rsquo;envoi.</strong> L&rsquo;envoi est annulé et passe en compensation.</li>
-        <li><strong>Règle de la boîte postale.</strong> Le panéliste a déclaré la réception mais aucun envoi n&rsquo;avait été déclaré le jour ouvré précédent : elle ne compte pas et passe en compensation.</li>
+        <li><strong>L&rsquo;expéditeur n&rsquo;avait pas déclaré l&rsquo;envoi-test.</strong> L&rsquo;envoi-test est annulé et passe en compensation.</li>
+        <li><strong>Règle de la boîte postale.</strong> Le panéliste a déclaré la réception mais aucun dépôt n&rsquo;avait été déclaré le jour ouvré précédent : elle ne compte pas et passe en compensation.</li>
       </ul>
       <h3>Ce qui attend votre décision</h3>
       <ul>
-        <li><strong>Colis destiné à une autre ville.</strong> L&rsquo;étiquette déclarée est celle d&rsquo;un envoi pour une autre ville. Il peut s&rsquo;agir d&rsquo;une faute de frappe qui tombe sur un envoi sain encore en transit, donc <strong>l&rsquo;envoi n&rsquo;est pas modifié</strong> : il reste en attente de la décision du responsable. Vérifiez si le colis est vraiment arrivé dans cette ville.</li>
+        <li><strong>Colis destiné à une autre ville.</strong> L&rsquo;étiquette déclarée est celle d&rsquo;un envoi-test pour une autre ville. Il peut s&rsquo;agir d&rsquo;une faute de frappe qui tombe sur un envoi-test sain encore en transit, donc <strong>l&rsquo;envoi-test n&rsquo;est pas modifié</strong> : il reste en attente de la décision du responsable. Vérifiez si le colis est vraiment arrivé dans cette ville.</li>
       </ul>
       <h3>Étiquettes introuvables</h3>
-      <p>ONEMS continue de chercher <strong>toutes les 30 minutes pendant 5 jours ouvrés</strong>. Seuls les envois déclarés avant la première tentative peuvent correspondre. Si l&rsquo;étiquette apparaît, le cas est corrigé avec la date de la première tentative. Sinon, il attend votre décision.</p>
+      <p>ONEMS continue de chercher <strong>toutes les 30 minutes pendant 5 jours ouvrés</strong>. Seuls les envois-test déclarés avant la première tentative peuvent correspondre. Si l&rsquo;étiquette apparaît, le cas est corrigé avec la date de la première tentative. Sinon, il attend votre décision.</p>
       <h3>Comment lire l&rsquo;onglet</h3>
       <ol class="steps">
         <li><strong>Résumé du jour.</strong> Choisissez une date : tentatives, réussies du premier coup, corrigées par le système, passées en compensation et en attente de décision, avec un graphique sur 30 jours.</li>
-        <li><strong>Panélistes aux problèmes répétés.</strong> Chaque échec est attribué à <em>celui qui l&rsquo;a causé</em> : l&rsquo;<strong>expéditeur</strong> pour une faute de frappe ou un envoi non déclaré ; le <strong>destinataire</strong> s&rsquo;il n&rsquo;a pas visité la boîte postale. Vous voyez les échecs sur 7 et 30 jours, le motif principal et la date du dernier avertissement.</li>
-        <li><strong>Décisions en attente.</strong> Les cas ouverts de tous les jours apparaissent ici, quelle que soit la date choisie. Pour chaque cas, choisissez <strong>Corriger</strong> (indiquez le bon envoi, déclaré avant la première tentative ; il est enregistré avec la date de la première tentative) ou <strong>Compenser / Écarter</strong> : ce bouton unique envoie en compensation l&rsquo;envoi lié lorsque le cas en a un, et sinon écarte le cas. ONEMS conserve qui a décidé et quand.</li>
+        <li><strong>Panélistes aux problèmes répétés.</strong> Chaque échec est attribué à <em>celui qui l&rsquo;a causé</em> : l&rsquo;<strong>expéditeur</strong> pour une faute de frappe ou un envoi-test non déclaré ; le <strong>destinataire</strong> s&rsquo;il n&rsquo;a pas visité la boîte postale. Vous voyez les échecs sur 7 et 30 jours, le motif principal et la date du dernier avertissement.</li>
+        <li><strong>Décisions en attente.</strong> Les cas ouverts de tous les jours apparaissent ici, quelle que soit la date choisie. Pour chaque cas, choisissez <strong>Corriger</strong> (indiquez le bon envoi-test, déclaré avant la première tentative ; il est enregistré avec la date de la première tentative) ou <strong>Compenser / Écarter</strong> : ce bouton unique envoie en compensation l&rsquo;envoi-test lié lorsque le cas en a un, et sinon écarte le cas. ONEMS conserve qui a décidé et quand.</li>
       </ol>
       <h3>Rappels automatiques</h3>
       <p>Le panéliste à l&rsquo;origine de l&rsquo;erreur reçoit sur Telegram, dans sa langue, un rappel qui explique ce qui s&rsquo;est passé et ce qu&rsquo;il faut faire.</p>
@@ -886,10 +886,10 @@
     <section id="faq">
       <h2>Questions</h2>
       <details><summary>Que se passe-t-il si un panéliste écrit n&rsquo;importe quoi&nbsp;?</summary><div>Le bot affiche le menu ou suggère un type. Rien n&rsquo;est enregistré tant que le panéliste n&rsquo;a pas appuyé sur <strong>Oui</strong>.</div></details>
-      <details><summary>ONEMS déplace-t-il un échantillon déjà envoyé&nbsp;?</summary><div>Non. Seuls les échantillons en attente sont déplacés. Un colis retourné est renvoyé depuis l&rsquo;incident, sur votre décision.</div></details>
-      <details><summary>Les échantillons peuvent-ils aller dans une autre ville&nbsp;?</summary><div>Non. Changer de ville modifierait le trajet mesuré.</div></details>
-      <details><summary>Pourquoi un panéliste ne reçoit-il plus de rappel pour certains envois&nbsp;?</summary><div>Ces envois nécessitent du matériel que le panéliste n&rsquo;a pas. ONEMS cesse d&rsquo;insister jusqu&rsquo;à l&rsquo;arrivée du matériel, puis l&rsquo;informe qu&rsquo;il peut envoyer.</div></details>
-      <details><summary>Des envois tombent-ils le week-end&nbsp;?</summary><div>Non. Les envois sont planifiés uniquement du lundi au vendredi.</div></details>
+      <details><summary>ONEMS déplace-t-il un envoi-test déjà déposé&nbsp;?</summary><div>Non. Seuls les envois-test en attente sont déplacés. Un colis retourné est renvoyé depuis l&rsquo;incident, sur votre décision.</div></details>
+      <details><summary>Les envois-test peuvent-ils aller dans une autre ville&nbsp;?</summary><div>Non. Changer de ville modifierait le trajet mesuré.</div></details>
+      <details><summary>Pourquoi un panéliste ne reçoit-il plus de rappel pour certains envois-test&nbsp;?</summary><div>Ces envois-test nécessitent du matériel que le panéliste n&rsquo;a pas. ONEMS cesse d&rsquo;insister jusqu&rsquo;à l&rsquo;arrivée du matériel, puis l&rsquo;informe qu&rsquo;il peut envoyer.</div></details>
+      <details><summary>Des envois-test tombent-ils le week-end&nbsp;?</summary><div>Non. Les envois-test sont planifiés uniquement du lundi au vendredi.</div></details>
       <details><summary>Un panéliste dit avoir signalé quelque chose, mais je ne le vois pas.</summary><div>Vérifiez qu&rsquo;il a confirmé avec <strong>Oui</strong>. S&rsquo;il a répondu Non, ou n&rsquo;a pas répondu, rien n&rsquo;a été enregistré.</div></details>
       <details><summary>Qui peut voir un incident&nbsp;?</summary><div>Chaque compte ne voit que ses propres panélistes et incidents.</div></details>
     </section>

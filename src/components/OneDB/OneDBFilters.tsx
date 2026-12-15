@@ -1,3 +1,7 @@
+import { GroupedOptions } from '@/components/common/GroupedOptions';
+import { markByName } from '@/lib/filterOptionGroups';
+import { useMasterStatusIndex } from '@/hooks/useMasterStatusIndex';
+import { useEffectiveAccountId } from '@/hooks/useEffectiveAccountId';
 import React, { useState } from 'react';
 import { Filter, RotateCcw } from 'lucide-react';
 import { OneDBFilters as Filters, OneDBRecord } from '../../hooks/useOneDB';
@@ -11,6 +15,8 @@ interface OneDBFiltersProps {
 
 export const OneDBFilters: React.FC<OneDBFiltersProps> = ({ records, onFilterChange }) => {
   const { t } = useTranslation();
+  const accountId = useEffectiveAccountId();
+  const masterIdx = useMasterStatusIndex(accountId, ['carriers', 'products', 'cities']);
   const [isExpanded, setIsExpanded] = useState(false);
   const [filters, setFilters] = useState<Filters>({});
 
@@ -103,11 +109,7 @@ export const OneDBFilters: React.FC<OneDBFiltersProps> = ({ records, onFilterCha
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('onedb.all_carriers')}</option>
-                {carriers.map((carrier) => (
-                  <option key={carrier} value={carrier}>
-                    {carrier}
-                  </option>
-                ))}
+                <GroupedOptions options={markByName(carriers, masterIdx.carriers)} />
               </select>
             </div>
 
@@ -124,11 +126,7 @@ export const OneDBFilters: React.FC<OneDBFiltersProps> = ({ records, onFilterCha
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('onedb.all_products')}</option>
-                {products.map((product) => (
-                  <option key={product} value={product}>
-                    {product}
-                  </option>
-                ))}
+                <GroupedOptions options={markByName(products, masterIdx.products)} />
               </select>
             </div>
 
@@ -147,11 +145,7 @@ export const OneDBFilters: React.FC<OneDBFiltersProps> = ({ records, onFilterCha
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('onedb.all_cities')}</option>
-                {originCities.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
-                ))}
+                <GroupedOptions options={markByName(originCities, masterIdx.cities)} />
               </select>
             </div>
 
@@ -170,11 +164,7 @@ export const OneDBFilters: React.FC<OneDBFiltersProps> = ({ records, onFilterCha
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">{t('onedb.all_cities')}</option>
-                {destinationCities.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
-                ))}
+                <GroupedOptions options={markByName(destinationCities, masterIdx.cities)} />
               </select>
             </div>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayuda: Balanceo de carga de nodos</title>
+<title>Ayuda: Equilibrado de carga de nodos</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -222,7 +222,7 @@
     <div class="brand">
       <h1>ONE</h1>
       <p>for Regulators</p>
-      <span class="doc">Ayuda &middot; Balanceo de carga</span>
+      <span class="doc">Ayuda &middot; Equilibrado de carga</span>
     </div>
     <nav class="nav" id="nav">
       <h3>Primeros pasos</h3>
@@ -230,13 +230,13 @@
       <a href="#concepts">Conceptos básicos</a>
       <h3>La pantalla</h3>
       <a href="#screen">Dónde está y qué contiene</a>
-      <a href="#policies">Políticas de balanceo</a>
+      <a href="#policies">Políticas de equilibrado</a>
       <a href="#filters">Periodo y criterios</a>
       <a href="#city-card">La tarjeta de cada ciudad</a>
-      <a href="#deferred">Muestras por compensar</a>
+      <a href="#deferred">Ítems de prueba por compensar</a>
       <h3>Cómo hacerlo</h3>
-      <a href="#balance-city">Balancear una ciudad</a>
-      <a href="#balance-all">Balancear todas las ciudades</a>
+      <a href="#balance-city">Equilibrar una ciudad</a>
+      <a href="#balance-all">Equilibrar todas las ciudades</a>
       <a href="#preview">Leer la vista previa</a>
       <h3>Lógica del cálculo</h3>
       <a href="#logic">El cálculo en cinco pasos</a>
@@ -254,20 +254,20 @@
   <main class="main">
   <div class="page">
     <header>
-      <h2>Balanceo de carga de nodos</h2>
-      <p>Qué hace el balanceo, cómo usar la pantalla paso a paso y cómo decide ONEMS a qué día y a qué nodo va cada muestra.</p>
+      <h2>Equilibrado de carga de nodos</h2>
+      <p>Qué hace el equilibrado, cómo usar la pantalla paso a paso y cómo decide ONEMS a qué día y a qué nodo va cada ítem de prueba.</p>
     </header>
 
     <section id="overview">
       <h2>Qué es y para qué sirve</h2>
-      <p>El <strong>Allocation Plan</strong> dice qué muestras hay que enviar, desde qué nodo, a qué nodo y qué día. Con el tiempo ese reparto se desordena: un panelista se va de vacaciones, un nodo se queda sin panelista, se añaden muestras o hay días con muchos envíos y días con ninguno.</p>
-      <p>El <strong>balanceo</strong> vuelve a ordenar las muestras <strong>pendientes</strong> de cada ciudad para que el trabajo quede repartido de forma justa entre los días y entre los panelistas, sin cambiar lo que se mide.</p>
+      <p>El <strong>plan de depósito</strong> dice qué ítems de prueba hay que depositar, desde qué nodo, a qué nodo y qué día. Con el tiempo ese reparto se desordena: un panelista se va de vacaciones, un nodo se queda sin panelista, se añaden ítems de prueba o hay días con muchos ítems de prueba y días con ninguno.</p>
+      <p>El <strong>equilibrado</strong> vuelve a ordenar los ítems de prueba <strong>pendientes</strong> de cada ciudad para que el trabajo quede repartido de forma justa entre los días y entre los panelistas, sin cambiar lo que se mide.</p>
       <div class="grid">
-        <div class="card"><h4>Evita picos</h4><p>Ningún panelista recibe de golpe muchas muestras en un mismo día o semana mientras otros no tienen ninguna.</p></div>
-        <div class="card"><h4>Respeta la disponibilidad</h4><p>No programa envíos en días no laborables, en el pasado ni en días en que el panelista ha avisado de que no está.</p></div>
-        <div class="card"><h4>Conserva la medición</h4><p>Mantiene la ciudad de origen y la de destino de cada muestra y el total de muestras de cada mes.</p></div>
+        <div class="card"><h4>Evita picos</h4><p>Ningún panelista recibe de golpe muchos ítems de prueba en un mismo día o semana mientras otros no tienen ninguno.</p></div>
+        <div class="card"><h4>Respeta la disponibilidad</h4><p>No programa ítems de prueba en días no laborables, en el pasado ni en días en que el panelista ha avisado de que no está.</p></div>
+        <div class="card"><h4>Conserva la medición</h4><p>Mantiene la ciudad de origen y la de destino de cada ítem de prueba y el total de ítems de prueba de cada mes.</p></div>
       </div>
-      <div class="callout info"><strong>Usted siempre decide.</strong> El balanceo primero le enseña una <em>vista previa</em> con todos los cambios. Nada se modifica en el plan hasta que usted pulsa <span class="btn primary">Aplicar balance</span>.</div>
+      <div class="callout info"><strong>Usted siempre decide.</strong> El equilibrado primero le enseña una <em>vista previa</em> con todos los cambios. Nada se modifica en el plan hasta que usted pulsa <span class="btn primary">Aplicar equilibrado</span>.</div>
     </section>
 
     <section id="concepts">
@@ -275,75 +275,75 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Palabra</th><th>Qué significa aquí</th></tr></thead>
         <tbody>
-          <tr><td>Muestra (envío)</td><td>Una fila del Allocation Plan: un envío de un nodo de origen a un nodo de destino en una fecha. Solo se mueven las que están <span class="badge b-yellow">pendientes</span>. Las enviadas o recibidas no se tocan nunca.</td></tr>
+          <tr><td>Ítem de prueba</td><td>Una fila del plan de depósito: un ítem de prueba de un nodo de origen a un nodo de destino en una fecha. Solo se mueven los que están <span class="badge b-yellow">pendientes</span>. Los depositados o recibidos no se tocan nunca.</td></tr>
           <tr><td>Nodo</td><td>Un punto de la red en una ciudad (por ejemplo <code>NAK-01</code>), atendido por un panelista.</td></tr>
-          <tr><td>Nodo válido</td><td>Un nodo activo que tiene un panelista activo. Solo los nodos válidos envían o reciben muestras.</td></tr>
-          <tr><td>Día válido</td><td>Un día laborable (según las <a href="#policies">Políticas de balanceo</a>), nunca en el pasado, dentro de las fechas del plan, y en el que ni el panelista de origen ni el de destino han declarado que no están disponibles.</td></tr>
-          <tr><td>Periodo</td><td>Las fechas de inicio y fin que elige en los filtros. El balanceo solo mira las muestras de ese periodo.</td></tr>
-          <tr><td>Fence</td><td>Una fecha de protección. Desde hoy hasta esa fecha, el balanceo no mueve, no borra y no crea ninguna muestra. Sirve para no cambiar lo que los panelistas ya tienen previsto esta semana.</td></tr>
-          <tr><td>Muestra por compensar</td><td>Una muestra que no se pudo colocar en ningún sitio válido (por ejemplo, porque la ciudad no tiene panelista). Se quita del plan, se anota aparte y el balanceo la vuelve a meter en cuanto haya un hueco.</td></tr>
-          <tr><td>POBOX</td><td>Regla opcional: cada día laborable cada ciudad debe enviar al menos una muestra.</td></tr>
+          <tr><td>Nodo válido</td><td>Un nodo activo que tiene un panelista activo. Solo los nodos válidos envían o reciben ítems de prueba.</td></tr>
+          <tr><td>Día válido</td><td>Un día laborable (según las <a href="#policies">Políticas de equilibrado</a>), nunca en el pasado, dentro de las fechas del plan, y en el que ni el panelista de origen ni el de destino han declarado que no están disponibles.</td></tr>
+          <tr><td>Periodo</td><td>Las fechas de inicio y fin que elige en los filtros. El equilibrado solo mira los ítems de prueba de ese periodo.</td></tr>
+          <tr><td>Fence</td><td>Una fecha de protección. Desde hoy hasta esa fecha, el equilibrado no mueve, no borra y no crea ningún ítem de prueba. Sirve para no cambiar lo que los panelistas ya tienen previsto esta semana.</td></tr>
+          <tr><td>Ítem de prueba por compensar</td><td>Un ítem de prueba que no se pudo colocar en ningún sitio válido (por ejemplo, porque la ciudad no tiene panelista). Se quita del plan, se anota aparte y el equilibrado lo vuelve a meter en cuanto haya un hueco.</td></tr>
+          <tr><td>POBOX</td><td>Regla opcional: cada día laborable cada ciudad debe depositar al menos un ítem de prueba.</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section id="screen">
       <h2>Dónde está y qué contiene</h2>
-      <p>Abra el menú <strong>Asignación › Balanceo de Carga</strong>. La pantalla se lee de arriba abajo: primero las reglas, después el periodo, después el resumen y por último una tarjeta por ciudad.</p>
+      <p>Abra el menú <strong>Planes de depósito › Equilibrado de carga</strong>. La pantalla se lee de arriba abajo: primero las reglas, después el periodo, después el resumen y por último una tarjeta por ciudad.</p>
       <div class="app" role="img" aria-label="Pantalla Balanceo de Carga de Nodos">
-        <div class="app-bar"><i></i><i></i><i></i><span>ONEMS › Asignación › Balanceo de Carga</span></div>
+        <div class="app-bar"><i></i><i></i><i></i><span>ONEMS › Planes de depósito › Equilibrado de carga</span></div>
         <div class="app-body">
-          <div class="m-h">Balanceo de Carga de Nodos</div>
-          <div class="m-box"><div class="m-h3">Políticas de balanceo<span class="pin">1</span> <span class="m-pbtn" style="float:right">Balancear todas las ciudades</span></div>
+          <div class="m-h">Equilibrado de carga de nodos</div>
+          <div class="m-box"><div class="m-h3">Políticas de equilibrado<span class="pin">1</span> <span class="m-pbtn" style="float:right">Equilibrar todas las ciudades</span></div>
             <span class="m-muted">Días laborables</span> <span class="m-pbtn">Lun</span><span class="m-pbtn">Mar</span><span class="m-pbtn">Mié</span><span class="m-pbtn">Jue</span><span class="m-pbtn">Vie</span><span class="m-sbtn">Sáb</span><span class="m-sbtn">Dom</span>
             <div style="margin-top:8px"><span class="m-muted">Política de fecha</span> <span class="m-pbtn">Diaria</span><span class="m-sbtn">Semanal</span> &nbsp; <span class="m-muted">&#9744; POBOX</span> &nbsp; <span class="m-muted">Fence hasta</span> <span class="m-in">01/11/2026</span></div>
           </div>
           <div class="m-box"><div class="m-h3">Filtros<span class="pin">2</span></div>
             <span class="m-muted">Fecha de inicio</span> <span class="m-in">01/11/2026</span> <span class="m-muted">Fecha de fin</span> <span class="m-in">30/11/2026</span>
-            <div style="margin-top:8px"><span class="m-muted">Muestras de Referencia/Nodo</span> <span class="m-in">6</span> <span class="m-muted">Tolerancia de Desviación (%)</span> <span class="m-in">20</span></div>
+            <div style="margin-top:8px"><span class="m-muted">Ítems de prueba de referencia/nodo</span> <span class="m-in">6</span> <span class="m-muted">Tolerancia de Desviación (%)</span> <span class="m-in">20</span></div>
           </div>
           <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0">
             <div class="m-box" style="margin:0"><span class="m-muted">Nodos saturados</span><br><b style="font-size:18px;color:var(--r700)">2</b><span class="pin">3</span></div>
             <div class="m-box" style="margin:0"><span class="m-muted">Nodos con carga alta</span><br><b style="font-size:18px;color:#c2410c">3</b></div>
-            <div class="m-box" style="margin:0"><span class="m-muted">Total de envíos</span><br><b style="font-size:18px;color:var(--b700)">412</b></div>
+            <div class="m-box" style="margin:0"><span class="m-muted">Total de ítems de prueba</span><br><b style="font-size:18px;color:var(--b700)">412</b></div>
           </div>
-          <div class="m-box"><div class="m-h3">Muestras por compensar<span class="pin">4</span></div><span class="m-muted">Muestras pendientes de compensar: 12</span></div>
+          <div class="m-box"><div class="m-h3">Ítems de prueba por compensar<span class="pin">4</span></div><span class="m-muted">Ítems de prueba pendientes de compensar: 12</span></div>
           <div class="m-box"><div class="m-h3">Nakuru <span class="badge b-gray">Diaria</span><span class="pin">5</span> <span style="float:right"><span class="m-sbtn">Día</span><span class="m-pbtn">Semana</span><span class="m-sbtn">Mes</span></span></div>
             <span class="m-muted">Matriz nodos × semanas, recomendaciones y botón</span> <span class="m-pbtn">&#9878;&#65039; Auto-Balance Nakuru</span>
           </div>
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Políticas de balanceo:</strong> las reglas que usa el cálculo (días laborables, política de fecha, POBOX y fence) y el botón para balancear todas las ciudades a la vez.</li>
-        <li><strong>Filtros:</strong> el periodo que se balancea y los criterios para colorear la carga.</li>
-        <li><strong>Resumen:</strong> cuántos nodos están saturados o con carga alta y el total de envíos del periodo.</li>
-        <li><strong>Muestras por compensar:</strong> las muestras apartadas que esperan un hueco.</li>
-        <li><strong>Una tarjeta por ciudad:</strong> la carga de cada nodo, las recomendaciones y el botón para balancear esa ciudad.</li>
+        <li><strong>Políticas de equilibrado:</strong> las reglas que usa el cálculo (días laborables, política de fecha, POBOX y fence) y el botón para equilibrar todas las ciudades a la vez.</li>
+        <li><strong>Filtros:</strong> el periodo que se equilibra y los criterios para colorear la carga.</li>
+        <li><strong>Resumen:</strong> cuántos nodos están saturados o con carga alta y el total de ítems de prueba del periodo.</li>
+        <li><strong>Ítems de prueba por compensar:</strong> los ítems de prueba apartados que esperan un hueco.</li>
+        <li><strong>Una tarjeta por ciudad:</strong> la carga de cada nodo, las recomendaciones y el botón para equilibrar esa ciudad.</li>
       </ol>
       <div class="callout info">La pantalla la ven los usuarios con rol <strong>admin</strong> o <strong>superadmin</strong>. Cada cuenta ve solo sus propias ciudades.</div>
     </section>
 
     <section id="policies">
-      <h2>Políticas de balanceo</h2>
+      <h2>Políticas de equilibrado</h2>
       <p>Son las reglas de la cuenta. Se guardan al cambiarlas y se aplican a todas las ciudades, salvo que una ciudad tenga su propia regla (véase <a href="#city-card">La tarjeta de cada ciudad</a>).</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Control</th><th>Qué hace</th></tr></thead>
         <tbody>
-          <tr><td>Días laborables</td><td>Los días en que se puede programar un envío. Pulse un día para activarlo (azul) o desactivarlo (blanco). Lo habitual es de lunes a viernes.</td></tr>
-          <tr><td>Política de fecha</td><td><strong>Diaria:</strong> cada envío se coloca en un día concreto y el reparto se hace día a día. <strong>Semanal:</strong> solo se fija la semana; el envío va al primer día laborable de esa semana.</td></tr>
-          <tr><td>POBOX</td><td>Si está marcado, cada día laborable cada ciudad debe enviar al menos una muestra. POBOX obliga a usar la política <strong>Diaria</strong>. Véase <a href="#logic-pobox">POBOX</a>.</td></tr>
-          <tr><td>Fence hasta</td><td>Fecha de protección. Por defecto es el <strong>domingo de la semana actual</strong>. Desde hoy hasta esa fecha no se toca ninguna muestra; el balanceo empieza el día siguiente. Puede adelantarla, atrasarla o borrarla.</td></tr>
-          <tr><td>Muestras POBOX extra por producto</td><td>Solo aparece con POBOX marcado. Indica qué porcentaje de las muestras nuevas que crea POBOX va a cada producto. Los porcentajes deben sumar 100, o estar todos a 0 (entonces se usa el plan menos avanzado). Pulse <span class="btn">Guardar</span>.</td></tr>
+          <tr><td>Días laborables</td><td>Los días en que se puede programar un ítem de prueba. Pulse un día para activarlo (azul) o desactivarlo (blanco). Lo habitual es de lunes a viernes.</td></tr>
+          <tr><td>Política de fecha</td><td><strong>Diaria:</strong> cada ítem de prueba se coloca en un día concreto y el reparto se hace día a día. <strong>Semanal:</strong> solo se fija la semana; el ítem de prueba va al primer día laborable de esa semana.</td></tr>
+          <tr><td>POBOX</td><td>Si está marcado, cada día laborable cada ciudad debe depositar al menos un ítem de prueba. POBOX obliga a usar la política <strong>Diaria</strong>. Véase <a href="#logic-pobox">POBOX</a>.</td></tr>
+          <tr><td>Fence hasta</td><td>Fecha de protección. Por defecto es el <strong>domingo de la semana actual</strong>. Desde hoy hasta esa fecha no se toca ningún ítem de prueba; el equilibrado empieza el día siguiente. Puede adelantarla, atrasarla o borrarla.</td></tr>
+          <tr><td>Ítems de prueba POBOX extra por producto</td><td>Solo aparece con POBOX marcado. Indica qué porcentaje de los ítems de prueba nuevos que crea POBOX va a cada producto. Los porcentajes deben sumar 100, o estar todos a 0 (entonces se usa el plan menos avanzado). Pulse <span class="btn">Guardar</span>.</td></tr>
         </tbody>
       </table></div>
-      <div class="callout warn"><strong>Las muestras atrasadas</strong> (pendientes con fecha anterior a hoy) nunca se dejan en el pasado: el balanceo las lleva al primer día válido después del fence.</div>
+      <div class="callout warn"><strong>Los ítems de prueba atrasados</strong> (pendientes con fecha anterior a hoy) nunca se dejan en el pasado: el equilibrado los lleva al primer día válido después del fence.</div>
     </section>
 
     <section id="filters">
       <h2>Periodo y criterios</h2>
       <ul>
-        <li><strong>Fecha de inicio</strong> y <strong>Fecha de fin</strong>: el periodo que se analiza y se balancea. Puede usar la <strong>Selección Rápida</strong>: un mes, un semestre o el año entero.</li>
-        <li><strong>Muestras de Referencia/Nodo</strong>: cuántas muestras por nodo y semana considera usted normales.</li>
+        <li><strong>Fecha de inicio</strong> y <strong>Fecha de fin</strong>: el periodo que se analiza y se equilibra. Puede usar la <strong>Selección Rápida</strong>: un mes, un semestre o el año entero.</li>
+        <li><strong>Ítems de prueba de referencia/nodo</strong>: cuántos ítems de prueba por nodo y semana considera usted normales.</li>
         <li><strong>Tolerancia de Desviación (%)</strong>: cuánto puede pasarse un nodo de la referencia antes de marcarse.</li>
       </ul>
       <p>Con estos dos valores se colorea cada casilla nodo × semana:</p>
@@ -355,19 +355,19 @@
           <tr><td><span class="badge b-red">Saturada</span></td><td>Desde referencia × (1 + % × 1,5)</td><td>7,8 o más</td></tr>
         </tbody>
       </table></div>
-      <div class="callout info">La referencia y la tolerancia <strong>solo sirven para colorear y avisar</strong>. El cálculo del balanceo no las usa: siempre reparte por igual entre los nodos válidos.</div>
+      <div class="callout info">La referencia y la tolerancia <strong>solo sirven para colorear y avisar</strong>. El cálculo del equilibrado no las usa: siempre reparte por igual entre los nodos válidos.</div>
       <p><span class="btn">Restablecer</span> vuelve a los valores iniciales, incluido el fence.</p>
     </section>
 
     <section id="city-card">
       <h2>La tarjeta de cada ciudad</h2>
-      <p>Cada ciudad con muestras en el periodo tiene su tarjeta. En la cabecera ve el nombre, la política que se le aplica (<span class="badge b-gray">Diaria</span> o <span class="badge b-gray">Semanal</span>, y <span class="badge b-purple">POBOX</span> si está activo) y tres vistas.</p>
+      <p>Cada ciudad con ítems de prueba en el periodo tiene su tarjeta. En la cabecera ve el nombre, la política que se le aplica (<span class="badge b-gray">Diaria</span> o <span class="badge b-gray">Semanal</span>, y <span class="badge b-purple">POBOX</span> si está activo) y tres vistas.</p>
       <h3>Las tres vistas</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Vista</th><th>Qué enseña</th></tr></thead>
         <tbody>
-          <tr><td>Día</td><td>Envíos de cada nodo cada día. Las casillas grises son días no laborables y las rayadas, días en que el panelista no está. Un número en rojo es un <strong>conflicto</strong>: una muestra en un día en que no puede salir. Con POBOX, un <strong style="color:var(--r700)">0</strong> rojo en el total es un día laborable sin ningún envío de la ciudad.</td></tr>
-          <tr><td>Semana</td><td>Envíos de cada nodo cada semana, con el color Normal / Alta / Saturada, la media y el estado del nodo.</td></tr>
+          <tr><td>Día</td><td>Ítems de prueba de cada nodo cada día. Las casillas grises son días no laborables y las rayadas, días en que el panelista no está. Un número en rojo es un <strong>conflicto</strong>: un ítem de prueba en un día en que no puede salir. Con POBOX, un <strong style="color:var(--r700)">0</strong> rojo en el total es un día laborable sin ningún ítem de prueba de la ciudad.</td></tr>
+          <tr><td>Semana</td><td>Ítems de prueba de cada nodo cada semana, con el color Normal / Alta / Saturada, la media y el estado del nodo.</td></tr>
           <tr><td>Mes</td><td>Totales de cada nodo cada mes y su media mensual.</td></tr>
         </tbody>
       </table></div>
@@ -385,128 +385,128 @@
           </table>
         </div>
       </div>
-      <p class="cap">Ejemplo: Peter no está el martes y el miércoles (rayado) y tiene una muestra el miércoles (en rojo, conflicto). NAK-03 no tiene panelista. Grace tiene casi todo el trabajo.</p>
+      <p class="cap">Ejemplo: Peter no está el martes y el miércoles (rayado) y tiene un ítem de prueba el miércoles (en rojo, conflicto). NAK-03 no tiene panelista. Grace tiene casi todo el trabajo.</p>
       <h3>Recomendaciones</h3>
-      <p>Debajo de la tabla, <strong>💡 Recomendaciones</strong> explica en palabras lo que ve ONEMS: casillas saturadas, muestras en días de ausencia, nodos sin panelista, muestras atrasadas, picos diarios y días sin envío con POBOX. El número rojo junto al título dice cuántos avisos importantes hay.</p>
+      <p>Debajo de la tabla, <strong>💡 Recomendaciones</strong> explica en palabras lo que ve ONEMS: casillas saturadas, ítems de prueba en días de ausencia, nodos sin panelista, ítems de prueba atrasados, picos diarios y días sin ítem de prueba con POBOX. El número rojo junto al título dice cuántos avisos importantes hay.</p>
       <h3>Regla propia de una ciudad</h3>
-      <p>Bajo el nombre de la ciudad hay dos selectores, <strong>Política de fecha</strong> y <strong>POBOX</strong>. Con <em>Heredar de la cuenta</em> la ciudad sigue las Políticas de balanceo. Elija otro valor si esa ciudad debe funcionar distinto.</p>
+      <p>Bajo el nombre de la ciudad hay dos selectores, <strong>Política de fecha</strong> y <strong>POBOX</strong>. Con <em>Heredar de la cuenta</em> la ciudad sigue las Políticas de equilibrado. Elija otro valor si esa ciudad debe funcionar distinto.</p>
     </section>
 
     <section id="deferred">
-      <h2>Muestras por compensar</h2>
-      <p>A veces una muestra no puede ir a ningún sitio: la ciudad de origen o la de destino se ha quedado sin ningún panelista activo, o no queda ningún día válido hasta el final del plan. En vez de dejarla en un día en que no puede salir, el balanceo la <strong>quita del plan y la anota</strong> en este bloque.</p>
+      <h2>Ítems de prueba por compensar</h2>
+      <p>A veces un ítem de prueba no puede ir a ningún sitio: la ciudad de origen o la de destino se ha quedado sin ningún panelista activo, o no queda ningún día válido hasta el final del plan. En vez de dejarlo en un día en que no puede salir, el equilibrado lo <strong>quita del plan y lo anota</strong> en este bloque.</p>
       <ul>
         <li><strong>Por ciudad de origen:</strong> cuántas esperan en cada ciudad y el <strong>Motivo de espera</strong> más frecuente.</li>
-        <li><strong>Por plan:</strong> por cada plan, las muestras totales, programadas, realizadas, por compensar y las <strong>Extra POBOX</strong> (creadas por POBOX).</li>
-        <li><strong>Motivo:</strong> por qué se apartó cada muestra: sin panelista en el origen o en el destino, sin día válido, o una recepción en POBOX que se anuló.</li>
+        <li><strong>Por plan:</strong> por cada plan, los ítems de prueba totales, programados, realizados, por compensar y los <strong>Extra POBOX</strong> (creadas por POBOX).</li>
+        <li><strong>Motivo:</strong> por qué se apartó cada ítem de prueba: sin panelista en el origen o en el destino, sin día válido, o una recepción en POBOX que se anuló.</li>
       </ul>
       <div class="table-wrap"><table>
         <thead><tr><th>Motivo de espera</th><th>Qué hacer</th></tr></thead>
         <tbody>
           <tr><td>Sin panelista activo en el nodo de origen</td><td>Dar de alta o reactivar un panelista en la ciudad de origen.</td></tr>
           <tr><td>Sin panelista activo en el nodo de destino</td><td>Dar de alta o reactivar un panelista en la ciudad de destino.</td></tr>
-          <tr><td>Plan no activo</td><td>El plan de la muestra no está activo. Actívelo si debe seguir.</td></tr>
-          <tr><td>Sin capacidad en los días válidos</td><td>No queda hueco en el periodo. Balancee con un periodo más largo.</td></tr>
-          <tr><td>Fuera del periodo del plan</td><td>El periodo balanceado termina antes de que empiece el plan, o no tiene días laborables. Balancee un periodo que llegue al plan.</td></tr>
-          <tr><td>Posible retraso de recepción por vacaciones del panelista</td><td>Nada: la muestra se reintroduce sola en el siguiente balanceo de la ciudad de origen. Si se repite con el mismo panelista, recuérdele declarar envíos y recepciones el mismo día.</td></tr>
-          <tr><td>Posible retraso de recepción: el panelista no fue al apartado el día anterior</td><td>Nada: la muestra se reintroduce sola en el siguiente balanceo de la ciudad de origen. Si se repite con el mismo panelista, recuérdele declarar envíos y recepciones el mismo día.</td></tr>
+          <tr><td>Plan no activo</td><td>El plan del ítem de prueba no está activo. Actívelo si debe seguir.</td></tr>
+          <tr><td>Sin capacidad en los días válidos</td><td>No queda hueco en el periodo. Equilibre con un periodo más largo.</td></tr>
+          <tr><td>Fuera del periodo del plan</td><td>El periodo equilibrado termina antes de que empiece el plan, o no tiene días laborables. Equilibre un periodo que llegue al plan.</td></tr>
+          <tr><td>Posible retraso de recepción por vacaciones del panelista</td><td>Nada: el ítem de prueba se reintroduce solo en el siguiente equilibrado de la ciudad de origen. Si se repite con el mismo panelista, recuérdele declarar depósitos y recepciones el mismo día.</td></tr>
+          <tr><td>Posible retraso de recepción: el panelista no fue al apartado el día anterior</td><td>Nada: el ítem de prueba se reintroduce solo en el siguiente equilibrado de la ciudad de origen. Si se repite con el mismo panelista, recuérdele declarar depósitos y recepciones el mismo día.</td></tr>
         </tbody>
       </table></div>
       <h3>Recepciones en POBOX tras una ausencia</h3>
-      <p>Esta regla solo se aplica a ciudades POBOX con un único nodo. Cuando un panelista declara una recepción en el ONE bot, ONEMS mira el <strong>último día laborable anterior</strong>. Si ese día el panelista no declaró ningún envío (la prueba de que fue al apartado de correos) y el paquete ya podía estar allí, la recepción se <strong>anula</strong>: no cuenta para el E2E y la muestra vuelve a <em>Muestras por compensar</em>. En los servicios exprés (estándar en horas) se aplica también si el paquete salió ese mismo día. Si ese día el panelista no tenía ninguna indisponibilidad ni ningún envío programado, no se puede saber si fue o no al apartado y la recepción se da por <strong>válida</strong>.</p>
-      <p><strong>Ejemplo:</strong> un panelista vuelve el lunes de vacaciones y declara una recepción: se anula. Si el viernes sí fue al apartado y declaró un envío, la recepción vale.</p>
-      <div class="callout ok"><strong>Y después:</strong> no tiene que hacer nada más. Cada vez que balancee esa ciudad, ONEMS intentará reintroducir las muestras anotadas. El menú muestra un contador con las que siguen esperando. También las reintroduce aunque el plan ya haya terminado, mientras siga activo.</div>
+      <p>Esta regla solo se aplica a ciudades POBOX con un único nodo. Cuando un panelista declara una recepción en el ONE bot, ONEMS mira el <strong>último día laborable anterior</strong>. Si ese día el panelista no declaró ningún depósito (la prueba de que fue al apartado de correos) y el paquete ya podía estar allí, la recepción se <strong>anula</strong>: no cuenta para el E2E y el ítem de prueba vuelve a <em>Ítems de prueba por compensar</em>. En los servicios exprés (estándar en horas) se aplica también si el paquete salió ese mismo día. Si ese día el panelista no tenía ninguna indisponibilidad ni ningún depósito programado, no se puede saber si fue o no al apartado y la recepción se da por <strong>válida</strong>.</p>
+      <p><strong>Ejemplo:</strong> un panelista vuelve el lunes de vacaciones y declara una recepción: se anula. Si el viernes sí fue al apartado y declaró un depósito, la recepción vale.</p>
+      <div class="callout ok"><strong>Y después:</strong> no tiene que hacer nada más. Cada vez que equilibre esa ciudad, ONEMS intentará reintroducir los ítems de prueba anotados. El menú muestra un contador con los que siguen esperando. También los reintroduce aunque el plan ya haya terminado, mientras siga activo.</div>
     </section>
 
     <section id="balance-city">
-      <h2>Balancear una ciudad</h2>
+      <h2>Equilibrar una ciudad</h2>
       <ol class="steps">
-        <li>Abra <strong>Asignación › Balanceo de Carga</strong>.</li>
-        <li>Revise las <strong>Políticas de balanceo</strong>: días laborables, política de fecha, POBOX y la fecha del <strong>Fence hasta</strong>.</li>
+        <li>Abra <strong>Planes de depósito › Equilibrado de carga</strong>.</li>
+        <li>Revise las <strong>Políticas de equilibrado</strong>: días laborables, política de fecha, POBOX y la fecha del <strong>Fence hasta</strong>.</li>
         <li>En <strong>Filtros</strong>, elija la <strong>Fecha de inicio</strong> y la <strong>Fecha de fin</strong>, por ejemplo con el botón del mes.</li>
         <li>Busque la tarjeta de la ciudad y lea sus <strong>💡 Recomendaciones</strong>. Use la vista <strong>Día</strong> para ver conflictos y días vacíos.</li>
         <li>Pulse <strong>⚖️ Auto-Balance &lt;ciudad&gt;</strong>. Se abre la <a href="#preview">vista previa</a>. Todavía no ha cambiado nada.</li>
         <li>Revise el resumen, los avisos y la matriz <strong>Antes</strong> / <strong>Después</strong>.</li>
-        <li>Pulse <strong>Aplicar balance</strong> para guardar los cambios, o <strong>Cancelar</strong> para dejarlo como estaba.</li>
+        <li>Pulse <strong>Aplicar equilibrado</strong> para guardar los cambios, o <strong>Cancelar</strong> para dejarlo como estaba.</li>
       </ol>
-      <div class="callout ok"><strong>Y después:</strong> aparece «Balanceo aplicado correctamente» y la tarjeta se actualiza. Los panelistas verán sus nuevas fechas en el ONE bot de Telegram con los avisos de cada día. Puede repetir el balanceo cuando quiera: si la ciudad ya está equilibrada, la vista previa lo dirá y no moverá nada.</div>
+      <div class="callout ok"><strong>Y después:</strong> aparece «Equilibrado aplicado correctamente» y la tarjeta se actualiza. Los panelistas verán sus nuevas fechas en el ONE bot de Telegram con los avisos de cada día. Puede repetir el equilibrado cuando quiera: si la ciudad ya está equilibrada, la vista previa lo dirá y no moverá nada.</div>
     </section>
 
     <section id="balance-all">
-      <h2>Balancear todas las ciudades</h2>
+      <h2>Equilibrar todas las ciudades</h2>
       <ol class="steps">
         <li>Elija la <strong>Fecha de inicio</strong> y la <strong>Fecha de fin</strong>. Sin ellas el botón está desactivado.</li>
-        <li>Pulse <strong>Balancear todas las ciudades</strong>, en el bloque Políticas de balanceo. El botón muestra el avance: «Balanceando 3/12».</li>
-        <li>Se abre la <strong>Vista previa del balanceo - todas las ciudades</strong>, con una fila por ciudad y una fila de total.</li>
-        <li>Pulse <strong>Aplicar balance</strong> para aplicar todas las ciudades, o <strong>Cancelar</strong>.</li>
+        <li>Pulse <strong>Equilibrar todas las ciudades</strong>, en el bloque Políticas de equilibrado. El botón muestra el avance: «Equilibrando 3/12».</li>
+        <li>Se abre la <strong>Vista previa del equilibrado - todas las ciudades</strong>, con una fila por ciudad y una fila de total.</li>
+        <li>Pulse <strong>Aplicar equilibrado</strong> para aplicar todas las ciudades, o <strong>Cancelar</strong>.</li>
       </ol>
-      <div class="callout warn">Cada ciudad se aplica por separado. Si una falla («Falló la ciudad …»), las demás se aplican igualmente. Revise la fila en rojo y vuelva a balancear esa ciudad sola.</div>
+      <div class="callout warn">Cada ciudad se aplica por separado. Si una falla («Falló la ciudad …»), las demás se aplican igualmente. Revise la fila en rojo y vuelva a equilibrar esa ciudad sola.</div>
     </section>
 
     <section id="preview">
       <h2>Leer la vista previa</h2>
       <div class="app" role="img" aria-label="Vista previa del balance de Nakuru">
-        <div class="app-bar"><i></i><i></i><i></i><span>Vista previa del balance - Nakuru</span></div>
+        <div class="app-bar"><i></i><i></i><i></i><span>Vista previa del equilibrado - Nakuru</span></div>
         <div class="app-body">
           <div class="m-box"><div class="m-h3">Resumen<span class="pin">1</span></div>
             <span class="m-muted">Movimientos</span> <b>9</b> &nbsp; <span class="m-muted">Desviación estándar antes</span> <b>1,4</b> &nbsp; <span class="m-muted">Desviación estándar después</span> <b>0,2</b> &nbsp; <span class="m-muted">Mejora</span> <b>86 %</b></div>
           <div class="m-box"><div class="m-h3">POBOX<span class="pin">2</span></div><span class="m-muted">Días POBOX que faltan 2 · Días POBOX movidos 1 · Días POBOX creados 1 · Días POBOX sin cubrir 0</span></div>
-          <div class="m-box"><div class="m-h3">Muestras por compensar<span class="pin">3</span></div><span class="m-muted">Apartadas 0 · Destino reasignado 1 · Reintroducidas 2 · En espera 3</span><br><span class="m-muted">2 de ellas sustituyen a muestras POBOX (mismo día y nodo, sin envío extra).</span></div>
-          <div class="m-note">Fence: las muestras hasta el 2026-11-01 se quedan como están; el balanceo empieza el día siguiente.<span class="pin">4</span></div>
+          <div class="m-box"><div class="m-h3">Ítems de prueba por compensar<span class="pin">3</span></div><span class="m-muted">Apartadas 0 · Destino reasignado 1 · Reintroducidas 2 · En espera 3</span><br><span class="m-muted">2 de ellos sustituyen a ítems de prueba POBOX (mismo día y nodo, sin ítem extra).</span></div>
+          <div class="m-note">Fence: los ítems de prueba hasta el 2026-11-01 se quedan como están; el equilibrado empieza el día siguiente.<span class="pin">4</span></div>
           <span class="m-sbtn">Vista matricial</span><span class="m-sbtn">Movimientos (9)</span><span class="pin">5</span>
-          <div style="margin-top:10px"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Aplicar balance</span></div>
+          <div style="margin-top:10px"><span class="m-sbtn">Cancelar</span><span class="m-pbtn">Aplicar equilibrado</span></div>
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Resumen:</strong> cuántas muestras cambian y cuánto se iguala la carga. La desviación estándar mide lo desigual que es el reparto: cuanto más baja, más igualado. <em>Mejora</em> es cuánto baja en porcentaje.</li>
-        <li><strong>POBOX</strong> (si está activo): días laborables sin envío, cuántos se cubren moviendo una muestra, cuántos creando una nueva y cuántos quedan sin cubrir.</li>
-        <li><strong>Muestras por compensar:</strong> las que se apartarían, las que cambian de nodo de destino dentro de la misma ciudad, las que vuelven al plan y las que siguen esperando.</li>
+        <li><strong>Resumen:</strong> cuántos ítems de prueba cambian y cuánto se iguala la carga. La desviación estándar mide lo desigual que es el reparto: cuanto más baja, más igualado. <em>Mejora</em> es cuánto baja en porcentaje.</li>
+        <li><strong>POBOX</strong> (si está activo): días laborables sin ítem de prueba, cuántos se cubren moviendo un ítem de prueba, cuántos creando uno nuevo y cuántos quedan sin cubrir.</li>
+        <li><strong>Ítems de prueba por compensar:</strong> las que se apartarían, las que cambian de nodo de destino dentro de la misma ciudad, las que vuelven al plan y las que siguen esperando.</li>
         <li><strong>Fence:</strong> recuerda hasta qué fecha no se toca nada.</li>
-        <li><strong>Vista matricial / Movimientos:</strong> la carga de cada nodo y semana antes y después, o la lista de cambios («de NAK-01, día 2, a NAK-02, día 5: 1 envío»).</li>
+        <li><strong>Vista matricial / Movimientos:</strong> la carga de cada nodo y semana antes y después, o la lista de cambios («de NAK-01, día 2, a NAK-02, día 5: 1 ítem de prueba»).</li>
       </ol>
-      <div class="callout warn">Si la vista previa avisa de que se <strong>quitarán muestras del plan</strong>, aparece un aviso ámbar antes del botón Aplicar. Léalo: esas muestras pasan a <a href="#deferred">Muestras por compensar</a>.</div>
+      <div class="callout warn">Si la vista previa avisa de que se <strong>quitarán ítems de prueba del plan</strong>, aparece un aviso ámbar antes del botón Aplicar. Léalo: esos ítems de prueba pasan a <a href="#deferred">Ítems de prueba por compensar</a>.</div>
     </section>
 
     <section id="logic">
       <h2>El cálculo en cinco pasos</h2>
-      <p>Cuando pulsa Auto-Balance, ONEMS hace lo siguiente para la ciudad, siempre sobre las muestras <strong>pendientes</strong> del periodo y a partir del <strong>primer día permitido</strong>: el más tardío entre la fecha de inicio, hoy y el día siguiente al fence.</p>
+      <p>Cuando pulsa Auto-Balance, ONEMS hace lo siguiente para la ciudad, siempre sobre los ítems de prueba <strong>pendientes</strong> del periodo y a partir del <strong>primer día permitido</strong>: el más tardío entre la fecha de inicio, hoy y el día siguiente al fence.</p>
       <div class="flow">
-        <div class="node"><span class="tag">Paso 1</span><b>Arreglar lo imposible</b>Destinos sin panelista y muestras sin ningún día posible.</div>
+        <div class="node"><span class="tag">Paso 1</span><b>Arreglar lo imposible</b>Destinos sin panelista y ítems de prueba sin ningún día posible.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">Paso 2</span><b>Repartir por igual</b>Entre semanas, días y nodos, sin cambiar el total del mes.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">Paso 3</span><b>Reintroducir</b>Las muestras por compensar vuelven si hay hueco.</div>
+        <div class="node"><span class="tag">Paso 3</span><b>Reintroducir</b>Los ítems de prueba por compensar vuelven si hay hueco.</div>
         <div class="arrow">&rarr;</div>
-        <div class="node"><span class="tag">Paso 4</span><b>POBOX</b>Al menos un envío cada día laborable.</div>
+        <div class="node"><span class="tag">Paso 4</span><b>POBOX</b>Al menos un ítem de prueba cada día laborable.</div>
         <div class="arrow">&rarr;</div>
         <div class="node"><span class="tag">Paso 5</span><b>Vista previa o guardar</b>Todo o nada.</div>
       </div>
-      <p>Las muestras dentro del fence, las enviadas y las recibidas no entran en el cálculo.</p>
+      <p>Los ítems de prueba dentro del fence, los depositados y los recibidos no entran en el cálculo.</p>
     </section>
 
     <section id="logic-fix">
       <h2>1 · Arreglar lo imposible</h2>
-      <p>Antes de repartir, ONEMS mira las muestras que no podrían salir tal como están:</p>
+      <p>Antes de repartir, ONEMS mira los ítems de prueba que no podrían salir tal como están:</p>
       <ol class="steps">
         <li><strong>El nodo de destino no tiene panelista activo.</strong> Se busca otro nodo válido de la <strong>misma ciudad de destino</strong>: el que menos recibe esa semana y, si puede ser, uno que esté disponible ese día. La ruta ciudad → ciudad no cambia. En la vista previa cuenta como <em>Destino reasignado</em>.</li>
-        <li><strong>La ciudad de origen no tiene ningún nodo válido</strong>, o la de destino tampoco tiene ninguno: la muestra pasa a <a href="#deferred">Muestras por compensar</a>.</li>
-        <li><strong>No hay ningún día válido</strong> para la muestra en todo lo que queda de su plan (no solo en el periodo de la pantalla): pasa a Muestras por compensar. Si hay algún día fuera del periodo, se deja donde está y se avisa, para que balancee con un periodo más largo.</li>
+        <li><strong>La ciudad de origen no tiene ningún nodo válido</strong>, o la de destino tampoco tiene ninguno: el ítem de prueba pasa a <a href="#deferred">Ítems de prueba por compensar</a>.</li>
+        <li><strong>No hay ningún día válido</strong> para el ítem de prueba en todo lo que queda de su plan (no solo en el periodo de la pantalla): pasa a Ítems de prueba por compensar. Si hay algún día fuera del periodo, se deja donde está y se avisa, para que equilibre con un periodo más largo.</li>
       </ol>
-      <div class="callout info">Una muestra que tiene algo enlazado (material retenido, una incidencia o una lectura del tag) <strong>nunca se quita del plan</strong>. Se deja donde está y la vista previa avisa con «Muestras por compensar que no se pueden mover porque están congeladas».</div>
+      <div class="callout info">Un ítem de prueba que tiene algo enlazado (material retenido, una incidencia o una lectura del tag) <strong>nunca se quita del plan</strong>. Se deja donde está y la vista previa avisa con «Ítems de prueba por compensar que no se pueden mover porque están congelados».</div>
     </section>
 
     <section id="logic-equity">
       <h2>2 · Reparto equitativo</h2>
-      <p>Es el corazón del balanceo. La idea: <strong>cada mes conserva su número de muestras</strong> (así se respeta la estacionalidad del plan) y ese número se reparte por igual entre los huecos válidos del mes.</p>
+      <p>Es el corazón del equilibrado. La idea: <strong>cada mes conserva su número de ítems de prueba</strong> (así se respeta la estacionalidad del plan) y ese número se reparte por igual entre los huecos válidos del mes.</p>
       <ol class="steps">
         <li><strong>Mes → semanas.</strong> El total del mes se reparte entre sus semanas según cuántos días laborables tiene cada una dentro del periodo. Una semana de 5 días recibe más que una de 2.</li>
-        <li><strong>Semana → nodo y día.</strong> Con política Diaria, cada semana se reparte por igual entre las casillas (nodo válido × día válido). Con política Semanal, entre los nodos válidos, y el envío va al primer día laborable de la semana.</li>
-        <li><strong>Lo que no se divide exacto.</strong> Si sobran una o dos muestras, van una a una a nodos distintos y en días distintos. Además el turno rota: la próxima vez que balancee no le tocarán al mismo nodo.</li>
-        <li><strong>Mover lo menos posible.</strong> Cada casilla conserva sus muestras hasta su objetivo (las de fecha más temprana). Solo el excedente se mueve, a casillas del mismo mes que tienen menos de lo que les toca, emparejando por fecha para que cada muestra se desplace el menor número de días.</li>
-        <li><strong>Comprobar cada destino.</strong> Una muestra no va a un día en que el panelista de destino no está, ni a un nodo que es a la vez su origen y su destino. Si pasa, se intercambia con otra muestra o va al hueco compatible más cercano.</li>
+        <li><strong>Semana → nodo y día.</strong> Con política Diaria, cada semana se reparte por igual entre las casillas (nodo válido × día válido). Con política Semanal, entre los nodos válidos, y el ítem de prueba va al primer día laborable de la semana.</li>
+        <li><strong>Lo que no se divide exacto.</strong> Si sobran uno o dos ítems de prueba, van uno a uno a nodos distintos y en días distintos. Además el turno rota: la próxima vez que equilibre no le tocarán al mismo nodo.</li>
+        <li><strong>Mover lo menos posible.</strong> Cada casilla conserva sus ítems de prueba hasta su objetivo (los de fecha más temprana). Solo el excedente se mueve, a casillas del mismo mes que tienen menos de lo que les toca, emparejando por fecha para que cada ítem de prueba se desplace el menor número de días.</li>
+        <li><strong>Comprobar cada destino.</strong> Un ítem de prueba no va a un día en que el panelista de destino no está, ni a un nodo que es a la vez su origen y su destino. Si pasa, se intercambia con otro ítem de prueba o va al hueco compatible más cercano.</li>
       </ol>
       <h3>Ejemplo</h3>
-      <p>Nakuru tiene 15 muestras pendientes en una semana de 5 días laborables. NAK-03 no tiene panelista y Peter (NAK-02) no está el martes y el miércoles.</p>
+      <p>Nakuru tiene 15 ítems de prueba pendientes en una semana de 5 días laborables. NAK-03 no tiene panelista y Peter (NAK-02) no está el martes y el miércoles.</p>
       <div class="two">
         <div>
           <div class="app" role="img" aria-label="Antes del balanceo"><div class="app-bar"><i></i><i></i><i></i><span>Antes</span></div>
@@ -525,31 +525,31 @@
             </tbody></table></div></div>
         </div>
       </div>
-      <p class="cap">Hay 8 casillas válidas (5 días de NAK-01 y 3 de NAK-02) para 15 muestras: 1 por casilla y sobran 7, que se reparten de una en una. Quedan siete casillas con 2 y una con 1. NAK-03 se queda vacío porque no tiene panelista, y Peter no recibe nada en sus días de ausencia. La semana sigue teniendo 15 muestras.</p>
+      <p class="cap">Hay 8 casillas válidas (5 días de NAK-01 y 3 de NAK-02) para 15 ítems de prueba: 1 por casilla y sobran 7, que se reparten de uno en uno. Quedan siete casillas con 2 y una con 1. NAK-03 se queda vacío porque no tiene panelista, y Peter no recibe nada en sus días de ausencia. La semana sigue teniendo 15 ítems de prueba.</p>
     </section>
 
     <section id="logic-compensate">
       <h2>3 · Reintroducir compensaciones</h2>
-      <p>Después del reparto, ONEMS intenta devolver al plan las <a href="#deferred">Muestras por compensar</a> de la ciudad:</p>
+      <p>Después del reparto, ONEMS intenta devolver al plan las <a href="#deferred">Ítems de prueba por compensar</a> de la ciudad:</p>
       <ol class="steps">
-        <li><strong>Primero sustituyen a muestras POBOX.</strong> Si en un nodo y día hay una muestra creada por POBOX, la muestra por compensar ocupa su lugar: mismo nodo de origen, mismo día, pero con su propio destino (su ruta original). Así se cumple el plan sin añadir un envío extra.</li>
-        <li><strong>Si no, se colocan en un hueco libre:</strong> el día con menos envíos del nodo de origen, en un día válido, que puede ser posterior a la fecha de fin de su plan; el plan debe seguir activo.</li>
-        <li><strong>Límites:</strong> como mucho <strong>una</strong> muestra compensada por nodo de origen y día, y una por nodo de destino y día. Nunca se colocan hoy, porque los avisos del día ya pueden haber salido.</li>
+        <li><strong>Primero sustituyen a ítems de prueba POBOX.</strong> Si en un nodo y día hay un ítem de prueba creado por POBOX, el ítem de prueba por compensar ocupa su lugar: mismo nodo de origen, mismo día, pero con su propio destino (su ruta original). Así se cumple el plan sin añadir un ítem de prueba extra.</li>
+        <li><strong>Si no, se colocan en un hueco libre:</strong> el día con menos ítems de prueba del nodo de origen, en un día válido, que puede ser posterior a la fecha de fin de su plan; el plan debe seguir activo.</li>
+        <li><strong>Límites:</strong> como mucho <strong>un</strong> ítem de prueba compensado por nodo de origen y día, y uno por nodo de destino y día. Nunca se colocan hoy, porque los avisos del día ya pueden haber salido.</li>
         <li><strong>Las que no caben</strong> siguen esperando, con su motivo.</li>
       </ol>
-      <div class="callout info">Una muestra reintroducida que ya está en un hueco válido se queda <strong>fija</strong>: los siguientes balanceos no la mueven.</div>
+      <div class="callout info">Un ítem de prueba reintroducido que ya está en un hueco válido se queda <strong>fijo</strong>: los siguientes equilibrados no lo mueven.</div>
     </section>
 
     <section id="logic-pobox">
       <h2>4 · POBOX</h2>
-      <p>Solo si POBOX está activo para la ciudad. Para cada día laborable sin ningún envío desde la ciudad, ONEMS prueba, en este orden:</p>
+      <p>Solo si POBOX está activo para la ciudad. Para cada día laborable sin ningún ítem de prueba desde la ciudad, ONEMS prueba, en este orden:</p>
       <ol class="steps">
-        <li><strong>¿Ya lo cubre una muestra reintroducida?</strong> Entonces no hace falta nada más.</li>
-        <li><strong>Mover:</strong> trae una muestra pendiente del día más cercano que tenga 2 o más envíos. Busca primero en la misma semana y después en las semanas de al lado.</li>
-        <li><strong>Crear:</strong> si no hay nada que mover, crea una muestra nueva (Extra POBOX).
+        <li><strong>¿Ya lo cubre un ítem de prueba reintroducido?</strong> Entonces no hace falta nada más.</li>
+        <li><strong>Mover:</strong> trae un ítem de prueba pendiente del día más cercano que tenga 2 o más ítems de prueba. Busca primero en la misma semana y después en las semanas de al lado.</li>
+        <li><strong>Crear:</strong> si no hay nada que mover, crea un ítem de prueba nuevo (Extra POBOX).
           <ul>
             <li><strong>Producto:</strong> si hay reparto por producto, el que está más por debajo de su porcentaje; si no, el plan menos avanzado ese día.</li>
-            <li><strong>Origen:</strong> el nodo de la ciudad con menos envíos esa semana.</li>
+            <li><strong>Origen:</strong> el nodo de la ciudad con menos ítems de prueba esa semana.</li>
             <li><strong>Destino:</strong> un nodo válido de otra ciudad, prefiriendo las ciudades que ya son destino en ese plan y el nodo que menos recibe.</li>
           </ul>
         </li>
@@ -560,25 +560,25 @@
     <section id="logic-rules">
       <h2>Reglas que nunca se rompen</h2>
       <ul>
-        <li>Solo se mueven muestras <strong>pendientes</strong>. Las enviadas y recibidas no se tocan.</li>
+        <li>Solo se mueven ítems de prueba <strong>pendientes</strong>. Los depositados y recibidos no se tocan.</li>
         <li>Nada cambia <strong>desde hoy hasta la fecha del fence</strong>.</li>
         <li>Nunca se programa en el pasado, en días no laborables ni en días de ausencia del panelista de origen o de destino.</li>
-        <li>La <strong>ciudad de origen</strong> y la <strong>ciudad de destino</strong> de cada muestra no cambian. Como mucho cambia el nodo dentro de la misma ciudad.</li>
-        <li>El <strong>total de cada mes</strong> se conserva. Solo POBOX puede añadir muestras, y solo la falta de sitio puede apartarlas.</li>
-        <li>Al aplicar, se guarda <strong>todo o nada</strong>: si algo no cuadra, no se cambia ninguna muestra de esa ciudad.</li>
+        <li>La <strong>ciudad de origen</strong> y la <strong>ciudad de destino</strong> de cada ítem de prueba no cambian. Como mucho cambia el nodo dentro de la misma ciudad.</li>
+        <li>El <strong>total de cada mes</strong> se conserva. Solo POBOX puede añadir ítems de prueba, y solo la falta de sitio puede apartarlos.</li>
+        <li>Al aplicar, se guarda <strong>todo o nada</strong>: si algo no cuadra, no se cambia ningún ítem de prueba de esa ciudad.</li>
         <li>Si dos personas aplican a la vez sobre la misma ciudad, la segunda calcula sobre el resultado de la primera.</li>
       </ul>
     </section>
 
     <section id="faq">
       <h2>Preguntas</h2>
-      <details><summary>He balanceado y casi nada ha cambiado. ¿Es normal?</summary><div>Sí. El balanceo mueve lo mínimo. Si la ciudad ya está repartida, la vista previa dice «No hace falta balancear: ¡la ciudad ya está bien equilibrada!». Revise también el fence: lo que cae antes de esa fecha no se mueve.</div></details>
-      <details><summary>¿Por qué no se colocan las muestras por compensar?</summary><div>Mire el <strong>Motivo de espera</strong>. Lo más habitual es que la ciudad de origen o la de destino no tenga ningún panelista activo. Se colocarán solas en cuanto lo tenga y vuelva a balancear.</div></details>
-      <details><summary>¿Por qué no bajan las muestras Extra POBOX después de balancear?</summary><div>Las muestras por compensar solo sustituyen a una POBOX cuando la ruta de la compensación tiene panelista en origen y en destino ese día. Si la ciudad de destino no tiene panelista, la POBOX se queda.</div></details>
-      <details><summary>¿Puede una muestra cambiar de ciudad?</summary><div>No. Cambiar de ciudad cambiaría la ruta medida. Solo puede cambiar de nodo dentro de la misma ciudad.</div></details>
-      <details><summary>¿Qué pasa con las muestras de esta semana?</summary><div>Con el fence por defecto (domingo de esta semana), no se tocan. Si quiere que el balanceo también las ordene, ponga como fence una fecha anterior o bórrelo.</div></details>
-      <details><summary>¿Qué diferencia hay entre Diaria y Semanal?</summary><div>Con Diaria el reparto se hace día a día. Con Semanal solo importa la semana y todas las muestras de la semana se ponen en su primer día laborable. Con POBOX siempre es Diaria.</div></details>
-      <details><summary>¿Puedo deshacer un balanceo?</summary><div>No hay botón de deshacer. Por eso hay vista previa: revísela antes de aplicar. Si algo no le convence, pulse Cancelar.</div></details>
+      <details><summary>He equilibrado y casi nada ha cambiado. ¿Es normal?</summary><div>Sí. El equilibrado mueve lo mínimo. Si la ciudad ya está repartida, la vista previa dice «No hace falta equilibrar: ¡la ciudad ya está bien equilibrada!». Revise también el fence: lo que cae antes de esa fecha no se mueve.</div></details>
+      <details><summary>¿Por qué no se colocan los ítems de prueba por compensar?</summary><div>Mire el <strong>Motivo de espera</strong>. Lo más habitual es que la ciudad de origen o la de destino no tenga ningún panelista activo. Se colocarán solos en cuanto lo tenga y vuelva a equilibrar.</div></details>
+      <details><summary>¿Por qué no bajan los ítems de prueba Extra POBOX después de equilibrar?</summary><div>Los ítems de prueba por compensar solo sustituyen a un ítem de prueba POBOX cuando la ruta de la compensación tiene panelista en origen y en destino ese día. Si la ciudad de destino no tiene panelista, el ítem de prueba POBOX se queda.</div></details>
+      <details><summary>¿Puede un ítem de prueba cambiar de ciudad?</summary><div>No. Cambiar de ciudad cambiaría la ruta medida. Solo puede cambiar de nodo dentro de la misma ciudad.</div></details>
+      <details><summary>¿Qué pasa con los ítems de prueba de esta semana?</summary><div>Con el fence por defecto (domingo de esta semana), no se tocan. Si quiere que el equilibrado también los ordene, ponga como fence una fecha anterior o bórrelo.</div></details>
+      <details><summary>¿Qué diferencia hay entre Diaria y Semanal?</summary><div>Con Diaria el reparto se hace día a día. Con Semanal solo importa la semana y todos los ítems de prueba de la semana se ponen en su primer día laborable. Con POBOX siempre es Diaria.</div></details>
+      <details><summary>¿Puedo deshacer un equilibrado?</summary><div>No hay botón de deshacer. Por eso hay vista previa: revísela antes de aplicar. Si algo no le convence, pulse Cancelar.</div></details>
       <details><summary>¿Quién ve esta pantalla?</summary><div>Los usuarios admin y superadmin. Cada cuenta ve solo sus ciudades y sus planes.</div></details>
     </section>
   </div>

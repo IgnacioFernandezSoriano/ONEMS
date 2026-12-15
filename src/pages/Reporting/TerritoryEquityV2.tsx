@@ -21,7 +21,6 @@ import type { CityEquityData, RegionEquityData, TerritoryEquityFilters as Filter
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAccount } from '@/contexts/AccountContext';
 import { useTimeUnit } from '@/hooks/useTimeUnit';
-import { TimeUnitToggle } from '@/components/common/TimeUnitToggle';
 import { startOfDayInTz, endOfDayInTz } from '@/lib/dateUtils';
 import { formatInTz, toUnit, unitSuffix } from '@/lib/accountTime';
 import type { TimeUnit } from '@/lib/accountTime';
@@ -229,11 +228,11 @@ export default function TerritoryEquity() {
       const headers = [
         'ID',
         'Tag',
-        'Sent At',
+        'Posted At',
         'Received At',
         'Origin City',
         'Destination City',
-        'Carrier',
+        'Operator',
         'Product',
         'Business Transit Days',
         `Business time (${unitSuffix(displayUnit)})`,
@@ -281,23 +280,23 @@ export default function TerritoryEquity() {
       'Region',
       'Classification',
       'Population',
-      'Shipments',
+      'Test Items',
       'Compliant',
       'Standard %',
       'Actual %',
       'Deviation',
-      `J+K Std (${unitSuffix(displayUnit)})`,
-      `J+K Actual (${unitSuffix(displayUnit)})`,
+      `D+n Std (${unitSuffix(displayUnit)})`,
+      `Achieved D+n (${unitSuffix(displayUnit)})`,
       'Status',
-      'Carrier',
+      'Operator',
       'Product',
-      'CP Shipments',
+      'CP Test Items',
       'CP Compliant',
       'CP Standard %',
       'CP Actual %',
       'CP Deviation',
-      `CP J+K Std (${unitSuffix(displayUnit)})`,
-      `CP J+K Actual (${unitSuffix(displayUnit)})`,
+      `CP D+n Std (${unitSuffix(displayUnit)})`,
+      `CP Achieved D+n (${unitSuffix(displayUnit)})`,
     ];
 
     const rows: string[][] = [];
@@ -461,19 +460,19 @@ export default function TerritoryEquity() {
       'Standard %',
       'Actual %',
       'Deviation',
-      `J+K Std (${unitSuffix(displayUnit)})`,
-      `J+K Actual (${unitSuffix(displayUnit)})`,
+      `D+n Std (${unitSuffix(displayUnit)})`,
+      `Achieved D+n (${unitSuffix(displayUnit)})`,
       'Status',
       'Underserved Cities',
-      'Carrier',
+      'Operator',
       'Product',
-      'CP Shipments',
+      'CP Test Items',
       'CP Compliant',
       'CP Standard %',
       'CP Actual %',
       'CP Deviation',
-      `CP J+K Std (${unitSuffix(displayUnit)})`,
-      `CP J+K Actual (${unitSuffix(displayUnit)})`,
+      `CP D+n Std (${unitSuffix(displayUnit)})`,
+      `CP Achieved D+n (${unitSuffix(displayUnit)})`,
     ];
 
     const rows: string[][] = [];
@@ -645,7 +644,6 @@ export default function TerritoryEquity() {
                 ? t('hc.territory_equity_v2.title_inbound', { city: scenarioInfo.destinationCityName })
                 : t('reporting.territory_equity_report')}
             </h1>
-            <TimeUnitToggle />
           </div>
           <p className="text-gray-600 mt-1">
             {scenarioInfo.isRouteView

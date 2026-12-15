@@ -264,8 +264,8 @@
     <section id="overview">
       <h2>Visión general</h2>
       <div class="grid">
-        <div class="card"><h4>Los panelistas usan Telegram</h4><p>Chatean con el bot ONE en su propio idioma (inglés, español, francés o árabe) para confirmar envíos, reportar un problema o declarar días no disponibles.</p></div>
-        <div class="card"><h4>ONEMS resuelve lo que puede</h4><p>Muchos reportes se cierran automáticamente. Los días no disponibles se replanifican moviendo las muestras a una fecha posterior o a otro nodo de la misma ciudad.</p></div>
+        <div class="card"><h4>Los panelistas usan Telegram</h4><p>Chatean con el bot ONE en su propio idioma (inglés, español, francés o árabe) para confirmar depósitos, reportar un problema o declarar días no disponibles.</p></div>
+        <div class="card"><h4>ONEMS resuelve lo que puede</h4><p>Muchos reportes se cierran automáticamente. Los días no disponibles se replanifican moviendo los ítems de prueba a una fecha posterior o a otro nodo de la misma ciudad.</p></div>
         <div class="card"><h4>Los managers deciden el resto</h4><p>Lo que no se puede resolver automáticamente aparece en <strong>Incidencias</strong> con una propuesta preparada, y cada mensaje queda guardado en la incidencia.</p></div>
       </div>
       <p>Esta página se dirige a dos públicos. Las <a href="#telegram-start">secciones de panelistas y bot</a> describen lo que ve el panelista. Las <a href="#manager-screens">secciones de managers</a> describen lo que ve usted en ONEMS.</p>
@@ -317,9 +317,9 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Botón</th><th>Qué hace</th></tr></thead>
         <tbody>
-          <tr><td>Ver envíos pendientes</td><td>Lista las muestras que el panelista debe enviar, de cinco en cinco, con un botón <em>Ver más</em>.</td></tr>
-          <tr><td>Ver paquetes a recibir</td><td>Lista las muestras que van de camino hacia el panelista.</td></tr>
-          <tr><td>Confirmar un envío</td><td>Se elige un envío pendiente y se confirma con la foto de la etiqueta o con el número de la etiqueta.</td></tr>
+          <tr><td>Ver envíos pendientes</td><td>Lista los ítems de prueba que el panelista debe depositar, de cinco en cinco, con un botón <em>Ver más</em>.</td></tr>
+          <tr><td>Ver paquetes a recibir</td><td>Lista los ítems de prueba que van de camino hacia el panelista.</td></tr>
+          <tr><td>Confirmar un envío</td><td>Se elige un ítem de prueba pendiente y se confirma con la foto de la etiqueta o con el número de la etiqueta.</td></tr>
           <tr><td>Confirmar una recepción</td><td>Confirma que ha llegado un paquete enviando una foto de su etiqueta.</td></tr>
           <tr><td>Reportar incidente</td><td>Describe un problema en un solo mensaje (véase <a href="#telegram-incident">Reportar una incidencia</a>).</td></tr>
           <tr><td>Días no disponibles</td><td>Declara los días en los que el panelista no puede enviar ni recibir (véase <a href="#telegram-unavailable">Días no disponibles</a>).</td></tr>
@@ -332,17 +332,17 @@
       <h2>Enviar y recibir</h2>
       <h3>Confirmar un envío</h3>
       <ol class="steps">
-        <li>El panelista pulsa <span class="btn">Confirmar un envío</span> o <span class="btn">Ver envíos pendientes</span> y elige el envío.</li>
+        <li>El panelista pulsa <span class="btn">Confirmar un envío</span> o <span class="btn">Ver envíos pendientes</span> y elige el ítem de prueba.</li>
         <li>Envía una <strong>foto de la etiqueta</strong> o escribe el <strong>número de la etiqueta</strong>.</li>
-        <li>El bot responde que el envío queda declarado como enviado. Si el formato de la etiqueta no es válido, no se guarda nada y el bot vuelve a preguntar.</li>
+        <li>El bot responde que el ítem de prueba queda declarado como depositado. Si el formato de la etiqueta no es válido, no se guarda nada y el bot vuelve a preguntar.</li>
       </ol>
       <h3>Confirmar una recepción</h3>
       <ol class="steps">
         <li>El panelista pulsa <span class="btn">Confirmar una recepción</span>.</li>
         <li>Envía una <strong>foto de la etiqueta</strong> del paquete recibido.</li>
-        <li>ONEMS marca esa muestra como recibida. Si la etiqueta es ilegible, el panelista lo reporta como incidencia (<em>Etiqueta / recibo ilegible</em>), elige el paquete de su lista y queda registrado automáticamente.</li>
+        <li>ONEMS marca ese ítem de prueba como recibido. Si la etiqueta es ilegible, el panelista lo reporta como incidencia (<em>Etiqueta / recibo ilegible</em>), elige el paquete de su lista y queda registrado automáticamente.</li>
       </ol>
-      <div class="callout info"><strong>Recordatorio diario.</strong> Todos los días a las 09:00 el bot envía a cada panelista los envíos que debe hacer ese día. Los envíos que no se pueden hacer por falta de material se dejan fuera del recordatorio.</div>
+      <div class="callout info"><strong>Recordatorio diario.</strong> Todos los días a las 09:00 el bot envía a cada panelista los ítems de prueba que debe depositar ese día. Los ítems de prueba que no se pueden depositar por falta de material se dejan fuera del recordatorio.</div>
     </section>
 
     <section id="telegram-incident">
@@ -432,7 +432,7 @@
       </div>
       <ol class="legend">
         <li><strong>Incidencias reportadas</strong>: todo lo que los panelistas reportan por Telegram. La insignia <span class="badge b-red">roja</span> cuenta las incidencias que esperan su atención; la insignia <span class="badge b-blue">azul</span> cuenta las conversaciones con una respuesta que usted aún no ha leído.</li>
-        <li><strong>Disponibilidad de panelistas</strong>: todos los períodos de indisponibilidad, con las muestras afectadas y lo que ONEMS ha hecho con cada una. La insignia roja cuenta las incidencias pendientes de su decisión.</li>
+        <li><strong>Disponibilidad de panelistas</strong>: todos los períodos de indisponibilidad, con los ítems de prueba afectados y lo que ONEMS ha hecho con cada uno. La insignia roja cuenta las incidencias pendientes de su decisión.</li>
         <li><strong>Ayuda: Incidencias</strong>: esta página.</li>
       </ol>
       <p>Estados en <em>Incidencias reportadas</em>:
@@ -477,10 +477,10 @@
           <div class="m-muted" style="line-height:1.7">Pablo Ruiz &middot; <code>PAN-BAL-01</code><br>&#128222; 600 111 222 &middot; &#9993; pablo@example.com &middot; Telegram: sí &middot; es &middot; Palma<br><span class="badge b-blue">Emisor</span> &nbsp;BAL-01 &rarr; SAC-01 &middot; Correos &middot; Carta estándar &middot; 18/11/2026 &nbsp;<code>TAG-00412</code><span class="pin">1</span></div>
           <div class="m-note">Me han devuelto el paquete, la dirección era incorrecta.<span class="pin">2</span></div>
           <div class="m-box">
-            <div class="m-h3" style="font-size:13px">Reenviar muestra devuelta<span class="pin">3</span></div>
+            <div class="m-h3" style="font-size:13px">Reenviar ítem de prueba devuelto<span class="pin">3</span></div>
             <div style="margin:8px 0">Nodo de destino <span class="m-in">SAC-02 &#9662;</span> &nbsp; Semana <span class="m-in">S48 &middot; 23/11/2026 &#9662;</span></div>
             <div class="m-muted">Cabe: 24/11/2026 (carga 4)</div>
-            <div style="margin-top:8px"><span class="m-pbtn">Confirmar reenvío</span><span class="m-sbtn">Cancelar envío</span></div>
+            <div style="margin-top:8px"><span class="m-pbtn">Confirmar reenvío</span><span class="m-sbtn">Cancelar ítem de prueba</span></div>
           </div>
           <div class="m-box">
             <div class="m-h3" style="font-size:13px">Conversación con el panelista<span class="pin">4</span></div>
@@ -493,13 +493,13 @@
           </div>
           <div class="m-box">
             <div class="m-muted">Nota de resolución<span class="pin">5</span></div>
-            <div class="m-ta">Reenviada a SAC-02 en la semana 48.</div>
+            <div class="m-ta">Reenviado a SAC-02 en la semana 48.</div>
             <span class="m-pbtn">Resolver</span><span class="m-sbtn">Descartar</span>
           </div>
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Cabecera.</strong> Nombre y código del panelista, datos de contacto (teléfono, correo electrónico, si Telegram está vinculado, idioma, ciudad) y el envío afectado: rol (<span class="badge b-blue">Emisor</span> o <span class="badge b-green">Receptor</span>), ruta, carrier, producto, fecha y tag.</li>
+        <li><strong>Cabecera.</strong> Nombre y código del panelista, datos de contacto (teléfono, correo electrónico, si Telegram está vinculado, idioma, ciudad) y el ítem de prueba afectado: rol (<span class="badge b-blue">Emisor</span> o <span class="badge b-green">Receptor</span>), ruta, operador, producto, fecha y tag.</li>
         <li><strong>Lo que escribió el panelista</strong>, y la foto si envió alguna.</li>
         <li><strong>Bloque de acción.</strong> Cambia según el tipo: reenviar o cancelar para un paquete devuelto, el asistente de suministro para la falta de material, un resumen de solo lectura para los tipos automáticos, o «No hay acción disponible; solo soporte.» para el resto. Cuando la incidencia está cerrada, este bloque es de solo lectura.</li>
         <li><strong>Conversación con el panelista.</strong> Cada mensaje del bot, del panelista y suyo, con su estado (<em>Pendiente de envío</em>, <em>Enviado</em>, <em>Fallido</em>). Escriba y pulse <em>Enviar</em> para escribir al panelista. Véase <a href="#conversation">Conversación y avisos</a>.</li>
@@ -517,10 +517,10 @@
           <tr><td>Falta de material</td><td>«Me he quedado sin sobres ni precintos»</td><td>Calcula lo necesario para el período y propone de dónde obtenerlo.</td><td>Revisar y <em>Confirmar suministro</em>.</td></tr>
           <tr><td>Etiqueta / recibo ilegible <span class="badge b-purple">Auto</span></td><td>«No puedo leer la etiqueta»</td><td>Muestra los paquetes en camino; el panelista elige uno y se registra la recepción.</td><td>Nada, salvo que ningún paquete coincida.</td></tr>
           <tr><td>Paquete dañado <span class="badge b-purple">Auto</span></td><td>«Llegó roto»</td><td>Lo registra y da las gracias.</td><td>Nada. Solo registro.</td></tr>
-          <tr><td>Paquete devuelto</td><td>«Me lo han devuelto»</td><td>Abre la incidencia y le envía un correo.</td><td>Cancelar el envío o reenviarlo a otro nodo.</td></tr>
+          <tr><td>Paquete devuelto</td><td>«Me lo han devuelto»</td><td>Abre la incidencia y le envía un correo.</td><td>Cancelar el ítem de prueba o reenviarlo a otro nodo.</td></tr>
           <tr><td>Cómo enviar</td><td>«No sé cómo enviar esto»</td><td>Abre la incidencia y le envía un correo.</td><td>Contactar con el panelista. Todavía no hay vídeos.</td></tr>
           <tr><td>Solicitud de baja</td><td>«No puedo participar la semana que viene»</td><td>Le dirige a <em>Días no disponibles</em>.</td><td>Véase <a href="#availability">Disponibilidad de panelistas</a>.</td></tr>
-          <tr><td>Problema con la foto de la etiqueta <span class="badge b-purple">Auto</span></td><td>«No puedo fotografiar la etiqueta»</td><td>Pide el número de la etiqueta y registra el envío.</td><td>Nada. No se crea ninguna incidencia.</td></tr>
+          <tr><td>Problema con la foto de la etiqueta <span class="badge b-purple">Auto</span></td><td>«No puedo fotografiar la etiqueta»</td><td>Pide el número de la etiqueta y registra el ítem de prueba.</td><td>Nada. No se crea ninguna incidencia.</td></tr>
           <tr><td>Cambio de datos de contacto <span class="badge b-purple">Auto</span></td><td>«Mi nuevo teléfono es el 600 123 456»</td><td>Valida, pide confirmación y actualiza la ficha.</td><td>Nada. Se conservan el antes y el después.</td></tr>
           <tr><td>Otro</td><td>Cualquier otra cosa</td><td>Abre la incidencia y le envía un correo.</td><td>Responder y <em>Resolver</em>.</td></tr>
         </tbody>
@@ -533,12 +533,12 @@
       <p>Qué muestra el bloque de acción para cada tipo y qué hacer. Los nombres y las cifras son ilustrativos.</p>
 
       <h3>Paquete devuelto &mdash; usted decide</h3>
-      <p>Un paquete devuelto vuelve al <strong>emisor</strong>, que conserva la etiqueta. El bloque de acción es <strong>Reenviar muestra devuelta</strong> (visible en el detalle de más arriba).</p>
+      <p>Un paquete devuelto vuelve al <strong>emisor</strong>, que conserva la etiqueta. El bloque de acción es <strong>Reenviar ítem de prueba devuelto</strong> (visible en el detalle de más arriba).</p>
       <ol class="steps">
         <li>Elija un <strong>Nodo de destino</strong>. Solo se ofrecen nodos de la <strong>misma ciudad</strong> que el destino actual; si no hay ninguno, la pantalla indica <em>No hay otro nodo en esta ciudad</em>.</li>
         <li>Elija una <strong>Semana</strong>, a partir de la actual. ONEMS comprueba el día y la carga y muestra <em>Cabe: fecha (carga n)</em>, o el motivo por el que no se puede mover allí.</li>
-        <li>Pulse <strong>Confirmar reenvío</strong>. La muestra conserva su tag y vuelve al plan como pendiente. Los panelistas afectados reciben el aviso por Telegram.</li>
-        <li>O pulse <strong>Cancelar envío</strong> si la muestra ya no hace falta. Esto no se puede deshacer desde esta pantalla.</li>
+        <li>Pulse <strong>Confirmar reenvío</strong>. El ítem de prueba conserva su tag y vuelve al plan como pendiente. Los panelistas afectados reciben el aviso por Telegram.</li>
+        <li>O pulse <strong>Cancelar ítem de prueba</strong> si el ítem de prueba ya no hace falta. Esto no se puede deshacer desde esta pantalla.</li>
         <li>Escriba al panelista si es útil, añada una nota de resolución y pulse <strong>Resolver</strong>.</li>
       </ol>
 
@@ -558,7 +558,7 @@
       </div>
       <ul>
         <li><strong>Cambio de datos de contacto:</strong> una tabla de antes / después con los campos que cambió el panelista.</li>
-        <li><strong>Etiqueta / recibo ilegible:</strong> el envío que eligió el panelista, o <em>No había envíos en camino</em> (el único caso que queda abierto para usted).</li>
+        <li><strong>Etiqueta / recibo ilegible:</strong> el ítem de prueba que eligió el panelista, o <em>No había ítems de prueba en camino</em> (el único caso que queda abierto para usted).</li>
         <li><strong>Paquete dañado</strong> y <strong>Problema con la foto de la etiqueta</strong> no requieren nada de usted.</li>
       </ul>
 
@@ -594,7 +594,7 @@
               </tbody>
             </table>
             <div style="margin:8px 0">Fecha prevista de llegada <span class="m-in">03/11/2026</span> &nbsp; <span class="m-muted">7 días laborables sin stock</span></div>
-            <div class="m-muted">Muestras afectadas: NY-03 &rarr; BOS-01 (26/10), NY-03 &rarr; CHI-02 (28/10), NY-03 &rarr; LA-02 (30/10)</div>
+            <div class="m-muted">Ítems de prueba afectados: NY-03 &rarr; BOS-01 (26/10), NY-03 &rarr; CHI-02 (28/10), NY-03 &rarr; LA-02 (30/10)</div>
             <div style="margin-top:8px"><span class="m-pbtn">Confirmar suministro</span></div>
           </div>
           <div class="m-box">
@@ -616,9 +616,9 @@
         </div>
       </div>
       <ol class="legend">
-        <li><strong>Stock.</strong> Lo que ONEMS cree que tiene el panelista. Puede corregir una cantidad, o pulsar <em>Poner stock a cero</em> cuando el panelista dice que no tiene nada. <span class="badge b-red">Bloqueante</span> marca el material sin el cual no se puede hacer ningún envío.</li>
-        <li><strong>Necesidad y suministro.</strong> La necesidad del período (hasta fin de mes, o el número de días que usted escriba). Para cada material, ONEMS propone de dónde sale, en este orden: <strong>Vecinos</strong> de la misma ciudad con excedente, después el almacén <strong>Central</strong>, después <strong>Compra</strong>. Use <em>Cambiar origen</em> para forzar <em>Solo vecinos</em>, <em>Solo central</em> o <em>Comprar todo</em>. Debajo, la <em>Fecha prevista de llegada</em> (editable), los días laborables sin stock y las muestras afectadas. <strong>Confirmar suministro</strong> crea los envíos; solo se puede hacer una vez.</li>
-        <li><strong>Replanificar.</strong> Si el panelista va a estar sin material bloqueante durante algunos días, <em>Crear baja por materiales y replanificar</em> declara un período de indisponibilidad desde hoy hasta la llegada prevista; el <a href="#availability">motor de disponibilidad</a> mueve las muestras afectadas. Después, el botón pasa a ser <em>Ir a la incidencia de baja</em>. Cuando todo el material procede de vecinos o del almacén central dentro del período, la pantalla indica que no hace falta baja.</li>
+        <li><strong>Stock.</strong> Lo que ONEMS cree que tiene el panelista. Puede corregir una cantidad, o pulsar <em>Poner stock a cero</em> cuando el panelista dice que no tiene nada. <span class="badge b-red">Bloqueante</span> marca el material sin el cual no se puede depositar ningún ítem de prueba.</li>
+        <li><strong>Necesidad y suministro.</strong> La necesidad del período (hasta fin de mes, o el número de días que usted escriba). Para cada material, ONEMS propone de dónde sale, en este orden: <strong>Vecinos</strong> de la misma ciudad con excedente, después el almacén <strong>Central</strong>, después <strong>Compra</strong>. Use <em>Cambiar origen</em> para forzar <em>Solo vecinos</em>, <em>Solo central</em> o <em>Comprar todo</em>. Debajo, la <em>Fecha prevista de llegada</em> (editable), los días laborables sin stock y los ítems de prueba afectados. <strong>Confirmar suministro</strong> crea los envíos; solo se puede hacer una vez.</li>
+        <li><strong>Replanificar.</strong> Si el panelista va a estar sin material bloqueante durante algunos días, <em>Crear baja por materiales y replanificar</em> declara un período de indisponibilidad desde hoy hasta la llegada prevista; el <a href="#availability">motor de disponibilidad</a> mueve los ítems de prueba afectados. Después, el botón pasa a ser <em>Ir a la incidencia de baja</em>. Cuando todo el material procede de vecinos o del almacén central dentro del período, la pantalla indica que no hace falta baja.</li>
         <li><strong>Hoja de envíos de material.</strong> Una línea por origen, destino y material, con <em>Pendiente</em>, <em>Enviado</em>, <em>Parcialmente recibido</em>, <em>Recibido</em> o <em>Cancelado</em>. Los envíos desde central los marca como enviados usted (<em>Marcar enviado</em>, que actualiza el stock); los vecinos confirman los suyos por Telegram. <em>Imprimir / PDF</em> y <em>Descargar Excel (CSV)</em> le dan la hoja para el almacén. Aparece una lista <em>A comprar</em> cuando hay que adquirir algo.</li>
       </ol>
 
@@ -626,7 +626,7 @@
       <ol class="steps">
         <li>El donante recibe los materiales, las cantidades y <strong>solo el nombre y la dirección</strong> del receptor, con un botón <em>Ya lo he enviado</em>.</li>
         <li>Cuando llega la fecha, se pregunta al receptor si el material ha llegado y en qué cantidad: <em>Todo</em> u <em>Otra cantidad</em>. Si solo ha llegado una parte, ONEMS la registra y vuelve a preguntar más tarde por el resto.</li>
-        <li>Los envíos que necesitan el material que falta se dejan fuera del recordatorio diario del receptor. Cuando el material llega, el bot se lo comunica: <em>Ya puedes enviar estos&hellip;</em></li>
+        <li>Los ítems de prueba que necesitan el material que falta se dejan fuera del recordatorio diario del receptor. Cuando el material llega, el bot se lo comunica: <em>Ya puedes enviar estos&hellip;</em></li>
         <li><strong>La incidencia se cierra sola</strong> cuando se ha recibido todo. La baja, si la hay, no se cancela: termina en su propia fecha.</li>
       </ol>
       <div class="callout warn"><strong>¿Sin respuesta de un donante o de un receptor?</strong> Tras dos preguntas sin respuesta a un donante, o tres a un receptor, usted recibe un correo electrónico. Si un receptor no tiene Telegram, ONEMS omite la pregunta y le envía un correo una sola vez.</div>
@@ -634,7 +634,7 @@
 
     <section id="availability">
       <h2>Disponibilidad de panelistas</h2>
-      <p>Un <strong>período de indisponibilidad</strong> es un tiempo en el que un panelista no puede enviar ni recibir muestras (vacaciones, enfermedad, falta de material&hellip;). <strong>Cada período se convierte en una incidencia</strong>, y ONEMS intenta arreglar las muestras afectadas sin necesidad de usted.</p>
+      <p>Un <strong>período de indisponibilidad</strong> es un tiempo en el que un panelista no puede depositar ni recibir ítems de prueba (vacaciones, enfermedad, falta de material&hellip;). <strong>Cada período se convierte en una incidencia</strong>, y ONEMS intenta arreglar los ítems de prueba afectados sin necesidad de usted.</p>
 
       <h3>Cómo se declara un período</h3>
       <ul>
@@ -644,26 +644,26 @@
       </ul>
       <p>En todos los casos el panelista ve <em>Recibido. Gracias por avisarnos</em>.</p>
 
-      <h3>Qué hace ONEMS con cada muestra afectada</h3>
-      <p>Para cada muestra programada durante el período en la que el panelista envía o recibe, ONEMS prueba lo siguiente por orden:</p>
+      <h3>Qué hace ONEMS con cada ítem de prueba afectado</h3>
+      <p>Para cada ítem de prueba programado durante el período en el que el panelista deposita o recibe, ONEMS prueba lo siguiente por orden:</p>
       <ol class="steps">
-        <li><strong>Mover a una fecha posterior.</strong> El primer día laborable (de lunes a viernes) tras el fin del período, <strong>dentro del mismo mes</strong>, cuando el nodo está disponible. Las muestras se reparten entre los días.</li>
+        <li><strong>Mover a una fecha posterior.</strong> El primer día laborable (de lunes a viernes) tras el fin del período, <strong>dentro del mismo mes</strong>, cuando el nodo está disponible. Los ítems de prueba se reparten entre los días.</li>
         <li><strong>Mover a otro nodo de la misma ciudad.</strong> El nodo con menor carga que no llegaría a saturarse; primero en la misma semana, luego en otras fechas del mes.</li>
-        <li><strong>Dejarlo en sus manos.</strong> Si ninguna de las dos opciones funciona, la muestra espera su decisión con una propuesta ya calculada.</li>
+        <li><strong>Dejarlo en sus manos.</strong> Si ninguna de las dos opciones funciona, el ítem de prueba espera su decisión con una propuesta ya calculada.</li>
       </ol>
-      <div class="callout ok"><strong>Reglas que nunca se rompen.</strong> Una muestra ya enviada o recibida nunca se toca. Una muestra nunca se mueve a otra ciudad. Un nodo nunca se sobrecarga solo para resolver rápido. Los envíos solo caen en días laborables.</div>
+      <div class="callout ok"><strong>Reglas que nunca se rompen.</strong> Un ítem de prueba ya depositado o recibido nunca se toca. Un ítem de prueba nunca se mueve a otra ciudad. Un nodo nunca se sobrecarga solo para resolver rápido. Los ítems de prueba solo caen en días laborables.</div>
 
       <h3>Estados</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Estado</th><th>Significado</th></tr></thead>
         <tbody>
           <tr><td><span class="badge b-gray">Nueva</span></td><td>Acaba de declararse; ONEMS está calculando.</td></tr>
-          <tr><td><span class="badge b-green">Resuelta automáticamente</span></td><td>Todas las muestras se han movido, o ninguna estaba afectada.</td></tr>
-          <tr><td><span class="badge b-yellow">Pendiente de decisión del gestor</span></td><td>Al menos una muestra requiere su decisión.</td></tr>
-          <tr><td><span class="badge b-blue">Resuelta</span></td><td>Usted ha decidido todas las muestras pendientes.</td></tr>
+          <tr><td><span class="badge b-green">Resuelta automáticamente</span></td><td>Todos los ítems de prueba se han movido, o ninguno estaba afectado.</td></tr>
+          <tr><td><span class="badge b-yellow">Pendiente de decisión del gestor</span></td><td>Al menos un ítem de prueba requiere su decisión.</td></tr>
+          <tr><td><span class="badge b-blue">Resuelta</span></td><td>Usted ha decidido todos los ítems de prueba pendientes.</td></tr>
         </tbody>
       </table></div>
-      <p>Si el plan cambia después de haber declarado el período, ONEMS lo recalcula. Los panelistas afectados por un cambio en la semana en curso reciben por Telegram los detalles del nuevo envío.</p>
+      <p>Si el plan cambia después de haber declarado el período, ONEMS lo recalcula. Los panelistas afectados por un cambio en la semana en curso reciben por Telegram los detalles del nuevo ítem de prueba.</p>
     </section>
 
     <section id="availability-declare">
@@ -673,7 +673,7 @@
         <div class="app-bar"><i></i><i></i><i></i><span>ONEMS &rsaquo; Panelistas &rsaquo; Períodos de indisponibilidad</span></div>
         <div class="app-body">
           <div class="m-h">Períodos de indisponibilidad</div>
-          <p class="m-muted" style="margin-top:-8px">Gestionar los períodos de indisponibilidad de los panelistas para la reasignación automática de muestras</p>
+          <p class="m-muted" style="margin-top:-8px">Gestionar los períodos de indisponibilidad de los panelistas para la reasignación automática de ítems de prueba</p>
           <div style="margin:8px 0 12px"><span class="m-sel">Todos los panelistas</span><span class="m-sel">Todos los períodos</span><span class="m-sel">Todas las razones</span> <span class="m-pbtn">+ Añadir un período de indisponibilidad</span><span class="pin">1</span></div>
           <div class="m-box" style="max-width:460px;background:var(--g50)">
             <div class="m-h3" style="font-size:13px">Añadir un período de indisponibilidad<span class="pin">2</span></div>
@@ -708,7 +708,7 @@
           <div class="m-h">Incidencias de disponibilidad de panelistas</div>
           <div style="margin-bottom:10px">Estado <span class="m-sel">Abiertas</span><span class="pin">1</span></div>
           <div class="m-card"><table>
-            <thead><tr><th>Panelista</th><th>Nodo / ciudad</th><th>Fechas de la baja</th><th>Declarada</th><th class="num">Muestras afectadas</th><th>Envío / recepción</th><th class="num">Pendientes</th><th>Estado</th><th>Revisar</th></tr></thead>
+            <thead><tr><th>Panelista</th><th>Nodo / ciudad</th><th>Fechas de la baja</th><th>Declarada</th><th class="num">Ítems de prueba afectados</th><th>Depósito / recepción</th><th class="num">Pendientes</th><th>Estado</th><th>Revisar</th></tr></thead>
             <tbody>
               <tr><td>Elena Garc&iacute;a<br><span class="m-muted">PAN-NY-01</span></td><td>NY-01 &middot; Nueva York</td><td>10/11/2026 &ndash; 21/11/2026</td><td>22/10/2026</td><td class="num">14</td><td>9 / 5</td><td class="num">2<span class="pin">2</span></td><td><span class="badge b-yellow">Pendiente de decisión del gestor</span></td><td><span class="m-link">Revisar</span><span class="pin">3</span></td></tr>
               <tr><td>Luc&iacute;a Torres<br><span class="m-muted">PAN-NY-03</span></td><td>NY-03 &middot; Nueva York</td><td>22/10/2026 &ndash; 03/11/2026</td><td>22/10/2026</td><td class="num">3</td><td>3 / 0</td><td class="num">0</td><td><span class="badge b-green">Resuelta automáticamente</span></td><td><span class="m-link">Revisar</span></td></tr>
@@ -718,7 +718,7 @@
       </div>
       <ol class="legend">
         <li><strong>Filtro de estado.</strong> <em>Abiertas</em> (por defecto) muestra lo que no ha terminado; <em>Todas</em>, o un estado concreto, muestra el resto.</li>
-        <li><strong>Pendientes</strong> es el número de muestras que esperan su decisión. <em>Envío / recepción</em> reparte las muestras afectadas según el rol del panelista.</li>
+        <li><strong>Pendientes</strong> es el número de ítems de prueba que esperan su decisión. <em>Depósito / recepción</em> reparte los ítems de prueba afectados según el rol del panelista.</li>
         <li><strong>Revisar</strong> abre la incidencia.</li>
       </ol>
 
@@ -740,14 +740,14 @@
               <tr><td style="text-align:left">NY-04 <span class="m-muted">Omar</span></td><td class="ok">2 / 1</td><td class="sat">8 / 3</td><td class="hi">6 / 3</td><td class="ok">2 / 2</td><td>18 / 9</td></tr>
             </tbody>
           </table></div>
-          <div class="m-muted">Env / Rec por nodo y semana &middot; <span class="badge b-green">Normal</span> <span class="badge b-yellow">Alta</span> <span class="badge b-red">Saturada</span> &middot; Pincha una casilla para ver sus muestras; arrastra una muestra o línea pendiente a una casilla para moverla</div>
+          <div class="m-muted">Env / Rec por nodo y semana &middot; <span class="badge b-green">Normal</span> <span class="badge b-yellow">Alta</span> <span class="badge b-red">Saturada</span> &middot; Pincha una casilla para ver sus ítems de prueba; arrastra un ítem de prueba o una línea pendiente a una casilla para moverlo</div>
 
           <div class="m-h3" style="font-size:13px;margin-top:14px">Pendientes de tu decisión<span class="pin">3</span></div>
           <div class="m-card"><table>
-            <thead><tr><th></th><th>Muestra</th><th>Carrier &middot; producto</th><th>Rol</th><th>Fecha original</th><th>Propuesta del sistema</th><th>Acciones</th></tr></thead>
+            <thead><tr><th></th><th>Ítem de prueba</th><th>Operador &middot; producto</th><th>Rol</th><th>Fecha original</th><th>Propuesta del sistema</th><th>Acciones</th></tr></thead>
             <tbody>
-              <tr><td>&#9745;</td><td><code>TAG-00517</code> NY-01 &rarr; BOS-02</td><td>USPS &middot; Priority</td><td>Envío</td><td>12/11/2026</td><td>Mover a la primera semana posterior con capacidad &rarr; NY-02, 24/11/2026</td><td><span class="m-sbtn">Confirmar</span><span class="m-sbtn">Anular muestra</span></td></tr>
-              <tr><td>&#9745;</td><td><code>TAG-00521</code> CHI-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Recepción</td><td>17/11/2026</td><td>Sin hueco en 8 semanas; se sugiere cancelar</td><td><span class="m-sbtn">Confirmar</span><span class="m-sbtn">Anular muestra</span></td></tr>
+              <tr><td>&#9745;</td><td><code>TAG-00517</code> NY-01 &rarr; BOS-02</td><td>USPS &middot; Priority</td><td>Depósito</td><td>12/11/2026</td><td>Mover a la primera semana posterior con capacidad &rarr; NY-02, 24/11/2026</td><td><span class="m-sbtn">Confirmar</span><span class="m-sbtn">Anular ítem de prueba</span></td></tr>
+              <tr><td>&#9745;</td><td><code>TAG-00521</code> CHI-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Recepción</td><td>17/11/2026</td><td>Sin hueco en 8 semanas; se sugiere cancelar</td><td><span class="m-sbtn">Confirmar</span><span class="m-sbtn">Anular ítem de prueba</span></td></tr>
             </tbody>
           </table></div>
           <div style="margin:6px 0"><span class="m-muted">2 seleccionadas</span> &nbsp;<span class="m-pbtn">Aceptar seleccionadas</span><span class="m-sbtn">Cancelar seleccionadas</span><span class="pin">4</span></div>
@@ -761,10 +761,10 @@
 
           <div class="m-h3" style="font-size:13px;margin-top:14px">Resueltas<span class="pin">6</span></div>
           <div class="m-card"><table>
-            <thead><tr><th>Estado</th><th>Muestra</th><th>Carrier &middot; producto</th><th>Rol</th><th>Fecha original</th><th>Qué se hizo</th><th>Por</th><th>Cuándo</th></tr></thead>
+            <thead><tr><th>Estado</th><th>Ítem de prueba</th><th>Operador &middot; producto</th><th>Rol</th><th>Fecha original</th><th>Qué se hizo</th><th>Por</th><th>Cuándo</th></tr></thead>
             <tbody>
-              <tr><td>Resuelta automáticamente</td><td><code>TAG-00502</code> NY-01 &rarr; LA-02</td><td>USPS &middot; Priority</td><td>Envío</td><td>10/11/2026</td><td>Movida a una fecha posterior &rarr; 23/11/2026</td><td>Sistema</td><td>22/10/2026</td></tr>
-              <tr><td>Resuelta automáticamente</td><td><code>TAG-00509</code> NY-01 &rarr; SEA-01</td><td>USPS &middot; Priority</td><td>Envío</td><td>13/11/2026</td><td>Movida a otro nodo &rarr; NY-02</td><td>Sistema</td><td>22/10/2026</td></tr>
+              <tr><td>Resuelta automáticamente</td><td><code>TAG-00502</code> NY-01 &rarr; LA-02</td><td>USPS &middot; Priority</td><td>Depósito</td><td>10/11/2026</td><td>Movida a una fecha posterior &rarr; 23/11/2026</td><td>Sistema</td><td>22/10/2026</td></tr>
+              <tr><td>Resuelta automáticamente</td><td><code>TAG-00509</code> NY-01 &rarr; SEA-01</td><td>USPS &middot; Priority</td><td>Depósito</td><td>13/11/2026</td><td>Movida a otro nodo &rarr; NY-02</td><td>Sistema</td><td>22/10/2026</td></tr>
               <tr><td>Informativa</td><td><code>TAG-00498</code> MIA-01 &rarr; NY-01</td><td>USPS &middot; Priority</td><td>Recepción</td><td>11/11/2026</td><td>Sin cambios (ya en tránsito)</td><td>Sistema</td><td>22/10/2026</td></tr>
             </tbody>
           </table></div>
@@ -778,14 +778,14 @@
       </div>
       <ol class="legend">
         <li><strong>Resumen automático.</strong> Lo que ha hecho el motor: movidas a una fecha posterior, movidas a otro nodo, canceladas, informativas, pendientes.</li>
-        <li><strong>Balance de la ciudad.</strong> Envíos enviados / recibidos por nodo y semana en la ciudad del panelista, coloreados <span class="badge b-green">Normal</span>, <span class="badge b-yellow">Alta</span> o <span class="badge b-red">Saturada</span> según la <em>Carga de referencia</em> y la <em>Desviación %</em> que usted establezca. Las casillas rayadas son semanas en las que el panelista no está disponible. Cambie <em>Semanas visibles</em> para mirar más atrás o más adelante. Pulse una semana para filtrar las líneas de debajo; pulse una casilla para listar sus muestras; <strong>arrastre una línea pendiente a una casilla</strong> para mover la muestra allí (ONEMS comprueba el mejor día y muestra la carga resultante antes de que usted confirme).</li>
-        <li><strong>Pendientes de tu decisión.</strong> Una línea por cada muestra que el motor no pudo resolver, con su rol, fecha original, la <em>Propuesta del sistema</em> y su causa. <strong>Confirmar</strong> aplica la propuesta a esa línea; <strong>Anular muestra</strong> cancela la muestra.</li>
-        <li><strong>Aceptar seleccionadas / Cancelar seleccionadas</strong> hacen lo mismo con varias líneas a la vez. Cancelar una muestra la elimina del plan de asignación y no se puede deshacer desde esta pantalla, por eso ONEMS le pide confirmación.</li>
-        <li><strong>Cambiar resolución.</strong> Para hacer algo distinto de la propuesta, elija una <em>Acción final</em>: <em>Reencaminar a otro nodo</em> (elija el <em>Nodo destino</em>), <em>Cambiar fecha</em> (elija la <em>Nueva fecha</em>) o <em>Cancelar muestra</em>, y después <strong>Aplicar</strong>.</li>
-        <li><strong>Resueltas.</strong> Todas las líneas ya tratadas, por el <em>Sistema</em> o por un <em>Gestor</em>, con lo que se hizo y cuándo. Las líneas <em>Informativa</em> son muestras que ya están en tránsito: no se puede cambiar nada.</li>
+        <li><strong>Balance de la ciudad.</strong> Ítems de prueba depositados / recibidos por nodo y semana en la ciudad del panelista, coloreados <span class="badge b-green">Normal</span>, <span class="badge b-yellow">Alta</span> o <span class="badge b-red">Saturada</span> según la <em>Carga de referencia</em> y la <em>Desviación %</em> que usted establezca. Las casillas rayadas son semanas en las que el panelista no está disponible. Cambie <em>Semanas visibles</em> para mirar más atrás o más adelante. Pulse una semana para filtrar las líneas de debajo; pulse una casilla para listar sus ítems de prueba; <strong>arrastre una línea pendiente a una casilla</strong> para mover el ítem de prueba allí (ONEMS comprueba el mejor día y muestra la carga resultante antes de que usted confirme).</li>
+        <li><strong>Pendientes de tu decisión.</strong> Una línea por cada ítem de prueba que el motor no pudo resolver, con su rol, fecha original, la <em>Propuesta del sistema</em> y su causa. <strong>Confirmar</strong> aplica la propuesta a esa línea; <strong>Anular ítem de prueba</strong> cancela el ítem de prueba.</li>
+        <li><strong>Aceptar seleccionadas / Cancelar seleccionadas</strong> hacen lo mismo con varias líneas a la vez. Cancelar un ítem de prueba lo elimina del plan de depósito y no se puede deshacer desde esta pantalla, por eso ONEMS le pide confirmación.</li>
+        <li><strong>Cambiar resolución.</strong> Para hacer algo distinto de la propuesta, elija una <em>Acción final</em>: <em>Reencaminar a otro nodo</em> (elija el <em>Nodo destino</em>), <em>Cambiar fecha</em> (elija la <em>Nueva fecha</em>) o <em>Cancelar ítem de prueba</em>, y después <strong>Aplicar</strong>.</li>
+        <li><strong>Resueltas.</strong> Todas las líneas ya tratadas, por el <em>Sistema</em> o por un <em>Gestor</em>, con lo que se hizo y cuándo. Las líneas <em>Informativa</em> son ítems de prueba que ya están en tránsito: no se puede cambiar nada.</li>
         <li><strong>Resolución final.</strong> Una nota libre sobre cómo se cerró la incidencia. Pulse <strong>Guardar</strong>. Cuando no queda ninguna línea pendiente, la incidencia pasa a <span class="badge b-blue">Resuelta</span>.</li>
       </ol>
-      <div class="callout info"><strong>Se informa a los panelistas.</strong> Cada cambio que usted aplica a una muestra de la semana en curso se envía por Telegram a los panelistas afectados, con la nueva fecha o el nuevo nodo.</div>
+      <div class="callout info"><strong>Se informa a los panelistas.</strong> Cada cambio que usted aplica a un ítem de prueba de la semana en curso se envía por Telegram a los panelistas afectados, con la nueva fecha o el nuevo nodo.</div>
     </section>
 
     <section id="availability-example">
@@ -799,7 +799,7 @@
         <div class="msg me">Sí</div>
         <div class="msg bot">Recibido. Gracias por avisarnos.</div>
       </div>
-      <p><strong>Elena</strong> tenía 14 muestras programadas en ese período. ONEMS resume su trabajo en la incidencia:</p>
+      <p><strong>Elena</strong> tenía 14 ítems de prueba programados en ese período. ONEMS resume su trabajo en la incidencia:</p>
       <div class="card"><strong>9 movidas a una fecha posterior &middot; 3 movidas a otro nodo &middot; 2 pendientes</strong></div>
       <ul>
         <li><strong>9 movidas:</strong> a los primeros días laborables libres después del 21 de noviembre, dentro de noviembre.</li>
@@ -808,8 +808,8 @@
       </ul>
       <h3>Qué hace usted</h3>
       <ol class="steps">
-        <li>Abra <strong>Disponibilidad de panelistas</strong> y pulse <em>Revisar</em> en la incidencia de Elena. Verá el resumen, el balance de la ciudad y sus muestras, resueltas y pendientes (la pantalla de más arriba).</li>
-        <li>La primera muestra pendiente propone NY-02 en la semana 48, y el balance muestra que NY-02 está en <span class="badge b-green">Normal</span> esa semana: pulse <strong>Confirmar</strong>.</li>
+        <li>Abra <strong>Disponibilidad de panelistas</strong> y pulse <em>Revisar</em> en la incidencia de Elena. Verá el resumen, el balance de la ciudad y sus ítems de prueba, resueltos y pendientes (la pantalla de más arriba).</li>
+        <li>El primer ítem de prueba pendiente propone NY-02 en la semana 48, y el balance muestra que NY-02 está en <span class="badge b-green">Normal</span> esa semana: pulse <strong>Confirmar</strong>.</li>
         <li>La segunda propone cancelar. Usted prefiere conservarla: pulse <strong>Cambiar resolución</strong>, elija <em>Cambiar fecha</em>, escoja el primer día laborable de diciembre y pulse <strong>Aplicar</strong>.</li>
         <li>Escriba una nota de <em>Resolución final</em> y pulse <strong>Guardar</strong>. La incidencia pasa a <span class="badge b-blue">Resuelta</span>; Elena y los demás panelistas afectados reciben el aviso por Telegram.</li>
       </ol>
@@ -822,25 +822,25 @@
       <div class="callout info"><strong>Guía completa.</strong> La pantalla Recepciones, todos los motivos, cómo arreglar o cerrar cada caso y casos prácticos: <a href="receipt-errors.es.html">Ayuda: Errores de recepción</a>.</div>
       <h3>Lo que el sistema arregla solo</h3>
       <ul>
-        <li><strong>Un error de tecleo en la etiqueta.</strong> Si la etiqueta no existe pero hay un único envío enviado a la ciudad del receptor cuya etiqueta difiere en un dígito, o en dos dígitos adyacentes intercambiados, la recepción se registra en ese envío con la <strong>fecha del primer intento</strong>, no la del arreglo.</li>
-        <li><strong>Recibido en otro punto de la misma ciudad.</strong> La recepción es válida y el destino del envío se actualiza al punto que realmente lo recibió.</li>
+        <li><strong>Un error de tecleo en la etiqueta.</strong> Si la etiqueta no existe pero hay un único ítem de prueba depositado dirigido a la ciudad del receptor cuya etiqueta difiere en un dígito, o en dos dígitos adyacentes intercambiados, la recepción se registra en ese ítem de prueba con la <strong>fecha del primer intento</strong>, no la del arreglo.</li>
+        <li><strong>Recibido en otro punto de la misma ciudad.</strong> La recepción es válida y el destino del ítem de prueba se actualiza al punto que realmente lo recibió.</li>
       </ul>
       <h3>Lo que pasa a compensar</h3>
       <ul>
-        <li><strong>El remitente no había declarado el envío.</strong> El envío se anula y pasa a compensar.</li>
-        <li><strong>Regla del apartado de correos.</strong> El panelista declaró la recepción pero el día laborable anterior no había ningún envío declarado: no cuenta y pasa a compensar.</li>
+        <li><strong>El remitente no había declarado el ítem de prueba.</strong> El ítem de prueba se anula y pasa a compensar.</li>
+        <li><strong>Regla del apartado de correos.</strong> El panelista declaró la recepción pero el día laborable anterior no había ningún depósito declarado: no cuenta y pasa a compensar.</li>
       </ul>
       <h3>Lo que queda pendiente de su decisión</h3>
       <ul>
-        <li><strong>Paquete para otra ciudad.</strong> La etiqueta declarada es la de un envío para otra ciudad. Puede ser un error de tecleo que coincide con un envío sano todavía en camino, así que <strong>el envío no se toca</strong>: queda pendiente de decisión del responsable. Compruebe si el paquete llegó de verdad a esa ciudad.</li>
+        <li><strong>Paquete para otra ciudad.</strong> La etiqueta declarada es la de un ítem de prueba para otra ciudad. Puede ser un error de tecleo que coincide con un ítem de prueba sano todavía en camino, así que <strong>el ítem de prueba no se toca</strong>: queda pendiente de decisión del responsable. Compruebe si el paquete llegó de verdad a esa ciudad.</li>
       </ul>
       <h3>Etiquetas que no se encuentran</h3>
-      <p>ONEMS sigue buscando <strong>cada 30 minutos durante 5 días laborables</strong>. Solo pueden coincidir envíos declarados antes del primer intento. Si la etiqueta aparece, el caso se arregla con la fecha del primer intento. Si no, queda a la espera de su decisión.</p>
+      <p>ONEMS sigue buscando <strong>cada 30 minutos durante 5 días laborables</strong>. Solo pueden coincidir ítems de prueba declarados antes del primer intento. Si la etiqueta aparece, el caso se arregla con la fecha del primer intento. Si no, queda a la espera de su decisión.</p>
       <h3>Cómo leer la pestaña</h3>
       <ol class="steps">
         <li><strong>Resumen del día.</strong> Elija una fecha: intentos, bien a la primera, arreglados por el sistema, pasados a compensar y pendientes de decisión, con una gráfica de 30 días.</li>
-        <li><strong>Panelistas con problemas repetidos.</strong> Cada fallo se atribuye a <em>quien lo causó</em>: el <strong>remitente</strong> si es un error de tecleo o un envío sin declarar; el <strong>receptor</strong> si no visitó el apartado. Verá los fallos en 7 y 30 días, el motivo principal y cuándo se le avisó por última vez.</li>
-        <li><strong>Pendientes de decisión.</strong> Aquí aparecen los casos abiertos de cualquier día, sea cual sea la fecha elegida. En cada caso elija <strong>Arreglar</strong> (indique el envío correcto, declarado antes del primer intento; se registra con la fecha del primer intento) o <strong>Pasar a compensar / Descartar</strong>: este único botón envía a compensar el envío vinculado cuando el caso tiene uno y, si no, descarta el caso. ONEMS guarda quién decidió y cuándo.</li>
+        <li><strong>Panelistas con problemas repetidos.</strong> Cada fallo se atribuye a <em>quien lo causó</em>: el <strong>remitente</strong> si es un error de tecleo o un ítem de prueba sin declarar; el <strong>receptor</strong> si no visitó el apartado. Verá los fallos en 7 y 30 días, el motivo principal y cuándo se le avisó por última vez.</li>
+        <li><strong>Pendientes de decisión.</strong> Aquí aparecen los casos abiertos de cualquier día, sea cual sea la fecha elegida. En cada caso elija <strong>Arreglar</strong> (indique el ítem de prueba correcto, declarado antes del primer intento; se registra con la fecha del primer intento) o <strong>Pasar a compensar / Descartar</strong>: este único botón envía a compensar el ítem de prueba vinculado cuando el caso tiene uno y, si no, descarta el caso. ONEMS guarda quién decidió y cuándo.</li>
       </ol>
       <h3>Recordatorios automáticos</h3>
       <p>El panelista que causó el error recibe por Telegram, en su idioma, un recordatorio que explica lo ocurrido y qué hacer.</p>
@@ -886,10 +886,10 @@
     <section id="faq">
       <h2>Preguntas</h2>
       <details><summary>¿Qué pasa si un panelista escribe algo al azar?</summary><div>El bot muestra el menú o sugiere un tipo. No se guarda nada hasta que el panelista pulsa <strong>Sí</strong>.</div></details>
-      <details><summary>¿Mueve alguna vez ONEMS una muestra que ya se envió?</summary><div>No. Solo se mueven las muestras pendientes. Un paquete devuelto se reenvía desde la incidencia, por decisión suya.</div></details>
-      <details><summary>¿Pueden las muestras ir a otra ciudad?</summary><div>No. Cambiar de ciudad cambiaría la ruta medida.</div></details>
-      <details><summary>¿Por qué a un panelista ya no se le recuerdan algunos envíos?</summary><div>Esos envíos necesitan material que el panelista no tiene. ONEMS deja de insistir hasta que llegue el material y entonces le avisa de que ya puede enviar.</div></details>
-      <details><summary>¿Caen envíos en fin de semana?</summary><div>No. Los envíos se programan solo de lunes a viernes.</div></details>
+      <details><summary>¿Mueve alguna vez ONEMS un ítem de prueba que ya se depositó?</summary><div>No. Solo se mueven los ítems de prueba pendientes. Un paquete devuelto se reenvía desde la incidencia, por decisión suya.</div></details>
+      <details><summary>¿Pueden los ítems de prueba ir a otra ciudad?</summary><div>No. Cambiar de ciudad cambiaría la ruta medida.</div></details>
+      <details><summary>¿Por qué a un panelista ya no se le recuerdan algunos ítems de prueba?</summary><div>Esos ítems de prueba necesitan material que el panelista no tiene. ONEMS deja de insistir hasta que llegue el material y entonces le avisa de que ya puede enviar.</div></details>
+      <details><summary>¿Caen ítems de prueba en fin de semana?</summary><div>No. Los ítems de prueba se programan solo de lunes a viernes.</div></details>
       <details><summary>Un panelista dice que reportó algo pero yo no lo veo.</summary><div>Compruebe que confirmó con <strong>Sí</strong>. Si respondió No, o no respondió, no se guardó nada.</div></details>
       <details><summary>¿Quién puede ver una incidencia?</summary><div>Cada cuenta ve únicamente sus propios panelistas e incidencias.</div></details>
     </section>

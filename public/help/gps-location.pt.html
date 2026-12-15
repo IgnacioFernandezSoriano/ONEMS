@@ -298,13 +298,13 @@
   <div class="page">
     <header>
       <h2>Localização GPS ao declarar</h2>
-      <p>O ONE bot regista a posição do telemóvel do painelista quando declara um envio ou uma receção. Assim pode confirmar que o faz na estação de correios ou no seu apartado, e ver quem não a está a dar.</p>
+      <p>O ONE bot regista a posição do telemóvel do painelista quando declara uma postagem ou uma receção. Assim pode confirmar que o faz na estação de correios ou no seu apartado, e ver quem não a está a dar.</p>
     </header>
 
     <section id="overview">
       <h2>O que é e para quê</h2>
       <div class="grid">
-        <div class="card"><h4>Só ao declarar</h4><p>O bot pede a localização quando o painelista começa a confirmar um envio ou uma receção. Nunca há seguimento contínuo.</p></div>
+        <div class="card"><h4>Só ao declarar</h4><p>O bot pede a localização quando o painelista começa a confirmar uma postagem ou uma receção. Nunca há seguimento contínuo.</p></div>
         <div class="card"><h4>Comparada com a estação</h4><p>O ONEMS mede a distância ao <strong>centro postal mais próximo da cidade do painelista</strong> que tenha coordenadas.</p></div>
         <div class="card"><h4>Vê-a em dois sítios</h4><p>Em <strong>Incidências &rsaquo; Incidências reportadas</strong> (categoria <em>Localização GPS</em>) e no <strong>relatório de operação</strong> por e-mail.</p></div>
       </div>
@@ -313,7 +313,7 @@
 
     <section id="rule">
       <h2>A regra de ouro</h2>
-      <div class="callout ok"><strong>Uma declaração nunca é bloqueada nem se perde por causa do GPS.</strong> Se o painelista não der permissão, não partilhar a localização ou o GPS falhar, o envio ou a receção ficam registados na mesma. Só fica anotado o estado da localização e, se for preciso, abre-se uma incidência para si.</div>
+      <div class="callout ok"><strong>Uma declaração nunca é bloqueada nem se perde por causa do GPS.</strong> Se o painelista não der permissão, não partilhar a localização ou o GPS falhar, a postagem ou a receção ficam registadas na mesma. Só fica anotado o estado da localização e, se for preciso, abre-se uma incidência para si.</div>
     </section>
 
     <section id="consent">
@@ -333,7 +333,7 @@
     <section id="share">
       <h2>Partilhar a localização</h2>
       <div class="two">
-        <div class="tg" aria-label="Exemplo: permissão e localização partilhada ao confirmar um envio">
+        <div class="tg" aria-label="Exemplo: permissão e localização partilhada ao confirmar uma postagem">
           <div class="tg-head"><span class="tg-back">&larr;</span><span class="tg-av">ONE</span><span class="tg-name"><b>ONE bot</b><small>bot</small></span></div>
           <div class="tg-body">
             <div class="tg-kb one"><span class="tap">Confirmar um envio</span></div>
@@ -349,7 +349,7 @@
             <li>Quando o painelista prime <span class="btn">Confirmar um envio</span> ou <span class="btn">Confirmar uma receção</span>, o bot pede a localização <strong>uma vez por visita</strong>: uma posição válida serve para tudo o que declarar nos <strong>30 minutos</strong> seguintes.</li>
             <li>Em baixo, no lugar do teclado, aparece o botão <strong>📍 Partilhar a minha localização</strong>. Se não o vir, toca no ícone ⌨ ao lado da caixa de texto.</li>
             <li>A localização do telemóvel tem de estar ligada nas <strong>Definições</strong>: o Telegram não a consegue ligar.</li>
-            <li>O bot apaga da conversa a mensagem com a localização e volta a mostrar o envio escolhido, o modo de receção ou a lista, para continuar onde estava.</li>
+            <li>O bot apaga da conversa a mensagem com a localização e volta a mostrar o objeto de teste escolhido, o modo de receção ou a lista, para continuar onde estava.</li>
           </ol>
           <div class="callout info"><strong>O Telegram no computador</strong> não consegue enviar a localização. O painelista tem de declarar a partir do telemóvel.</div>
         </div>
@@ -387,17 +387,17 @@
       <h2>Incidência «Localização GPS»</h2>
       <p>Cada problema de GPS abre uma incidência da categoria <strong>Localização GPS</strong> em <strong>Incidências &rsaquo; Incidências reportadas</strong>.</p>
       <ul>
-        <li><strong>Uma incidência por visita</strong>, não por pacote: agrupa todos os envios e receções dessa visita, com a etiqueta, o tipo (<em>Enviado</em> / <em>Recebido</em>), o estado e a <em>Distância à referência</em>.</li>
+        <li><strong>Uma incidência por visita</strong>, não por pacote: agrupa todas as postagens e receções dessa visita, com a etiqueta, o tipo (<em>Postado</em> / <em>Recebido</em>), o estado e a <em>Distância à referência</em>.</li>
         <li>Abre-se quando uma declaração fica sem posição, com «GPS não funciona», com posição pouco precisa ou longe da estação.</li>
         <li>Passa a <span class="badge b-green">Resolvida automaticamente</span> se chegar uma posição válida em 30 minutos e todas as suas declarações ficarem corretas.</li>
         <li>Se o painelista premir <strong>❌ Não aceito</strong>, abre-se <strong>uma única</strong> incidência (não uma por visita) com o texto <em>O painelista não deu permissão para registar a sua localização</em>.</li>
       </ul>
-      <div class="callout ok"><strong>E depois:</strong> fale com o painelista se for preciso e resolva a incidência com uma nota, como qualquer outra. O envio ou a receção já estão registados: não há nada a corrigir.</div>
+      <div class="callout ok"><strong>E depois:</strong> fale com o painelista se for preciso e resolva a incidência com uma nota, como qualquer outra. A postagem ou a receção já estão registadas: não há nada a corrigir.</div>
     </section>
 
     <section id="statuses">
       <h2>Estados da localização</h2>
-      <p>Cada envio e cada receção guardam um destes estados. As declarações anteriores à entrada em funcionamento não têm estado e não contam.</p>
+      <p>Cada postagem e cada receção guardam um destes estados. As declarações anteriores à entrada em funcionamento não têm estado e não contam.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Estado</th><th>O que significa</th></tr></thead>
         <tbody>

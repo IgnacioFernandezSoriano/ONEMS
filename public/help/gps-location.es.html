@@ -298,13 +298,13 @@
   <div class="page">
     <header>
       <h2>Ubicación GPS al declarar</h2>
-      <p>El ONE bot registra la posición del teléfono del panelista cuando declara un envío o una recepción. Así puede comprobar que lo hace en la oficina de correos o en su apartado, y ver quién no la está dando.</p>
+      <p>El ONE bot registra la posición del teléfono del panelista cuando declara un depósito o una recepción. Así puede comprobar que lo hace en la oficina de correos o en su apartado, y ver quién no la está dando.</p>
     </header>
 
     <section id="overview">
       <h2>Qué es y para qué</h2>
       <div class="grid">
-        <div class="card"><h4>Solo al declarar</h4><p>El bot pide la ubicación al empezar a confirmar un envío o una recepción. Nunca hay seguimiento continuo.</p></div>
+        <div class="card"><h4>Solo al declarar</h4><p>El bot pide la ubicación al empezar a confirmar un depósito o una recepción. Nunca hay seguimiento continuo.</p></div>
         <div class="card"><h4>Se compara con la oficina</h4><p>ONEMS mide la distancia al <strong>centro postal más cercano de la ciudad del panelista</strong> que tenga coordenadas.</p></div>
         <div class="card"><h4>Usted lo ve en dos sitios</h4><p>En <strong>Incidencias &rsaquo; Incidencias reportadas</strong> (categoría <em>Ubicación GPS</em>) y en el <strong>informe de operación</strong> por correo.</p></div>
       </div>
@@ -313,7 +313,7 @@
 
     <section id="rule">
       <h2>La regla de oro</h2>
-      <div class="callout ok"><strong>Una declaración nunca se bloquea ni se pierde por el GPS.</strong> Si el panelista no da permiso, no comparte la ubicación o su GPS falla, el envío o la recepción se registran igual. Solo queda anotado el estado de la ubicación y, si hace falta, se abre una incidencia para usted.</div>
+      <div class="callout ok"><strong>Una declaración nunca se bloquea ni se pierde por el GPS.</strong> Si el panelista no da permiso, no comparte la ubicación o su GPS falla, el depósito o la recepción se registran igual. Solo queda anotado el estado de la ubicación y, si hace falta, se abre una incidencia para usted.</div>
     </section>
 
     <section id="consent">
@@ -349,7 +349,7 @@
             <li>Al pulsar <span class="btn">Confirmar un envío</span> o <span class="btn">Confirmar una recepción</span>, el bot pide la ubicación <strong>una vez por visita</strong>: una posición válida sirve para todo lo que declare en los <strong>30 minutos</strong> siguientes.</li>
             <li>Abajo, en lugar del teclado, aparece el botón <strong>📍 Compartir mi ubicación</strong>. Si no lo ve, toca el icono ⌨ junto a la caja de texto.</li>
             <li>La ubicación del teléfono tiene que estar encendida en <strong>Ajustes</strong>: Telegram no puede encenderla.</li>
-            <li>El bot borra del chat el mensaje con la ubicación y vuelve a mostrar el envío elegido, el modo recepción o la lista, para seguir donde estaba.</li>
+            <li>El bot borra del chat el mensaje con la ubicación y vuelve a mostrar el ítem de prueba elegido, el modo recepción o la lista, para seguir donde estaba.</li>
           </ol>
           <div class="callout info"><strong>Telegram en ordenador</strong> no puede enviar la ubicación. El panelista tiene que declarar desde el teléfono.</div>
         </div>
@@ -387,17 +387,17 @@
       <h2>Incidencia «Ubicación GPS»</h2>
       <p>Cada problema de GPS abre una incidencia de categoría <strong>Ubicación GPS</strong> en <strong>Incidencias &rsaquo; Incidencias reportadas</strong>.</p>
       <ul>
-        <li><strong>Una incidencia por visita</strong>, no por paquete: agrupa todos los envíos y recepciones de esa visita, con la etiqueta, el tipo (<em>Enviado</em> / <em>Recibido</em>), el estado y la <em>Distancia a la referencia</em>.</li>
+        <li><strong>Una incidencia por visita</strong>, no por paquete: agrupa todos los depósitos y recepciones de esa visita, con la etiqueta, el tipo (<em>Depositado</em> / <em>Recibido</em>), el estado y la <em>Distancia a la referencia</em>.</li>
         <li>Se abre cuando una declaración queda sin posición, con «GPS no funciona», con posición poco precisa o lejos de la oficina.</li>
         <li>Pasa a <span class="badge b-green">Resuelta automáticamente</span> si en los 30 minutos llega una posición válida y todas sus declaraciones quedan correctas.</li>
         <li>Si el panelista pulsa <strong>❌ No acepto</strong>, se abre <strong>una sola</strong> incidencia (no una por visita) con el texto <em>El panelista no dio permiso para registrar su ubicación</em>.</li>
       </ul>
-      <div class="callout ok"><strong>Y después:</strong> hable con el panelista si hace falta y resuelva la incidencia con una nota, como cualquier otra. El envío o la recepción ya están registrados: no hay nada que arreglar en ellos.</div>
+      <div class="callout ok"><strong>Y después:</strong> hable con el panelista si hace falta y resuelva la incidencia con una nota, como cualquier otra. El depósito o la recepción ya están registrados: no hay nada que arreglar en ellos.</div>
     </section>
 
     <section id="statuses">
       <h2>Estados de la ubicación</h2>
-      <p>Cada envío y cada recepción guardan uno de estos estados. Las declaraciones anteriores a la puesta en marcha no tienen estado y no cuentan.</p>
+      <p>Cada depósito y cada recepción guardan uno de estos estados. Las declaraciones anteriores a la puesta en marcha no tienen estado y no cuentan.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Estado</th><th>Qué significa</th></tr></thead>
         <tbody>

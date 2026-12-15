@@ -69,7 +69,7 @@ export function formatJK(
   if (rowUnit === 'days') {
     // Rutas: valores enteros -> J+n. Medias de varias rutas: un decimal si no son enteras.
     const txt = Math.abs(value - Math.round(value)) < 0.05 ? String(Math.round(value)) : value.toFixed(1)
-    return signed ? `${sign}${txt}` : `J+${txt}`
+    return signed ? `${sign}${txt}` : `D+${txt}`
   }
   return displayUnit === 'hours'
     ? `${sign}${value.toFixed(1)} h`
@@ -176,4 +176,28 @@ export function buildStandardsIndex<S, V>(
 // Valores unicos de un indice (cada estandar aparece bajo varias claves)
 export function uniqueStandards<V>(index: Map<string, V>): V[] {
   return Array.from(new Set(index.values()))
+}
+
+/**
+ * Graficas de distribucion: pasa rutas medidas en horas a dias cuando el usuario elige "Dias" en el selector
+ * (misma regla que las tablas: horas / 24). Cada cubeta de horas va a la cubeta de dias que la contiene por
+ * arriba (techo): la barra "n d" = entregado en como mucho n dias. El estandar tambien se divide entre 24.
+ * Las rutas medidas en dias no se pueden pasar a horas: se devuelven sin cambios.
+ */
+export function routesInDisplayUnit<T extends { distribution: Map<number, number> }>(
+  routes: T[],
+  unit: TimeUnit,
+  displayUnit: TimeUnit,
+  standardKey: keyof T,
+): { routes: T[]; unit: TimeUnit; converted: boolean } {
+  if (unit !== 'hours' || displayUnit !== 'days') return { routes, unit, converted: false }
+  const out = routes.map(r => {
+    const dist = new Map<number, number>()
+    r.distribution.forEach((count, hours) => {
+      const day = Math.max(0, Math.ceil(hours / 24))
+      dist.set(day, (dist.get(day) || 0) + count)
+    })
+    return { ...r, distribution: dist, [standardKey]: Number(r[standardKey]) / 24 } as T
+  })
+  return { routes: out, unit: 'days', converted: true }
 }

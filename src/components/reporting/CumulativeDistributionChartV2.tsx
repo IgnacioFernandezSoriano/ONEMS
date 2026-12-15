@@ -4,6 +4,8 @@ import { unitSuffix } from '@/lib/accountTime';
 import { useMemo } from 'react';
 import { formatNumber } from '@/lib/formatNumber';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useTimeUnit } from '@/hooks/useTimeUnit';
+import { routesInDisplayUnit } from '@/lib/transitMeasure';
 
 interface RouteDistribution {
   routeKey: string;
@@ -25,8 +27,16 @@ interface CumulativeDistributionChartV2Props {
   selectedRoute?: string; // routeKey to display, if undefined show aggregated
 }
 
-export function CumulativeDistributionChartV2({ routes, maxDays, selectedRoute, unit = 'days', axisLabel }: CumulativeDistributionChartV2Props) {
+export function CumulativeDistributionChartV2({ routes: rawRoutes, maxDays: rawMaxDays, selectedRoute, unit: routeUnit = 'days', axisLabel: rawAxisLabel }: CumulativeDistributionChartV2Props) {
   const { t } = useTranslation();
+  const { unit: displayUnit } = useTimeUnit();
+  // El selector Horas/Dias de los filtros manda tambien en la escala horizontal
+  const { routes, unit, converted } = useMemo(
+    () => routesInDisplayUnit(rawRoutes || [], routeUnit, displayUnit, 'jkStandard'),
+    [rawRoutes, routeUnit, displayUnit],
+  );
+  const maxDays = converted ? Math.ceil(rawMaxDays / 24) : rawMaxDays;
+  const axisLabel = converted ? t('common.unit_days') : rawAxisLabel;
   const { chartData, standardDay, standardPercentage } = useMemo(() => {
     if (!routes || routes.length === 0) {
       return { chartData: [], standardDay: 0, standardPercentage: 85 };
