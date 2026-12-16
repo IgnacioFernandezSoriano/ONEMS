@@ -24,6 +24,7 @@ import { carrierLinkPlansVisible, parseClPlanOption } from '@/lib/carrierLink/pl
 import { useClPlans } from '@/hooks/carrierLink/useClPlans'
 import { useClCaptureCarriers } from '@/hooks/carrierLink/useClPlanRecords'
 import { ClPlanRecords } from '@/components/carrier-link/ClPlanRecords'
+import { PlanStudyButton } from '@/components/allocation-plans/PlanStudyButton'
 
 // Sin Carrier Link (producción) la página es la de siempre: no se consulta nada de Carrier Link.
 const carrierLinkOn = isCarrierLinkEnabled()
@@ -639,6 +640,36 @@ export function AllocationPlans() {
     )
   }
 
+  // Filtros activos con nombres legibles (no ids) para la portada del estudio
+  const studyFilterLabels = (() => {
+    const out: { name: string, value: string }[] = []
+    const add = (key: string, value: string | undefined | null) => {
+      if (value) out.push({ name: t(key), value })
+    }
+    add('allocation_plans.plan', plans.find(x => x.id === filters.planId)?.plan_name)
+    add('allocation_plans.carrier', carriers.find(x => x.id === filters.carrierId)?.name)
+    add('allocation_plans.product', products.find(x => x.id === filters.productId)?.description)
+    add('allocation_plans.panelist_filter', panelists.find(x => x.id === filters.panelistId)?.name)
+    add('allocation_plans.origin_city', cities.find(x => x.id === filters.originCityId)?.name)
+    add('allocation_plans.destination_city', cities.find(x => x.id === filters.destinationCityId)?.name)
+    add('allocation_plans.origin_node', nodes.find(x => x.id === filters.originNodeId)?.name)
+    add('allocation_plans.destination_node', nodes.find(x => x.id === filters.destinationNodeId)?.name)
+    add('allocation_plans.start_date', filters.startDate)
+    add('allocation_plans.end_date', filters.endDate)
+    add('allocation_plans.status', filters.status)
+    add('allocation_plans.tag_id', filters.tagId)
+    add('allocation_plans.event_id', filters.eventId)
+    const availabilityKey: Record<string, string> = {
+      unavailable: 'allocation_plans.unavailable',
+      unassigned: 'allocation_plans.unassigned',
+      inactive: 'allocation_plans.inactive',
+      any_issue: 'allocation_plans.any_issue',
+    }
+    const avKey = availabilityKey[filters.availabilityIssue]
+    add('allocation_plans.availability_issues', avKey ? t(avKey) : filters.availabilityIssue)
+    return out
+  })()
+
   const header = (
       <div className="flex items-center justify-between">
         <div>
@@ -660,6 +691,9 @@ export function AllocationPlans() {
           </div>
           <p className="text-gray-600 mt-1">{t('allocation_plans.view_and_manage')}</p>
         </div>
+        {canView('allocation_plans') && !clPlan && (
+          <PlanStudyButton accountId={effectiveAccountId} details={filteredDetails} filterLabels={studyFilterLabels} />
+        )}
       </div>
   )
 
