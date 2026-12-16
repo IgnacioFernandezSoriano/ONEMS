@@ -2592,7 +2592,7 @@ menu.e2e_onedb_generator,Générateur OneDB
 menu.e2e_country_topology,E2E : topologie des pays
 menu.e2e_carriers_products,E2E : opérateurs postaux et produits
 menu.e2e_panelists,E2E : panélistes
-menu.e2e_sla,E2E : SLA (accord de niveau de service)
+menu.e2e_sla,Normes de service
 menu.e2e_allocation_generator,E2E : générateur de plans de dépôt
 menu.e2e_load_balancing,E2E : équilibrage de la charge des panélistes
 menu.e2e_material_catalog,E2E : catalogue des matériaux
