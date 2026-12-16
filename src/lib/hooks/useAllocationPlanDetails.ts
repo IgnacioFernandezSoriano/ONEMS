@@ -59,6 +59,7 @@ export function useAllocationPlanDetails() {
         
         const { data: detailsData, error: detailsError } = await query
           .order('fecha_programada', { ascending: true })
+          .order('id', { ascending: true })
           .range(page * pageSize, (page + 1) * pageSize - 1)
 
         if (detailsError) throw detailsError

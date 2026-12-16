@@ -199,6 +199,7 @@ export function AllocationPlanGenerator() {
             )
           `)
           .eq('plan_id', planId)
+          .order('id')
           .range(page * pageSize, (page + 1) * pageSize - 1)
 
         if (error) throw error

@@ -77,6 +77,7 @@ export function useAppliedAllocationPlans() {
         .select('*')
         .eq('plan_id', planId)
         .order('fecha_programada')
+        .order('id')
         .range(page * pageSize, (page + 1) * pageSize - 1)
 
       if (error) throw error

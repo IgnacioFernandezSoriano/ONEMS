@@ -1,11 +1,12 @@
 import type { PlanStudyState } from '@/lib/hooks/usePlanStudy'
+import { isDeferredStatus } from '@/lib/planStatus'
 
 export const MAX_STUDY_DETAILS = 20000
 export const STUDY_LANGS = ['en', 'es', 'fr', 'pt', 'ar'] as const
 
 export type StudyDisabledReason = 'empty' | 'too_many' | 'mixed' | 'running'
 
-export interface StudyDetail { id: string, account_id: string }
+export interface StudyDetail { id: string, account_id: string, status?: string | null }
 
 // Decide si se puede pedir el estudio; con detalles validos devuelve tambien los ids a enviar.
 // Con accountId, todos los detalles deben ser de esa cuenta (al cambiar de cuenta la lista puede traer
@@ -14,6 +15,9 @@ export function studyGate(
   details: StudyDetail[], state: PlanStudyState, accountId?: string | null,
 ): { reason: StudyDisabledReason | null, ids: string[] } {
   if (state === 'running') return { reason: 'running', ids: [] }
+  // Las muestras aplazadas (deferred) son filas sinteticas de la vista (tabla deferred_samples): no son envios
+  // del plan y la BD rechazaria la peticion entera (other_account). Se excluyen del estudio.
+  details = details.filter(d => !isDeferredStatus(d.status))
   if (details.length === 0) return { reason: 'empty', ids: [] }
   if (details.length > MAX_STUDY_DETAILS) return { reason: 'too_many', ids: [] }
   const first = accountId ?? details[0].account_id

@@ -22,6 +22,11 @@ describe('planStudyGate', () => {
     expect(studyGate(mk(3), 'idle')).toEqual({ reason: null, ids: ['d0', 'd1', 'd2'] })
     expect(studyGate(mk(1), 'failed').reason).toBeNull()
   })
+  it('las muestras aplazadas (deferred) no se envian: no son envios de allocation_plan_details', () => {
+    const rows = [...mk(2), { id: 'x0', account_id: 'a', status: 'deferred' }]
+    expect(studyGate(rows, 'idle', 'a')).toEqual({ reason: null, ids: ['d0', 'd1'] })
+    expect(studyGate([{ id: 'x0', account_id: 'a', status: 'deferred' }], 'idle', 'a').reason).toBe('empty')
+  })
   it('running => running y sin ids', () => {
     expect(studyGate(mk(3), 'running')).toEqual({ reason: 'running', ids: [] })
   })
