@@ -412,6 +412,7 @@ export function useAllocationPlans() {
         .from('generated_allocation_plan_details')
         .select('*')
         .eq('plan_id', planId)
+        .order('id')
         .range(page * pageSize, (page + 1) * pageSize - 1)
 
       if (detailsError) throw detailsError
