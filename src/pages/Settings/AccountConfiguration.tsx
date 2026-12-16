@@ -239,8 +239,8 @@ export function AccountConfiguration() {
         </div>
       </div>
 
-      {/* Non-Working Days - Only show for working_days mode */}
-      {calculationMode === 'working_days' && (
+      {/* Non-Working Days: always visible. They drive the posting plan (no test letters on
+          holidays) whatever the calculation mode, which only affects transit times. */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -280,6 +280,10 @@ export function AccountConfiguration() {
             </button>}
           </div>
         </div>
+
+        <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">
+          {t('account_config.calendar_applies_always')}
+        </p>
 
         {!readOnly && showAddHoliday && (
           <div className="mb-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg space-y-3">
@@ -341,10 +345,8 @@ export function AccountConfiguration() {
           )}
         </div>
       </div>
-      )}
 
-      {/* Weekly Schedule - Only show for working_days mode */}
-      {calculationMode === 'working_days' && (
+      {/* Weekly Schedule: always visible, it also decides the posting days of the plan. */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <div className="flex items-center gap-2 mb-4">
           <Clock className="w-5 h-5 text-gray-500" />
@@ -367,7 +369,7 @@ export function AccountConfiguration() {
                 <label className="flex items-center gap-2">
                   <input
                     type="checkbox"
-                    checked={schedule?.is_working_day ?? true}
+                    checked={schedule?.is_working_day ?? (dayOfWeek >= 1 && dayOfWeek <= 5)}
                     disabled={readOnly}
                     onChange={(e) =>
                       handleUpdateSchedule(dayOfWeek, 'is_working_day', e.target.checked)
@@ -378,7 +380,7 @@ export function AccountConfiguration() {
                     {t('account_config.working_day')}
                   </span>
                 </label>
-                {(schedule?.is_working_day ?? true) && (
+                {(schedule?.is_working_day ?? (dayOfWeek >= 1 && dayOfWeek <= 5)) && (
                   <>
                     <div className="flex items-center gap-2">
                       <label className="text-xs text-gray-500">{t('account_config.opening')}:</label>
@@ -411,7 +413,6 @@ export function AccountConfiguration() {
           })}
         </div>
       </div>
-      )}
     </div>
   )
 }
