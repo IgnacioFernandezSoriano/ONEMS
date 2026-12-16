@@ -2592,7 +2592,7 @@ menu.e2e_onedb_generator,مولّد OneDB
 menu.e2e_country_topology,من البداية إلى النهاية: طوبولوجيا البلدان
 menu.e2e_carriers_products,من البداية إلى النهاية: المشغلون البريديون والمنتجات
 menu.e2e_panelists,من البداية إلى النهاية: المشاركون
-menu.e2e_sla,من البداية إلى النهاية: اتفاقية مستوى الخدمة
+menu.e2e_sla,معايير الخدمة
 menu.e2e_allocation_generator,من البداية إلى النهاية: مولّد خطط الإيداع
 menu.e2e_load_balancing,من البداية إلى النهاية: موازنة عبء عمل المشاركين
 menu.e2e_material_catalog,من البداية إلى النهاية: فهرس المواد

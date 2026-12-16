@@ -2600,7 +2600,7 @@ menu.e2e_onedb_generator,OneDB Generator
 menu.e2e_country_topology,E2E: Country Topology
 menu.e2e_carriers_products,E2E: Operators & Products
 menu.e2e_panelists,E2E: Panellists
-menu.e2e_sla,E2E: SLA
+menu.e2e_sla,Service Standards
 menu.e2e_allocation_generator,E2E: Posting Plan Generator
 menu.e2e_load_balancing,E2E: Workload Balancing
 menu.e2e_material_catalog,E2E: Material Catalog
