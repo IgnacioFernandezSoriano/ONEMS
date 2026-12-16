@@ -62,6 +62,7 @@ export function useProposedShipments() {
           .lte('fecha_programada', endDate)
           .in('status', ['pending', 'notified'])
           .not('origin_node_id', 'is', null)
+          .order('id')
           .range(page * pageSize, (page + 1) * pageSize - 1)
 
         if (detailsError) throw detailsError
