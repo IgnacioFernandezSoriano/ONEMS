@@ -18,6 +18,10 @@ BEGIN
   PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, ARRAY[c1], 'exclude') IS DISTINCT FROM false, 'exclude c1-c3');
   PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, NULL, 'exclude') IS DISTINCT FROM true, 'exclude NULL');
   PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, '{}'::uuid[], 'only_between') IS DISTINCT FROM true, 'only vacio');
+  -- modo desconocido o NULL con lista => false (un filtro mal formado no deja pasar nada); sin lista => true
+  PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, ARRAY[c1], 'x') IS DISTINCT FROM false, 'modo desconocido');
+  PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, ARRAY[c1], NULL) IS DISTINCT FROM false, 'modo NULL con lista');
+  PERFORM pg_temp.fail_if(public.balance_route_allowed(c1, c3, NULL, 'x') IS DISTINCT FROM true, 'modo desconocido sin lista');
 END $$;
 
 -- ===== Caso 2: set/get, validaciones, permisos.

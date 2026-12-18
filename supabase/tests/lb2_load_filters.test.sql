@@ -98,6 +98,50 @@ SELECT pg_temp.fail_if(EXISTS (SELECT 1 FROM public.rpc_get_node_load_by_day('a0
   'regla con ciudad inactiva se ignora');
 UPDATE public.cities SET status = 'active' WHERE id = 'c1000000-0000-0000-0000-000000000001';
 
+-- ===== Reglas mal formadas escritas a mano (misma lectura defensiva que el motor, balance_cap_rules_clean): sin
+-- excepcion y sin over_cap. Cada una por separado; bien formada, {C1} except_between max 1 marcaria N1 10/03
+-- (2 filas C1->C3).
+DO $$
+DECLARE v_rules text; v_n int;
+BEGIN
+  FOREACH v_rules IN ARRAY ARRAY[
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":0}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":-1}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"x","max_per_node_day":1}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":1.5}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":"abc"}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":"1.5"}]',
+    '[{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":99999999999}]',
+    '[{"city_ids":"c1000000-0000-0000-0000-000000000001","mode":"except_between","max_per_node_day":1}]',
+    '[{"city_ids":{"a":1},"mode":"except_between","max_per_node_day":1}]',
+    '[{"city_ids":["no-es-uuid"],"mode":"except_between","max_per_node_day":1}]',
+    '[1, "x", null, []]',
+    '{"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":1}',
+    '"nope"',
+    'null'
+  ] LOOP
+    UPDATE public.account_config SET balance_cap_rules = v_rules::jsonb
+     WHERE account_id = 'a0000000-0000-0000-0000-000000000001';
+    SELECT count(*) INTO v_n
+      FROM public.rpc_get_node_load_by_day('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31') WHERE over_cap;
+    PERFORM pg_temp.fail_if(v_n <> 0, 'regla mal formada marca over_cap: ' || v_rules);
+  END LOOP;
+  -- Control: la misma regla bien formada si marca N1 10/03; y mezclada con basura, la valida sigue contando.
+  UPDATE public.account_config SET balance_cap_rules =
+    '[{"mode":"x"}, 7, {"city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":"1"}]'::jsonb
+   WHERE account_id = 'a0000000-0000-0000-0000-000000000001';
+  PERFORM pg_temp.fail_if(NOT EXISTS (SELECT 1 FROM public.rpc_get_node_load_by_day('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31')
+                                       WHERE node_code = 'N1' AND day = '2027-03-10' AND over_cap), 'regla valida entre basura marca N1 10/03');
+  PERFORM pg_temp.fail_if((SELECT count(*) FROM public.balance_cap_rules_clean('a0000000-0000-0000-0000-000000000001')) <> 1
+                          OR (SELECT rule_no FROM public.balance_cap_rules_clean('a0000000-0000-0000-0000-000000000001')) <> 3,
+                          'balance_cap_rules_clean: una regla, rule_no = posicion 3');
+END $$;
+-- balance_cap_rules_clean no es invocable por clientes (expondria reglas de otra cuenta).
+SELECT pg_temp.fail_if(has_function_privilege('anon', 'public.balance_cap_rules_clean(uuid)', 'EXECUTE')
+                       OR has_function_privilege('authenticated', 'public.balance_cap_rules_clean(uuid)', 'EXECUTE'),
+                       'balance_cap_rules_clean sin EXECUTE para anon/authenticated');
+UPDATE public.account_config SET balance_cap_rules = '[]'::jsonb WHERE account_id = 'a0000000-0000-0000-0000-000000000001';
+
 -- ===== rpc_get_node_load_by_period con filtros (suma de semanas del nodo N1).
 SELECT pg_temp.fail_if((SELECT sum(shipment_count) FROM public.rpc_get_node_load_by_period('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31') WHERE node_code = 'N1') <> 7,
   'period sin filtros N1 = 7 (cuenta el cancelado: comportamiento previo conservado)');

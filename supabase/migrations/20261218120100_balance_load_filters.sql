@@ -7,6 +7,33 @@
 --     dia = fecha_programada, nodo = origen, SIN aplicar los filtros. De las reglas se ignoran las ciudades
 --     inexistentes o inactivas; una regla que se queda sin ciudades se descarta (lista vacia = todas las rutas).
 --   * Ruta de un envio = (ciudad del nodo origen, ciudad del nodo destino).
+--   * Reglas de tope: public.balance_cap_rules_clean (misma lectura defensiva que el motor).
+
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '120s';
+
+-- ------------------------------------------------------------------------------------------------ huella
+-- Si el cuerpo vivo de alguna de las tres funciones que se sustituyen no es el del repo, se detiene sin tocar nada.
+DO $$
+DECLARE r record; v_oid regprocedure; v_bad text := '';
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+    ('rpc_get_node_load_by_day(uuid,date,date)', '06e9bd3d6aa6d52ee6f5d5cf13328e02'),
+    ('rpc_get_node_load_by_period(uuid,date,date,numeric,numeric)', '5bb7dc140115201f156382e89bb51e30'),
+    ('rpc_balance_cities_pending(uuid,date,date)', '7feb4499af6a7da9f84c6ba334ef96b6')
+  ) h(sig, md5) LOOP
+    v_oid := to_regprocedure('public.' || r.sig);
+    IF v_oid IS NULL THEN
+      v_bad := v_bad || ' ' || r.sig || ' (no existe)';
+    ELSIF (SELECT md5(regexp_replace(p.prosrc, '\s', '', 'g')) FROM pg_proc p WHERE p.oid = v_oid) <> r.md5 THEN
+      v_bad := v_bad || ' ' || r.sig;
+    END IF;
+  END LOOP;
+  IF v_bad <> '' THEN
+    RAISE EXCEPTION 'El cuerpo vivo difiere del repo, revisar antes de aplicar:%', v_bad;
+  END IF;
+END $$;
+
 DROP FUNCTION IF EXISTS public.rpc_get_node_load_by_day(uuid, date, date);
 DROP FUNCTION IF EXISTS public.rpc_get_node_load_by_period(uuid, date, date, numeric, numeric);
 DROP FUNCTION IF EXISTS public.rpc_balance_cities_pending(uuid, date, date);
@@ -60,15 +87,11 @@ BEGIN
             OR COALESCE(public.balance_route_allowed(onode.city_id, dnode.city_id, p_city_filter_ids, p_city_filter_mode), false))
      GROUP BY a.origin_node_id, a.fecha_programada
   ),
-  -- reglas de tope de la cuenta, sin ciudades inexistentes/inactivas; se descartan las que quedan vacias
+  -- reglas de tope de la cuenta (lectura defensiva compartida con el motor: reglas mal formadas se ignoran,
+  -- sin ciudades inexistentes/inactivas; se descartan las que quedan vacias)
   rules AS (
-    SELECT row_number() OVER () AS rn, r.value->>'mode' AS mode, (r.value->>'max_per_node_day')::int AS mx,
-           ARRAY(SELECT c.id FROM public.cities c
-                  WHERE c.account_id = p_account_id AND c.status = 'active'
-                    AND c.id::text IN (SELECT jsonb_array_elements_text(r.value->'city_ids'))) AS ids
-      FROM public.account_config ac
-      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(ac.balance_cap_rules, '[]'::jsonb)) r(value)
-     WHERE ac.account_id = p_account_id
+    SELECT cr.rule_no AS rn, cr.mode, cr.maxn AS mx, cr.ids
+      FROM public.balance_cap_rules_clean(p_account_id) cr
   ),
   capped AS (
     SELECT DISTINCT cc.nid, cc.d

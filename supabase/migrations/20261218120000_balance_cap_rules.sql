@@ -3,13 +3,19 @@
 --     "except_between" | "exclude", "max_per_node_day": int >= 1}]. Vacio = sin topes.
 --   * balance_route_allowed(origen, destino, ciudades, modo): true si la ruta entra en la regla.
 --   * rpc_get_balance_cap_rules / rpc_set_balance_cap_rules (misma guarda y permisos que los de reparto POBOX).
+--   * balance_cap_rules_clean(cuenta): lectura defensiva de las reglas (la usan la RPC de lectura por dia y el motor).
 --   * Motivo 'daily_cap' en deferred_samples, anulacion y reasignacion.
+
+-- ALTER y VALIDATE sobre tablas grandes: no esperar indefinidamente a un candado.
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '120s';
 
 ALTER TABLE public.account_config
   ADD COLUMN IF NOT EXISTS balance_cap_rules jsonb NOT NULL DEFAULT '[]'::jsonb;
 
 -- only_between: origen Y destino en la lista; except_between: no (origen Y destino en la lista);
--- exclude: ni origen ni destino en la lista. Lista NULL o vacia = true.
+-- exclude: ni origen ni destino en la lista. Lista NULL o vacia = true. Modo desconocido (con lista) = false:
+-- un filtro mal formado no deja pasar nada (los filtros siempre envian modo y lista juntos).
 CREATE OR REPLACE FUNCTION public.balance_route_allowed(p_origin_city uuid, p_dest_city uuid, p_city_ids uuid[], p_mode text)
 RETURNS boolean
 LANGUAGE sql
@@ -20,10 +26,52 @@ AS $$
     WHEN p_mode = 'only_between'   THEN (p_origin_city = ANY (p_city_ids)) AND (p_dest_city = ANY (p_city_ids))
     WHEN p_mode = 'except_between' THEN NOT ((p_origin_city = ANY (p_city_ids)) AND (p_dest_city = ANY (p_city_ids)))
     WHEN p_mode = 'exclude'        THEN NOT (p_origin_city = ANY (p_city_ids)) AND NOT (p_dest_city = ANY (p_city_ids))
-    ELSE true
+    ELSE false
   END
 $$;
+REVOKE ALL ON FUNCTION public.balance_route_allowed(uuid, uuid, uuid[], text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.balance_route_allowed(uuid, uuid, uuid[], text) TO authenticated, service_role;
+
+-- Reglas de tope de una cuenta, leidas de forma defensiva (dato escrito a mano o corrupto nunca lanza excepcion):
+--   * balance_cap_rules que no es array => sin reglas; elemento que no es objeto => se ignora;
+--   * maximo: numero o texto entero de 1 a 9 cifras y >= 1 (0, negativo, decimal o texto => regla ignorada;
+--     nunca un maximo 0, que apartaria todo);
+--   * modo: only_between / except_between / exclude (otro => regla ignorada);
+--   * ciudades: city_ids que no es array => vacio; solo ciudades existentes y ACTIVAS de la cuenta; una regla que
+--     se queda sin ciudades se descarta (nunca significa "todas las rutas");
+--   * rule_no = posicion en el array (WITH ORDINALITY): deterministico.
+-- SECURITY INVOKER a proposito: solo la llaman funciones SECURITY DEFINER (rpc_get_node_load_by_day,
+-- rpc_balance_city_v2), que ya han comprobado la cuenta y se ejecutan como el propietario. No se concede a
+-- clientes: con una cuenta arbitraria expondria reglas de otra cuenta.
+CREATE OR REPLACE FUNCTION public.balance_cap_rules_clean(p_account_id uuid)
+RETURNS TABLE(rule_no integer, ids uuid[], mode text, maxn integer)
+LANGUAGE sql
+STABLE
+SET search_path = public
+AS $$
+  SELECT x.ord, x.ids, x.mode, x.mx
+    FROM (SELECT r.ord::int AS ord,
+                 CASE WHEN jsonb_typeof(r.value) = 'object' THEN r.value->>'mode' END AS mode,
+                 CASE WHEN jsonb_typeof(r.value) = 'object'
+                           AND jsonb_typeof(r.value->'max_per_node_day') IN ('number', 'string')
+                           AND (r.value->>'max_per_node_day') ~ '^[0-9]{1,9}$'
+                      THEN (r.value->>'max_per_node_day')::int END AS mx,
+                 ARRAY(SELECT c.id FROM public.cities c
+                        WHERE c.account_id = p_account_id AND c.status = 'active'
+                          AND c.id::text IN (SELECT jsonb_array_elements_text(
+                                               CASE WHEN jsonb_typeof(r.value) = 'object'
+                                                         AND jsonb_typeof(r.value->'city_ids') = 'array'
+                                                    THEN r.value->'city_ids' ELSE '[]'::jsonb END))
+                        ORDER BY c.id) AS ids
+            FROM public.account_config ac
+            CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(ac.balance_cap_rules) = 'array'
+                                                         THEN ac.balance_cap_rules ELSE '[]'::jsonb END)
+                               WITH ORDINALITY r(value, ord)
+           WHERE ac.account_id = p_account_id) x
+   WHERE cardinality(x.ids) > 0 AND x.mx >= 1
+     AND x.mode IN ('only_between', 'except_between', 'exclude')
+$$;
+REVOKE ALL ON FUNCTION public.balance_cap_rules_clean(uuid) FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.rpc_get_balance_cap_rules(p_account_id uuid)
 RETURNS jsonb
