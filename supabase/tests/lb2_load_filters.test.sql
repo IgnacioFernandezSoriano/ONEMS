@@ -141,4 +141,18 @@ BEGIN
   RAISE EXCEPTION 'FAIL pending otra cuenta';
 EXCEPTION WHEN insufficient_privilege THEN NULL;
 END $$;
+DO $$
+BEGIN
+  PERFORM * FROM public.rpc_get_node_load_by_period('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31');
+  RAISE EXCEPTION 'FAIL period otra cuenta';
+EXCEPTION WHEN insufficient_privilege THEN NULL;
+END $$;
+-- Superadmin y usuario de la propia cuenta si leen.
+INSERT INTO auth.users (id, email) VALUES ('97000000-0000-0000-0000-000000000097', 'sa@t.l');
+INSERT INTO public.profiles (id, email, full_name, role, account_id)
+  VALUES ('97000000-0000-0000-0000-000000000097', 'sa@t.l', 'SA', 'superadmin', NULL);
+SELECT set_config('request.jwt.claim.sub','97000000-0000-0000-0000-000000000097', true);
+SELECT pg_temp.fail_if((SELECT count(*) FROM public.rpc_get_node_load_by_period('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31')) = 0, 'period superadmin lee');
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.fail_if((SELECT count(*) FROM public.rpc_get_node_load_by_period('a0000000-0000-0000-0000-000000000001', '2027-03-01', '2027-03-31')) = 0, 'period propia cuenta lee');
 ROLLBACK;

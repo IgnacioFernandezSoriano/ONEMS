@@ -115,13 +115,21 @@ CREATE FUNCTION public.rpc_get_node_load_by_period(p_account_id uuid, p_start_da
   p_city_filter_ids uuid[] DEFAULT NULL, p_city_filter_mode text DEFAULT NULL, p_product_id uuid DEFAULT NULL)
  RETURNS TABLE(account_id uuid, node_id uuid, node_code text, panelist_name text, city_name text, city_id uuid, week_number integer, week_start_date date, week_end_date date, shipment_count integer, sent_count integer, received_count integer, pending_count integer, city_weekly_avg numeric, city_weekly_stddev numeric, city_weekly_total integer, city_node_count integer, city_period_avg numeric, city_period_stddev numeric, city_period_total integer, total_weeks_in_period integer, saturation_level text, load_percentage numeric, excess_load numeric, reference_load numeric, deviation_threshold numeric, node_period_avg numeric)
  LANGUAGE plpgsql
+ STABLE
  SECURITY DEFINER
+ SET search_path = public
 AS $function$
 DECLARE
   v_total_weeks INTEGER;
   v_high_threshold NUMERIC;
   v_saturated_threshold NUMERIC;
 BEGIN
+  -- Guarda de cuenta (igual que rpc_get_node_load_by_day): con sesion de usuario solo miembros de la cuenta o superadmin.
+  IF auth.uid() IS NOT NULL AND NOT public.is_superadmin()
+     AND p_account_id IS DISTINCT FROM (SELECT p.account_id FROM public.profiles p WHERE p.id = auth.uid()) THEN
+    RAISE EXCEPTION 'No autorizado para esta cuenta' USING ERRCODE = '42501';
+  END IF;
+
   -- Calculate total weeks in the period
   v_total_weeks := CEIL((p_end_date - p_start_date + 1) / 7.0);
 
@@ -188,7 +196,7 @@ BEGIN
       END) AS pending_count
     FROM weeks_numbered w
     CROSS JOIN nodes n
-    LEFT JOIN panelists pan ON pan.node_id = n.id AND pan.status = 'active'
+    LEFT JOIN panelists pan ON pan.node_id = n.id AND pan.status = 'active' AND pan.account_id = p_account_id
     LEFT JOIN allocation_plan_details apd ON
       apd.origin_node_id = n.id AND
       apd.account_id = p_account_id AND
