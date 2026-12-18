@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,Sin panelista en el nodo de destino
 lb2.deferred.reason.no_valid_day,Sin día válido en el plan
 lb2.deferred.reason.pobox_absent_unavailable,Posible retraso de recepción por vacaciones del panelista
 lb2.deferred.reason.pobox_absent_no_visit,Posible retraso de recepción: el panelista no fue al apartado el día anterior
+lb2.deferred.reason.daily_cap,Tope diario por nodo alcanzado
 lb2.deferred.empty,No hay ítems de prueba por compensar.
 lb2.deferred.badge_tooltip,Ítems de prueba por compensar pendientes de reintroducir
 lb2.warning.deferred_removed,Ítems de prueba quitados del plan y anotados como ítems por compensar.

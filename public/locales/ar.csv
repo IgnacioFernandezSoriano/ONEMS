@@ -3203,6 +3203,7 @@ lb2.deferred.reason.dest_no_panelist,لا يوجد مشارك في عقدة ال
 lb2.deferred.reason.no_valid_day,لا يوجد يوم صالح في الخطة
 lb2.deferred.reason.pobox_absent_unavailable,احتمال تأخر الاستلام بسبب غياب المشارك
 lb2.deferred.reason.pobox_absent_no_visit,احتمال تأخر الاستلام: لم يزر المشارك صندوق البريد في اليوم السابق
+lb2.deferred.reason.daily_cap,تم بلوغ الحد اليومي للعقدة
 lb2.deferred.empty,لا توجد بعائث اختبار مطلوب تعويضها.
 lb2.deferred.badge_tooltip,بعائث اختبار مطلوب تعويضها في انتظار إعادة إدراجها
 lb2.warning.deferred_removed,بعائث اختبار أزيلت من الخطة وسجلت كبعائث مطلوب تعويضها.

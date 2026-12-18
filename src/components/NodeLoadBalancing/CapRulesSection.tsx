@@ -16,6 +16,12 @@ interface CapRulesSectionProps {
 
 const FOCUS = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1';
 const KNOWN_ERRORS = ['no_cities', 'invalid_max', 'invalid_mode', 'city_not_in_account', 'invalid_rules'];
+const KNOWN_MODES: CityFilterMode[] = ['only_between', 'except_between', 'exclude'];
+
+// Una regla corrupta en la BD (city_ids no array, modo desconocido) no debe romper la pantalla.
+const idsOf = (r: CapRule): string[] =>
+  Array.isArray(r.city_ids) ? r.city_ids.filter((id): id is string => typeof id === 'string') : [];
+const isKnownMode = (m: unknown): m is CityFilterMode => KNOWN_MODES.includes(m as CityFilterMode);
 
 interface Draft {
   index: number | null; // null = new rule
@@ -34,7 +40,7 @@ export function CapRulesSection({ rules, cities, regions, onSave, locked = false
   const cityName = new Map(cities.map((c) => [c.id, c.name]));
 
   const errorText = (code?: string) =>
-    code && KNOWN_ERRORS.includes(code) ? t(`lb2.caps.error.${code}`) : (code ?? 'Error');
+    t(`lb2.caps.error.${code && KNOWN_ERRORS.includes(code) ? code : 'invalid_rules'}`);
 
   const persist = async (next: CapRule[]) => {
     setSaving(true);
@@ -54,9 +60,9 @@ export function CapRulesSection({ rules, cities, regions, onSave, locked = false
     const r = index === null ? null : rules[index];
     setDraft({
       index,
-      cityIds: new Set(r?.city_ids ?? []),
-      mode: r?.mode ?? 'only_between',
-      max: r ? String(r.max_per_node_day) : '',
+      cityIds: new Set(r ? idsOf(r) : []),
+      mode: r && isKnownMode(r.mode) ? r.mode : 'only_between',
+      max: r && r.max_per_node_day != null ? String(r.max_per_node_day) : '',
     });
   };
 
@@ -83,7 +89,7 @@ export function CapRulesSection({ rules, cities, regions, onSave, locked = false
   };
 
   const citiesLabel = (r: CapRule) => {
-    const names = r.city_ids.map((id) => cityName.get(id) ?? id);
+    const names = idsOf(r).map((id) => cityName.get(id) ?? id);
     const shown = names.slice(0, 2).join(', ');
     return names.length > 2 ? `${shown} (+${names.length - 2})` : shown;
   };
@@ -123,8 +129,8 @@ export function CapRulesSection({ rules, cities, regions, onSave, locked = false
             {rules.map((r, i) => (
               <tr key={r.id ?? i} className="border-b border-gray-100">
                 <td className="py-1 pr-2">{citiesLabel(r)}</td>
-                <td className="py-1 pr-2">{t(`lb2.caps.city_filter.mode_${r.mode}`)}</td>
-                <td className="py-1 pr-2">{r.max_per_node_day}</td>
+                <td className="py-1 pr-2">{isKnownMode(r.mode) ? t(`lb2.caps.city_filter.mode_${r.mode}`) : '—'}</td>
+                <td className="py-1 pr-2">{typeof r.max_per_node_day === 'number' || typeof r.max_per_node_day === 'string' ? String(r.max_per_node_day) : '—'}</td>
                 {!readOnly && (
                   <td className="py-1 text-right whitespace-nowrap">
                     <button type="button" disabled={disabled || !!draft} onClick={() => startEdit(i)}

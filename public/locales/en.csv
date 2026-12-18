@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,No panellist at destination node
 lb2.deferred.reason.no_valid_day,No valid day in the plan
 lb2.deferred.reason.pobox_absent_unavailable,Possible late receipt: panellist on leave
 lb2.deferred.reason.pobox_absent_no_visit,Possible late receipt: panellist did not visit the PO box the day before
+lb2.deferred.reason.daily_cap,Daily cap per node reached
 lb2.deferred.empty,There are no test items to compensate.
 lb2.deferred.badge_tooltip,Test items to compensate waiting to be reintroduced
 lb2.warning.deferred_removed,Test items removed from the plan and recorded as test items to compensate.

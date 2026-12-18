@@ -144,7 +144,8 @@ const WarningsList: React.FC<{ result: BalanceResult }> = ({ result }) => {
       <ul className="space-y-1 text-sm text-orange-800">
         {warnings.map((w, i) => {
           const key = `lb2.warning.${w.code}`;
-          const label = t(key);
+          // vars: algunos avisos llevan {count} en el texto (p. ej. over_cap_weekly_policy)
+          const label = t(key, { count: w.count });
           return (
             <li key={`${w.code}-${i}`}>
               {label && label !== key ? label : w.code} ({w.count}){w.detail ? ` - ${w.detail}` : ''}

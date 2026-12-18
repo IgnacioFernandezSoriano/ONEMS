@@ -3203,6 +3203,7 @@ lb2.deferred.reason.dest_no_panelist,Aucun panéliste au nœud de destination
 lb2.deferred.reason.no_valid_day,Aucun jour valide dans le plan
 lb2.deferred.reason.pobox_absent_unavailable,Réception possiblement tardive : panéliste absent
 lb2.deferred.reason.pobox_absent_no_visit,Réception possiblement tardive : le panéliste n'est pas passé à la boîte postale la veille
+lb2.deferred.reason.daily_cap,Plafond journalier par nœud atteint
 lb2.deferred.empty,Il n’y a aucun envoi-test à compenser.
 lb2.deferred.badge_tooltip,Envois-test à compenser en attente de réintroduction
 lb2.warning.deferred_removed,Envois-test retirés du plan et enregistrés comme envois-test à compenser.

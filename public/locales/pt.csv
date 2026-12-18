@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,Sem painelista no nó de destino
 lb2.deferred.reason.no_valid_day,Sem dia válido no plano
 lb2.deferred.reason.pobox_absent_unavailable,Possível receção tardia: painelista de baixa
 lb2.deferred.reason.pobox_absent_no_visit,Possível receção tardia: o painelista não visitou a caixa postal no dia anterior
+lb2.deferred.reason.daily_cap,Limite diário por nó atingido
 lb2.deferred.empty,Não há objetos de teste a compensar.
 lb2.deferred.badge_tooltip,Objetos de teste a compensar à espera de serem reintroduzidos
 lb2.warning.deferred_removed,Objetos de teste retirados do plano e registados como objetos de teste a compensar.

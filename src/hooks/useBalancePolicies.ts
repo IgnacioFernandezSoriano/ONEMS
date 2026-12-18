@@ -85,7 +85,10 @@ export function useBalancePolicies() {
     ]).then(([{ data, error }, prods, caps]) => {
       if (isStale()) return
       if (caps.error) console.warn('[useBalancePolicies] rpc_get_balance_cap_rules no disponible:', caps.error)
-      setCapRules(caps.error ? [] : ((caps.data as CapRule[] | null) ?? []))
+      // Tolerante a un dato corrupto en la BD: solo un array de objetos (cada regla se pinta de forma defensiva)
+      setCapRules(caps.error || !Array.isArray(caps.data)
+        ? []
+        : (caps.data as unknown[]).filter((r): r is CapRule => !!r && typeof r === 'object' && !Array.isArray(r)))
       if (!prods.error) {
         setProducts(
           (prods.data ?? [])

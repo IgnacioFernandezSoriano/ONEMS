@@ -24,6 +24,7 @@ const FILTER_KEYS = [
     'over_cap_weekly_policy', 'over_cap_total'].map(k => `lb2.caps.preview.${k}`),
   'lb2.warning.over_cap_unfixable', 'lb2.warning.over_cap_outside_filter', 'lb2.warning.over_cap_weekly_policy',
   'lb2.caps.over_cap_cell',
+  'lb2.deferred.reason.daily_cap',
 ]
 
 describe('lb2.caps i18n', () => {
