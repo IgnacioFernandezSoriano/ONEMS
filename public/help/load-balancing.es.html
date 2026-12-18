@@ -232,6 +232,8 @@
       <a href="#screen">Dónde está y qué contiene</a>
       <a href="#policies">Políticas de equilibrado</a>
       <a href="#filters">Periodo y criterios</a>
+      <a href="#filters-city-product">Filtros de ciudades y producto</a>
+      <a href="#caps">Topes diarios por nodo</a>
       <a href="#city-card">La tarjeta de cada ciudad</a>
       <a href="#deferred">Ítems de prueba por compensar</a>
       <h3>Cómo hacerlo</h3>
@@ -357,6 +359,59 @@
       </table></div>
       <div class="callout info">La referencia y la tolerancia <strong>solo sirven para colorear y avisar</strong>. El cálculo del equilibrado no las usa: siempre reparte por igual entre los nodos válidos.</div>
       <p><span class="btn">Restablecer</span> vuelve a los valores iniciales, incluido el fence.</p>
+    </section>
+
+    <section id="filters-city-product">
+      <h2>Filtros de ciudades y producto</h2>
+      <p>Sobre el periodo y los criterios hay un filtro opcional que limita <strong>qué se muestra y qué se equilibra</strong>, incluido <strong>Equilibrar todas las ciudades</strong>. Tiene dos partes:</p>
+      <ul>
+        <li><strong>Ciudades</strong>: elija las ciudades y uno de los tres modos, los mismos que en el Generador del plan de envíos:
+          <ul>
+            <li><strong>Solo rutas entre ellas</strong>: solo se muestran y equilibran los ítems de prueba enviados de una ciudad elegida a otra ciudad elegida.</li>
+            <li><strong>Todas las rutas menos entre ellas</strong>: se muestran y equilibran todos salvo los enviados entre las ciudades elegidas.</li>
+            <li><strong>Excluirlas del todo</strong>: solo se muestran y equilibran los que ni salen de ni llegan a una ciudad elegida.</li>
+          </ul>
+        </li>
+        <li><strong>Producto</strong>: un producto concreto o <em>Todos los productos</em>.</li>
+      </ul>
+      <p>El filtro no actúa hasta que pulsa el botón <span class="btn">Aplicar</span>. Cuando está activo, un resumen lo indica (<em>Filtro activo: modo, n ciudades, producto</em>).</p>
+      <div class="callout info"><strong>Los topes siempre cuentan todo.</strong> Con un filtro activo, los ítems de prueba que quedan fuera de él no se tocan nunca. Si uno de ellos provoca que un nodo supere su tope, la vista previa lo avisa como <em>Días de nodo por encima del tope por muestras fuera del filtro</em> y no se corrige.</div>
+    </section>
+
+    <section id="caps">
+      <h2>Topes diarios por nodo</h2>
+      <p>Un <strong>tope</strong> limita cuántos ítems de prueba puede enviar un nodo (panelista) en un mismo día. Se definen como reglas en la sección <strong>Topes diarios por nodo</strong> de la pantalla (botón <span class="btn">Añadir regla</span>).</p>
+      <p>Cada regla tiene:</p>
+      <ul>
+        <li><strong>Ciudades</strong>: las ciudades a las que se aplica, con los mismos tres modos de arriba.</li>
+        <li><strong>Cuenta</strong> (qué rutas cuenta el tope): <em>Solo rutas entre ellas</em>, <em>Todas las rutas menos entre ellas</em> o <em>Excluirlas del todo</em>.</li>
+        <li><strong>Máximo por nodo y día</strong>: un número entero de 1 o más. El máximo es para cada nodo, no para la ciudad.</li>
+      </ul>
+      <p>Las reglas son <strong>por cuenta</strong> y se aplican <strong>siempre</strong> que se equilibra desde la pantalla, haya o no filtro.</p>
+      <h3>Qué cuenta para un tope</h3>
+      <p>Cuentan los ítems de prueba <strong>no cancelados</strong> de los planes <strong>activos</strong>, de cualquier producto, <strong>incluidos los ya enviados</strong>.</p>
+      <h3>Qué pasa cuando un día supera el tope</h3>
+      <ol class="steps">
+        <li>Se <strong>cancelan los ítems de relleno POBOX</strong> de ese día.</li>
+        <li>Los ítems de prueba del plan pasan al <strong>día más cercano con hueco</strong>, dentro del mismo mes y del plan.</li>
+        <li>Si no hay hueco, van a <a href="#deferred">Ítems de prueba por compensar</a> (aplazados).</li>
+      </ol>
+      <ul>
+        <li>Los ítems de prueba del plan <strong>nunca se borran</strong>. POBOX <strong>nunca crea relleno</strong> en un nodo y día que ya están en el tope.</li>
+        <li>En las ciudades con la política de fechas <strong>Semanal</strong> los topes solo se informan, no se corrigen (<em>Días de nodo por encima del tope (política semanal)</em>).</li>
+        <li>El agente de operaciones diarias respeta los topes al rellenar días POBOX, pero nunca mueve ni aplaza ítems del plan.</li>
+      </ul>
+      <p>En la vista de día, los nodos-día por encima del tope se marcan en <strong>rojo</strong> (<em>Por encima del tope diario</em>). La vista previa muestra los contadores de <strong>Topes diarios</strong>: <em>Muestras POBOX canceladas</em>, <em>Muestras del plan movidas</em>, <em>Muestras del plan aplazadas</em>, <em>Días de nodo aún por encima del tope</em> y <em>Días de nodo sobre el tope</em>. Los mismos contadores aparecen en la tabla de Equilibrar todas las ciudades.</p>
+      <h3>Ejemplo: Kenia</h3>
+      <p>En Kenia se quiere que cada panelista de la zona metropolitana de Nairobi envíe como máximo 1 ítem de prueba al día dentro del área metropolitana y 1 al día fuera de ella. Se crean dos reglas con las ciudades metropolitanas de Nairobi:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Regla</th><th>Cuenta</th><th>Máximo por nodo y día</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Solo rutas entre ellas</td><td>1</td></tr>
+          <tr><td>2</td><td>Todas las rutas menos entre ellas</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok">Resultado: cada panelista metropolitano envía como máximo 1 al día dentro del área metropolitana y 1 al día fuera de ella, y cualquier otro panelista, como máximo 1 al día.</div>
     </section>
 
     <section id="city-card">
