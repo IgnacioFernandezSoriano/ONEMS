@@ -305,6 +305,23 @@ const AllBody: React.FC<{ results: BalanceCityResult[] }> = ({ results }) => {
   }
   const totals = totalsForAllCities(results);
   const th = 'px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider';
+  const okRows = results.filter((row) => !isCityFailed(row) && row.result);
+  const showCaps = okRows.some((row) => (row.result!.caps?.rules ?? 0) > 0);
+  const overCap = (r: BalanceResult) =>
+    (r.caps?.over_cap_unfixable ?? 0) + (r.caps?.over_cap_outside_filter ?? 0) + (r.caps?.over_cap_weekly_policy ?? 0);
+  const capTotals = okRows.reduce(
+    (a, row) => {
+      const c = row.result!.caps;
+      return {
+        poboxCancelled: a.poboxCancelled + (c?.pobox_cancelled ?? 0),
+        planMoved: a.planMoved + (c?.plan_moved ?? 0),
+        planDeferred: a.planDeferred + (c?.plan_deferred ?? 0),
+        overCap: a.overCap + overCap(row.result!),
+      };
+    },
+    { poboxCancelled: 0, planMoved: 0, planDeferred: 0, overCap: 0 }
+  );
+  const capCols = showCaps ? 4 : 0;
   return (
     <div className="overflow-x-auto border border-gray-200 rounded-lg">
       <table className="min-w-full divide-y divide-gray-200">
@@ -323,6 +340,14 @@ const AllBody: React.FC<{ results: BalanceCityResult[] }> = ({ results }) => {
             <th className={`${th} text-center`}>{t('lb2.deferred.reassigned_dest')}</th>
             <th className={`${th} text-center`}>{t('lb2.deferred.reintroduced')}</th>
             <th className={`${th} text-center`}>{t('lb2.deferred.waiting')}</th>
+            {showCaps && (
+              <>
+                <th className={`${th} text-center`}>{t('lb2.caps.preview.pobox_cancelled')}</th>
+                <th className={`${th} text-center`}>{t('lb2.caps.preview.plan_moved')}</th>
+                <th className={`${th} text-center`}>{t('lb2.caps.preview.plan_deferred')}</th>
+                <th className={`${th} text-center`}>{t('lb2.caps.preview.over_cap_total')}</th>
+              </>
+            )}
             <th className={`${th} text-center`}>{t('lb2.warnings_title')}</th>
           </tr>
         </thead>
@@ -333,7 +358,7 @@ const AllBody: React.FC<{ results: BalanceCityResult[] }> = ({ results }) => {
               return (
                 <tr key={row.cityId} className="bg-red-50">
                   <td className="px-3 py-2 text-sm font-medium text-red-800">{row.cityName}</td>
-                  <td colSpan={11} className="px-3 py-2 text-sm text-red-700">
+                  <td colSpan={11 + capCols} className="px-3 py-2 text-sm text-red-700">
                     {t('lb2.city_failed', { city: row.cityName })}{msg ? `: ${msg}` : ''}
                   </td>
                 </tr>
@@ -355,6 +380,14 @@ const AllBody: React.FC<{ results: BalanceCityResult[] }> = ({ results }) => {
                 <td className="px-3 py-2 text-center text-sm">{r.deferred?.reassigned_dest ?? 0}</td>
                 <td className="px-3 py-2 text-center text-sm">{r.deferred?.reintroduced ?? 0}</td>
                 <td className="px-3 py-2 text-center text-sm">{r.deferred?.waiting ?? 0}</td>
+                {showCaps && (
+                  <>
+                    <td className="px-3 py-2 text-center text-sm">{r.caps?.pobox_cancelled ?? 0}</td>
+                    <td className="px-3 py-2 text-center text-sm">{r.caps?.plan_moved ?? 0}</td>
+                    <td className="px-3 py-2 text-center text-sm">{r.caps?.plan_deferred ?? 0}</td>
+                    <td className="px-3 py-2 text-center text-sm">{overCap(r)}</td>
+                  </>
+                )}
                 <td className="px-3 py-2 text-center text-sm">{(r.warnings || []).length}</td>
               </tr>
             );
@@ -371,6 +404,14 @@ const AllBody: React.FC<{ results: BalanceCityResult[] }> = ({ results }) => {
             <td className="px-3 py-2 text-center text-sm">{totals.deferredReassignedDest}</td>
             <td className="px-3 py-2 text-center text-sm">{totals.deferredReintroduced}</td>
             <td className="px-3 py-2 text-center text-sm">{totals.deferredWaiting}</td>
+            {showCaps && (
+              <>
+                <td className="px-3 py-2 text-center text-sm">{capTotals.poboxCancelled}</td>
+                <td className="px-3 py-2 text-center text-sm">{capTotals.planMoved}</td>
+                <td className="px-3 py-2 text-center text-sm">{capTotals.planDeferred}</td>
+                <td className="px-3 py-2 text-center text-sm">{capTotals.overCap}</td>
+              </>
+            )}
             <td className="px-3 py-2 text-center text-sm">{totals.warnings}</td>
           </tr>
         </tbody>

@@ -21,7 +21,7 @@ const FILTER_KEYS = [
   ...CITY_FILTER.map(k => `lb2.filter.city_filter.${k}`),
   'lb2.caps.preview_title',
   ...['pobox_cancelled', 'plan_moved', 'plan_deferred', 'over_cap_unfixable', 'over_cap_outside_filter',
-    'over_cap_weekly_policy'].map(k => `lb2.caps.preview.${k}`),
+    'over_cap_weekly_policy', 'over_cap_total'].map(k => `lb2.caps.preview.${k}`),
   'lb2.warning.over_cap_unfixable', 'lb2.warning.over_cap_outside_filter', 'lb2.warning.over_cap_weekly_policy',
   'lb2.caps.over_cap_cell',
 ]

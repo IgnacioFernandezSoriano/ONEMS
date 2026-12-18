@@ -6135,7 +6135,7 @@ lb2.filter.city_filter.mode_except_between,Todas las rutas menos entre ellas
 lb2.filter.city_filter.mode_except_between_help,Muestra y balancea todas las muestras salvo las enviadas entre las ciudades seleccionadas.
 lb2.filter.city_filter.mode_exclude,Excluirlas del todo
 lb2.filter.city_filter.mode_exclude_help,Muestra y balancea solo las muestras que ni salen de ni llegan a una ciudad seleccionada.
-lb2.filter.city_filter.none_selected_hint,Ninguna ciudad seleccionada: selecciona al menos una.
+lb2.filter.city_filter.none_selected_hint,Ninguna ciudad seleccionada: sin filtro de ciudades.
 lb2.caps.preview_title,Topes diarios
 lb2.caps.preview.pobox_cancelled,Muestras POBOX canceladas
 lb2.caps.preview.plan_moved,Muestras del plan movidas
@@ -6147,3 +6147,4 @@ lb2.warning.over_cap_unfixable,Algunos días de nodo siguen por encima del tope 
 lb2.warning.over_cap_outside_filter,"Algunos días de nodo superan el tope diario por muestras fuera del filtro, que no se tocaron."
 lb2.warning.over_cap_weekly_policy,"Esta ciudad usa la política de fechas semanal: los topes diarios no se corrigen, {count} días de nodo superan el tope."
 lb2.caps.over_cap_cell,Por encima del tope diario
+lb2.caps.preview.over_cap_total,Días de nodo sobre el tope

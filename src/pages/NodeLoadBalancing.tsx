@@ -94,6 +94,13 @@ export default function NodeLoadBalancing() {
   const [draftMode, setDraftMode] = useState<CityFilterMode>('only_between');
   const [draftProduct, setDraftProduct] = useState<string>('');
   const [appliedFilter, setAppliedFilter] = useState<BalanceFilter | null>(null);
+  // Los ids de ciudad/producto son de la cuenta: al cambiar de cuenta se descarta todo el filtro.
+  useEffect(() => {
+    setDraftCities(new Set());
+    setDraftMode('only_between');
+    setDraftProduct('');
+    setAppliedFilter(null);
+  }, [effectiveAccountId]);
   const draftFilter = (): BalanceFilter | null =>
     draftCities.size === 0 && !draftProduct
       ? null

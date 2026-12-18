@@ -6135,7 +6135,7 @@ lb2.filter.city_filter.mode_except_between,All routes except between them
 lb2.filter.city_filter.mode_except_between_help,Shows and balances every test item except those sent between the selected cities.
 lb2.filter.city_filter.mode_exclude,Exclude them completely
 lb2.filter.city_filter.mode_exclude_help,Shows and balances only test items that neither leave from nor arrive at a selected city.
-lb2.filter.city_filter.none_selected_hint,No cities selected: select at least one city.
+lb2.filter.city_filter.none_selected_hint,No cities selected: no city filter applied.
 lb2.caps.preview_title,Daily caps
 lb2.caps.preview.pobox_cancelled,POBOX test items cancelled
 lb2.caps.preview.plan_moved,Plan test items moved
@@ -6147,3 +6147,4 @@ lb2.warning.over_cap_unfixable,Some node-days remain above the daily cap and cou
 lb2.warning.over_cap_outside_filter,"Some node-days are above the daily cap because of test items outside the filter, which were not touched."
 lb2.warning.over_cap_weekly_policy,"This city uses the weekly date policy: daily caps are not corrected, {count} node-days are above the cap."
 lb2.caps.over_cap_cell,Above the daily cap
+lb2.caps.preview.over_cap_total,Node-days above the cap

@@ -6135,7 +6135,7 @@ lb2.filter.city_filter.mode_except_between,Todas as rotas exceto entre elas
 lb2.filter.city_filter.mode_except_between_help,Mostra e equilibra todas as amostras exceto as enviadas entre as cidades selecionadas.
 lb2.filter.city_filter.mode_exclude,Excluí-las completamente
 lb2.filter.city_filter.mode_exclude_help,Mostra e equilibra apenas as amostras que nem saem de nem chegam a uma cidade selecionada.
-lb2.filter.city_filter.none_selected_hint,Nenhuma cidade selecionada: selecione pelo menos uma.
+lb2.filter.city_filter.none_selected_hint,Nenhuma cidade selecionada: sem filtro de cidades.
 lb2.caps.preview_title,Limites diários
 lb2.caps.preview.pobox_cancelled,Amostras POBOX canceladas
 lb2.caps.preview.plan_moved,Amostras do plano movidas
@@ -6147,3 +6147,4 @@ lb2.warning.over_cap_unfixable,Alguns dias de nó continuam acima do limite diá
 lb2.warning.over_cap_outside_filter,"Alguns dias de nó excedem o limite diário por amostras fora do filtro, que não foram alteradas."
 lb2.warning.over_cap_weekly_policy,"Esta cidade usa a política de datas semanal: os limites diários não são corrigidos, {count} dias de nó excedem o limite."
 lb2.caps.over_cap_cell,Acima do limite diário
+lb2.caps.preview.over_cap_total,Dias de nó acima do limite

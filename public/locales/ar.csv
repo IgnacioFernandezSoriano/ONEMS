@@ -6127,7 +6127,7 @@ lb2.filter.city_filter.mode_except_between,جميع المسارات ما عدا
 lb2.filter.city_filter.mode_except_between_help,يعرض ويوازن كل عناصر الاختبار باستثناء المرسلة بين المدن المحددة.
 lb2.filter.city_filter.mode_exclude,استبعادها بالكامل
 lb2.filter.city_filter.mode_exclude_help,يعرض ويوازن فقط عناصر الاختبار التي لا تغادر مدينة محددة ولا تصل إليها.
-lb2.filter.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: حدد مدينة واحدة على الأقل.
+lb2.filter.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: لا يوجد مرشح للمدن.
 lb2.caps.preview_title,الحدود اليومية
 lb2.caps.preview.pobox_cancelled,عناصر اختبار POBOX الملغاة
 lb2.caps.preview.plan_moved,عناصر اختبار الخطة المنقولة
@@ -6139,3 +6139,4 @@ lb2.warning.over_cap_unfixable,بعض أيام العقد لا تزال فوق �
 lb2.warning.over_cap_outside_filter,بعض أيام العقد تتجاوز الحد اليومي بسبب عناصر اختبار خارج المرشح لم يتم تعديلها.
 lb2.warning.over_cap_weekly_policy,تستخدم هذه المدينة سياسة التواريخ الأسبوعية: لا يتم تصحيح الحدود اليومية، و{count} من أيام العقد فوق الحد.
 lb2.caps.over_cap_cell,فوق الحد اليومي
+lb2.caps.preview.over_cap_total,أيام العقد فوق الحد

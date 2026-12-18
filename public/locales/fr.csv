@@ -6127,7 +6127,7 @@ lb2.filter.city_filter.mode_except_between,Toutes les routes sauf entre elles
 lb2.filter.city_filter.mode_except_between_help,Affiche et équilibre tous les envois de test sauf ceux envoyés entre les villes sélectionnées.
 lb2.filter.city_filter.mode_exclude,Les exclure complètement
 lb2.filter.city_filter.mode_exclude_help,Affiche et équilibre uniquement les envois de test qui ne partent pas d'une ville sélectionnée et n'y arrivent pas.
-lb2.filter.city_filter.none_selected_hint,Aucune ville sélectionnée : sélectionnez-en au moins une.
+lb2.filter.city_filter.none_selected_hint,Aucune ville sélectionnée : aucun filtre de ville appliqué.
 lb2.caps.preview_title,Plafonds quotidiens
 lb2.caps.preview.pobox_cancelled,Envois de test POBOX annulés
 lb2.caps.preview.plan_moved,Envois de test du plan déplacés
@@ -6139,3 +6139,4 @@ lb2.warning.over_cap_unfixable,Certains jours de nœud restent au-dessus du plaf
 lb2.warning.over_cap_outside_filter,"Certains jours de nœud dépassent le plafond quotidien à cause d'envois de test hors filtre, qui n'ont pas été modifiés."
 lb2.warning.over_cap_weekly_policy,"Cette ville utilise la politique de dates hebdomadaire : les plafonds quotidiens ne sont pas corrigés, {count} jours de nœud dépassent le plafond."
 lb2.caps.over_cap_cell,Au-dessus du plafond quotidien
+lb2.caps.preview.over_cap_total,Jours de nœud au-dessus du plafond
