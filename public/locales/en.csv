@@ -3229,6 +3229,45 @@ lb2.pobox_shares_total,Total: {total}%
 lb2.pobox_shares_sum_error,Percentages must add up to 100 (or all 0).
 lb2.pobox_shares_saved,Split saved.
 lb2.pobox_shares_no_products,No products with an active plan.
+lb2.caps.title,Daily caps per node
+lb2.caps.help,"Limit how many test items a node (panellist) can send per day. A rule applies to the cities you choose; balancing never moves a plan test item because of a cap, it only removes POBOX filler items."
+lb2.caps.add_rule,Add rule
+lb2.caps.edit_rule,Edit rule
+lb2.caps.delete_rule,Delete rule
+lb2.caps.col_cities,Cities
+lb2.caps.col_mode,Counts
+lb2.caps.col_max,Max per node and day
+lb2.caps.max_label,Maximum test items per node and day
+lb2.caps.empty,No caps: nodes can send any number of test items per day.
+lb2.caps.save,Save
+lb2.caps.cancel,Cancel
+lb2.caps.delete_confirm,Delete this cap rule?
+lb2.caps.saved,Cap rules saved.
+lb2.caps.error.no_cities,Select at least one city for the rule.
+lb2.caps.error.invalid_max,The maximum must be a whole number of 1 or more.
+lb2.caps.error.invalid_mode,The route mode is not valid.
+lb2.caps.error.city_not_in_account,A selected city does not belong to this account.
+lb2.caps.error.invalid_rules,The cap rules are not valid.
+lb2.caps.city_filter.title,Cities of the rule
+lb2.caps.city_filter.selected_count,{selected} of {total} selected
+lb2.caps.city_filter.search_placeholder,Search city by name or code...
+lb2.caps.city_filter.select_all,All
+lb2.caps.city_filter.select_none,None
+lb2.caps.city_filter.invert,Invert
+lb2.caps.city_filter.select_results,Select results ({count})
+lb2.caps.city_filter.unselect_results,Unselect results ({count})
+lb2.caps.city_filter.by_region,Select by region...
+lb2.caps.city_filter.by_class,By class:
+lb2.caps.city_filter.remove_city,Remove {city}
+lb2.caps.city_filter.no_results,No city matches the search.
+lb2.caps.city_filter.mode_label,Which test items the limit counts
+lb2.caps.city_filter.mode_only_between,Only routes between them
+lb2.caps.city_filter.mode_only_between_help,Counts only test items sent from one selected city to another selected city.
+lb2.caps.city_filter.mode_except_between,All routes except between them
+lb2.caps.city_filter.mode_except_between_help,Counts every test item except those sent between the selected cities.
+lb2.caps.city_filter.mode_exclude,Exclude them completely
+lb2.caps.city_filter.mode_exclude_help,Counts only test items that neither leave from nor arrive at a selected city.
+lb2.caps.city_filter.none_selected_hint,No cities selected: select at least one city.
 help_center.doc.load_balancing.title,Workload balancing
 help_center.doc.load_balancing.desc,"What workload balancing is, how to use the screen step by step and how ONEMS decides the day and node of each test item."
 lb2.level.normal,Normal

@@ -3221,6 +3221,45 @@ lb2.pobox_shares_total,المجموع: {total}%
 lb2.pobox_shares_sum_error,يجب أن يكون مجموع النسب 100 (أو الكل 0).
 lb2.pobox_shares_saved,تم حفظ التوزيع.
 lb2.pobox_shares_no_products,لا توجد منتجات بخطة نشطة.
+lb2.caps.title,الحدود اليومية لكل عقدة
+lb2.caps.help,يحدد عدد عناصر الاختبار التي يمكن للعقدة (المشارك) إرسالها يوميًا. تنطبق كل قاعدة على المدن التي تختارها؛ ولا ينقل التوازن أبدًا عنصرًا من الخطة بسبب حد، بل يزيل فقط عناصر الحشو POBOX.
+lb2.caps.add_rule,إضافة قاعدة
+lb2.caps.edit_rule,تعديل القاعدة
+lb2.caps.delete_rule,حذف القاعدة
+lb2.caps.col_cities,المدن
+lb2.caps.col_mode,يحتسب
+lb2.caps.col_max,الحد الأقصى لكل عقدة ويوم
+lb2.caps.max_label,الحد الأقصى لعناصر الاختبار لكل عقدة ويوم
+lb2.caps.empty,لا توجد حدود: يمكن للعقد إرسال أي عدد من عناصر الاختبار يوميًا.
+lb2.caps.save,حفظ
+lb2.caps.cancel,إلغاء
+lb2.caps.delete_confirm,هل تريد حذف قاعدة الحد هذه؟
+lb2.caps.saved,تم حفظ قواعد الحد.
+lb2.caps.error.no_cities,حدد مدينة واحدة على الأقل للقاعدة.
+lb2.caps.error.invalid_max,يجب أن يكون الحد الأقصى عددًا صحيحًا يساوي 1 أو أكثر.
+lb2.caps.error.invalid_mode,وضع المسارات غير صالح.
+lb2.caps.error.city_not_in_account,مدينة محددة لا تنتمي إلى هذا الحساب.
+lb2.caps.error.invalid_rules,قواعد الحد غير صالحة.
+lb2.caps.city_filter.title,مدن القاعدة
+lb2.caps.city_filter.selected_count,{selected} من {total} محددة
+lb2.caps.city_filter.search_placeholder,ابحث عن مدينة بالاسم أو الرمز...
+lb2.caps.city_filter.select_all,الكل
+lb2.caps.city_filter.select_none,لا شيء
+lb2.caps.city_filter.invert,عكس
+lb2.caps.city_filter.select_results,تحديد النتائج ({count})
+lb2.caps.city_filter.unselect_results,إلغاء تحديد النتائج ({count})
+lb2.caps.city_filter.by_region,تحديد حسب المنطقة...
+lb2.caps.city_filter.by_class,حسب الفئة:
+lb2.caps.city_filter.remove_city,إزالة {city}
+lb2.caps.city_filter.no_results,لا توجد مدينة تطابق البحث.
+lb2.caps.city_filter.mode_label,عناصر الاختبار التي يحتسبها الحد
+lb2.caps.city_filter.mode_only_between,المسارات بينها فقط
+lb2.caps.city_filter.mode_only_between_help,يحتسب فقط عناصر الاختبار المرسلة من مدينة محددة إلى مدينة محددة أخرى.
+lb2.caps.city_filter.mode_except_between,جميع المسارات ما عدا بينها
+lb2.caps.city_filter.mode_except_between_help,يحتسب كل عناصر الاختبار باستثناء المرسلة بين المدن المحددة.
+lb2.caps.city_filter.mode_exclude,استبعادها بالكامل
+lb2.caps.city_filter.mode_exclude_help,يحتسب فقط عناصر الاختبار التي لا تغادر مدينة محددة ولا تصل إليها.
+lb2.caps.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: حدد مدينة واحدة على الأقل.
 help_center.doc.load_balancing.title,موازنة عبء عمل المشاركين
 help_center.doc.load_balancing.desc,ما هي الموازنة، وكيفية استخدام الشاشة خطوة بخطوة، وكيف يحدد ONEMS يوم كل بعيثة اختبار وعقدتها.
 lb2.level.normal,عادي

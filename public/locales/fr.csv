@@ -3221,6 +3221,45 @@ lb2.pobox_shares_total,Total : {total} %
 lb2.pobox_shares_sum_error,Les pourcentages doivent totaliser 100 (ou tous à 0).
 lb2.pobox_shares_saved,Répartition enregistrée.
 lb2.pobox_shares_no_products,Aucun produit avec un plan actif.
+lb2.caps.title,Plafonds quotidiens par nœud
+lb2.caps.help,"Limite le nombre d'envois de test qu'un nœud (panéliste) peut envoyer par jour. Chaque règle s'applique aux villes choisies ; l'équilibrage ne déplace jamais un envoi du plan à cause d'un plafond, il retire seulement les envois de remplissage POBOX."
+lb2.caps.add_rule,Ajouter une règle
+lb2.caps.edit_rule,Modifier la règle
+lb2.caps.delete_rule,Supprimer la règle
+lb2.caps.col_cities,Villes
+lb2.caps.col_mode,Compte
+lb2.caps.col_max,Maximum par nœud et par jour
+lb2.caps.max_label,Maximum d'envois de test par nœud et par jour
+lb2.caps.empty,Aucun plafond : les nœuds peuvent envoyer autant d'envois de test qu'ils veulent par jour.
+lb2.caps.save,Enregistrer
+lb2.caps.cancel,Annuler
+lb2.caps.delete_confirm,Supprimer cette règle de plafond ?
+lb2.caps.saved,Règles de plafond enregistrées.
+lb2.caps.error.no_cities,Sélectionnez au moins une ville pour la règle.
+lb2.caps.error.invalid_max,Le maximum doit être un nombre entier supérieur ou égal à 1.
+lb2.caps.error.invalid_mode,Le mode de routes n'est pas valide.
+lb2.caps.error.city_not_in_account,Une ville sélectionnée n'appartient pas à ce compte.
+lb2.caps.error.invalid_rules,Les règles de plafond ne sont pas valides.
+lb2.caps.city_filter.title,Villes de la règle
+lb2.caps.city_filter.selected_count,{selected} sur {total} sélectionnées
+lb2.caps.city_filter.search_placeholder,Rechercher une ville par nom ou code...
+lb2.caps.city_filter.select_all,Toutes
+lb2.caps.city_filter.select_none,Aucune
+lb2.caps.city_filter.invert,Inverser
+lb2.caps.city_filter.select_results,Sélectionner les résultats ({count})
+lb2.caps.city_filter.unselect_results,Désélectionner les résultats ({count})
+lb2.caps.city_filter.by_region,Sélectionner par région...
+lb2.caps.city_filter.by_class,Par classe :
+lb2.caps.city_filter.remove_city,Retirer {city}
+lb2.caps.city_filter.no_results,Aucune ville ne correspond à la recherche.
+lb2.caps.city_filter.mode_label,Quels envois de test le plafond compte
+lb2.caps.city_filter.mode_only_between,Uniquement les routes entre elles
+lb2.caps.city_filter.mode_only_between_help,Compte uniquement les envois de test envoyés d'une ville sélectionnée vers une autre ville sélectionnée.
+lb2.caps.city_filter.mode_except_between,Toutes les routes sauf entre elles
+lb2.caps.city_filter.mode_except_between_help,Compte tous les envois de test sauf ceux envoyés entre les villes sélectionnées.
+lb2.caps.city_filter.mode_exclude,Les exclure complètement
+lb2.caps.city_filter.mode_exclude_help,Compte uniquement les envois de test qui ne partent pas d'une ville sélectionnée et n'y arrivent pas.
+lb2.caps.city_filter.none_selected_hint,Aucune ville sélectionnée : sélectionnez-en au moins une.
 help_center.doc.load_balancing.title,Équilibrage de la charge des panélistes
 help_center.doc.load_balancing.desc,"Ce qu'est l'équilibrage, comment utiliser l'écran pas à pas et comment ONEMS choisit le jour et le nœud de chaque envoi-test."
 lb2.level.normal,Normal

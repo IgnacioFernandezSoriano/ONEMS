@@ -100,7 +100,7 @@ export default function NodeLoadBalancing() {
 
   const { weeklySchedule, setWorkingDay } = useAccountConfig();
   const { account: accountPolicy, cities: cityPolicies, poboxShares, updateAccountPolicy, updateCityPolicy,
-    savePoboxShares, effectiveFor } = useBalancePolicies();
+    savePoboxShares, effectiveFor, capRules, saveCapRules, selectorCities, regions: selectorRegions } = useBalancePolicies();
   const [scales, setScales] = useState<Record<string, LoadScale>>({});
   const dayDataByCity = useMemo(() => {
     const m = new Map<string, NodeDayLoad[]>();
@@ -570,6 +570,10 @@ export default function NodeLoadBalancing() {
         onChangeFence={setFenceUntil}
         poboxShares={poboxShares}
         onSavePoboxShares={savePoboxShares}
+        capRules={capRules}
+        onSaveCapRules={saveCapRules}
+        cities={selectorCities}
+        regions={selectorRegions}
         readOnly={readOnly}
       />
 

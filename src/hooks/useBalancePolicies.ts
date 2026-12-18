@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '../lib/latestRequest'
 import { effectivePolicy, type DatePolicy } from '../lib/workingDays'
-import { isUsable, PARENT_STATUS } from '../lib/activeMasters'
+import { isUsable, usableOnly, PARENT_STATUS } from '../lib/activeMasters'
+import type { City } from '../lib/types'
 import type { CapRule } from '../lib/balanceCaps'
 
 export interface AccountBalancePolicy {
@@ -46,6 +47,8 @@ export function useBalancePolicies() {
   const [poboxShares, setPoboxShares] = useState<PoboxProductShare[]>([])
   const [capRules, setCapRules] = useState<CapRule[]>([])
   const [products, setProducts] = useState<BalanceProduct[]>([])
+  const [selectorCities, setSelectorCities] = useState<City[]>([])
+  const [regions, setRegions] = useState<Array<{ id: string; name: string }>>([])
   const [loading, setLoading] = useState(true)
 
   const refetch = useCallback(async () => {
@@ -56,10 +59,24 @@ export function useBalancePolicies() {
       setPoboxShares([])
       setCapRules([])
       setProducts([])
+      setSelectorCities([])
+      setRegions([])
       setLoading(false)
       return
     }
     setLoading(true)
+    // Ciudades activas y regiones para los selectores de ciudades (reglas de tope, filtro de balanceo).
+    // No bloquean el resto: si fallan, el selector queda vacio.
+    Promise.all([
+      supabase.from('cities').select(`*, ${PARENT_STATUS.cities}`).eq('status', 'active').eq('account_id', accountId).order('name'),
+      supabase.from('regions').select('id, name').eq('status', 'active').eq('account_id', accountId).order('name'),
+    ]).then(([cts, regs]) => {
+      if (isStale()) return
+      if (cts.error) console.warn('[useBalancePolicies] ciudades del selector no disponibles:', cts.error)
+      if (regs.error) console.warn('[useBalancePolicies] regiones no disponibles:', regs.error)
+      setSelectorCities(cts.error ? [] : usableOnly(cts.data as unknown as City[]))
+      setRegions(regs.error ? [] : ((regs.data as Array<{ id: string; name: string }> | null) ?? []))
+    })
     // Reparto de POBOX por producto (no bloquea el resto si la RPC aun no existe)
     Promise.all([
       supabase.rpc('rpc_get_pobox_product_shares', { p_account_id: accountId }),
@@ -198,6 +215,6 @@ export function useBalancePolicies() {
 
   return {
     account, cities, poboxShares, updateAccountPolicy, updateCityPolicy, savePoboxShares, effectiveFor,
-    capRules, saveCapRules, products, loading, refetch,
+    capRules, saveCapRules, products, selectorCities, regions, loading, refetch,
   }
 }
