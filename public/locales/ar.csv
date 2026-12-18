@@ -4026,6 +4026,10 @@ hc.account_form.report_weekly_help,يحلل آخر 7 أيام.
 hc.account_form.report_month_day,يوم الشهر
 hc.account_form.report_monthly_help,يحلل من اليوم نفسه في الشهر السابق حتى أمس. في الأشهر الأقصر يُرسل في آخر يوم.
 hc.account_form.report_weekdays_required,اختر يومًا واحدًا على الأقل من أيام الأسبوع للتقرير الأسبوعي.
+hc.account_form.report_extra_cc,مستلمون إضافيون (نسخة)
+hc.account_form.report_extra_cc_help,"عناوين بريد إضافية تتلقى التقرير في النسخة، إلى جانب الأدوار المعتادة. افصل بينها بفواصل (الحد الأقصى {max})."
+hc.account_form.report_extra_cc_invalid,عنوان (عناوين) بريد غير صالح: {emails}
+hc.account_form.report_extra_cc_too_many,"عدد كبير جدًا من المستلمين الإضافيين: الحد الأقصى {max}."
 hc.account_form.status,الحالة
 hc.account_form.cancel,إلغاء
 hc.account_form.saving,جارٍ الحفظ...
