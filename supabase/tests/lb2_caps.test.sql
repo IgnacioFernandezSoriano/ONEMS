@@ -307,3 +307,97 @@ SELECT pg_temp.fail_if(count(*) <> 1, 'K8 una anotacion daily_cap: ' || count(*)
 SELECT pg_temp.fail_if(count(*) <> 0, 'K8 nada pasa a abril') FROM public.allocation_plan_details WHERE fecha_programada >= '2027-04-01';
 SELECT pg_temp.fail_if(pg_temp.n_out('N1', '2027-03-31') <> 1, 'K8 N1 queda con 1 el 31/3');
 ROLLBACK;
+
+-- ===== K9: politica semanal. {C1} except_between 2 y N1..N3 con 1 fila ->C2 cada dia 8..12/3: el reparto semanal
+-- las junta en el primer dia del tramo => por encima del tope, pero la pasada 6C solo avisa (over_cap_weekly_policy):
+-- no cancela, mueve ni aparta nada.
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+UPDATE public.cities SET date_policy = 'weekly' WHERE id = 'c1000000-0000-0000-0000-000000000001';
+SELECT pg_temp.rules('[{"id":"11111111-1111-1111-1111-111111111111","city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":2}]');
+SELECT pg_temp.mk(n, 'N4', d::date) FROM unnest(ARRAY['N1','N2','N3']) n,
+       generate_series('2027-03-08'::date, '2027-03-12'::date, interval '1 day') d;
+DO $$
+DECLARE r jsonb; i int;
+BEGIN
+  FOR i IN 1..2 LOOP   -- vista previa y aplicacion
+    r := pg_temp.bal(i = 2, '2027-03-08', '2027-03-12');
+    PERFORM pg_temp.fail_if(r->'policy'->>'date_policy' IS DISTINCT FROM 'weekly', 'K9 politica semanal: ' || r::text);
+    PERFORM pg_temp.fail_if((r->'deferred'->>'removed')::int IS DISTINCT FROM 0
+                            OR (r->'caps'->>'plan_moved')::int IS DISTINCT FROM 0
+                            OR (r->'caps'->>'plan_deferred')::int IS DISTINCT FROM 0
+                            OR (r->'caps'->>'pobox_cancelled')::int IS DISTINCT FROM 0, 'K9 nada por tope: ' || r::text);
+    PERFORM pg_temp.fail_if(COALESCE((r->'caps'->>'over_cap_weekly_policy')::int, 0) = 0, 'K9 over_cap_weekly_policy > 0: ' || r::text);
+    PERFORM pg_temp.fail_if(NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r->'warnings') x WHERE x->>'code' = 'over_cap_weekly_policy'),
+                            'K9 aviso over_cap_weekly_policy: ' || r::text);
+  END LOOP;
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 0, 'K9 nada al registro') FROM public.deferred_samples;
+SELECT pg_temp.fail_if(count(*) <> 15, 'K9 las 15 filas siguen pendientes')
+  FROM public.allocation_plan_details WHERE status = 'pending' AND reassignment_reason IS DISTINCT FROM 'daily_cap';
+ROLLBACK;
+
+-- ===== K10: reglas mal formadas escritas a mano (maximo 0, modo desconocido, maximo 1.5, maximo texto) => se
+-- ignoran todas (caps.rules = 0), sin excepcion y sin cambios por tope.
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rules('[{"id":"1","city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":0},
+                       {"id":"2","city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"x","max_per_node_day":1},
+                       {"id":"3","city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":1.5},
+                       {"id":"4","city_ids":["c1000000-0000-0000-0000-000000000001"],"mode":"except_between","max_per_node_day":"abc"},
+                       {"id":"5","city_ids":"nope","mode":"except_between","max_per_node_day":1}]');
+SELECT pg_temp.mk('N1', 'N4', '2027-03-08', 2);
+SELECT pg_temp.mk('N1', 'N2', '2027-03-09', 2);
+SELECT pg_temp.mk('N2', 'N3', d, 2), pg_temp.mk('N3', 'N1', d, 2) FROM unnest(ARRAY['2027-03-08','2027-03-09']::date[]) d;
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := pg_temp.bal();
+  PERFORM pg_temp.fail_if((r->>'success')::boolean IS DISTINCT FROM true, 'K10 success: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'rules')::int IS DISTINCT FROM 0, 'K10 caps.rules = 0: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'plan_moved')::int <> 0 OR (r->'caps'->>'plan_deferred')::int <> 0
+                          OR (r->'deferred'->>'removed')::int <> 0, 'K10 sin cambios por tope: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 0, 'K10 nada reasignado') FROM public.allocation_plan_details WHERE reassigned_at IS NOT NULL;
+SELECT pg_temp.fail_if(pg_temp.n_out('N1', '2027-03-08') <> 2, 'K10 N1 sigue con 2 el 8/3');
+ROLLBACK;
+
+-- ===== K11: filtro de ciudades {C1,C3} only_between (C1->C1 y C1->C3 dentro, C1->C2 fuera) y {C1} except_between 1.
+-- N1 el 8/3: 1 ->N5 (dentro) + 1 ->N4 (fuera): se mueve la de dentro. N2 el 8/3: 2 'pobox' ->N4 (fuera) + 1 ->N3:
+-- por encima solo por filas fuera del filtro => no se cancelan ni mueven, aviso over_cap_outside_filter.
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rule_c1();
+SELECT pg_temp.mk('N1', 'N5', '2027-03-08');
+SELECT pg_temp.mk('N1', 'N2', '2027-03-09');
+SELECT pg_temp.mk('N2', 'N3', d), pg_temp.mk('N3', 'N1', d) FROM unnest(ARRAY['2027-03-08','2027-03-09']::date[]) d;
+SELECT pg_temp.mk('N1', 'N4', '2027-03-08');
+SELECT pg_temp.mk('N2', 'N4', '2027-03-08', 2, 'pobox');
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := public.rpc_balance_city_v2('c1000000-0000-0000-0000-000000000001', '2027-03-08', '2027-03-09', true, NULL,
+         ARRAY['c1000000-0000-0000-0000-000000000001', 'c3000000-0000-0000-0000-000000000003']::uuid[], 'only_between',
+         NULL, true);
+  PERFORM pg_temp.fail_if((r->'caps'->>'plan_moved')::int IS DISTINCT FROM 1, 'K11 plan_moved = 1: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'pobox_cancelled')::int IS DISTINCT FROM 0, 'K11 pobox fuera del filtro no se cancelan: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'over_cap_outside_filter')::int IS DISTINCT FROM 1, 'K11 outside = 1: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 0, 'K11 las filas ->C2 (fuera del filtro) no cambian')
+  FROM public.allocation_plan_details
+ WHERE destination_node_id = 'b4000000-0000-0000-0000-000000000004'
+   AND (status <> 'pending' OR reassigned_at IS NOT NULL OR fecha_programada <> '2027-03-08');
+SELECT pg_temp.fail_if(count(*) <> 1, 'K11 la fila ->N5 de N1 pasa al 9/3 con daily_cap')
+  FROM public.allocation_plan_details
+ WHERE destination_node_id = 'b5000000-0000-0000-0000-000000000005' AND reassignment_reason = 'daily_cap'
+   AND fecha_programada = '2027-03-09' AND origin_node_id = 'b1000000-0000-0000-0000-000000000001';
+ROLLBACK;

@@ -11,9 +11,9 @@
 --     lb2_capn (conteo por nodo, dia y regla). Restriccion al colocar en 6R (sustitucion y extra), 6P mover y
 --     6P crear. Pasada 6C (solo con p_enforce_caps): cancelar 'pobox', mover 'plan'/'compensation' al dia mas
 --     cercano con hueco del mismo mes y apartar (deferred_samples, motivo 'daily_cap') si no hay; avisos
---     over_cap_unfixable / over_cap_outside_filter.
+--     over_cap_unfixable / over_cap_outside_filter. Politica semanal: la pasada 6C solo avisa (over_cap_weekly_policy).
 --   * Resultado: + caps {rules, pobox_cancelled, plan_moved, plan_deferred, over_cap_unfixable,
---     over_cap_outside_filter}; deferred.by_reason + daily_cap.
+--     over_cap_outside_filter, over_cap_weekly_policy}; deferred.by_reason + daily_cap.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '120s';
@@ -120,6 +120,7 @@ DECLARE
   v_cap_deferred   integer := 0;
   v_cap_unfix      integer := 0;
   v_cap_outside    integer := 0;
+  v_cap_weekly     integer := 0;
   v_mv_from        date;
   v_mv_dcity       uuid;
   v_mv_node        uuid;
@@ -148,7 +149,7 @@ BEGIN
                                                                              'no_capacity', 0, 'plan_inactive', 0,
                                                                              'outside_period', 0)),
       'caps', jsonb_build_object('rules', 0, 'pobox_cancelled', 0, 'plan_moved', 0, 'plan_deferred', 0,
-                                 'over_cap_unfixable', 0, 'over_cap_outside_filter', 0));
+                                 'over_cap_unfixable', 0, 'over_cap_outside_filter', 0, 'over_cap_weekly_policy', 0));
   END IF;
 
   -- Guarda de cuenta (igual que rpc_get_node_load_by_day): con sesion de usuario solo miembros de la cuenta
@@ -740,7 +741,12 @@ BEGIN
   CREATE TEMP TABLE pg_temp.lb2_rules (rule_id integer PRIMARY KEY, ids uuid[], mode text, maxn integer) ON COMMIT DROP;
   INSERT INTO pg_temp.lb2_rules
   SELECT x.ord, x.ids, x.mode, x.mx
-    FROM (SELECT r.ord::int AS ord, r.value->>'mode' AS mode, (r.value->>'max_per_node_day')::int AS mx,
+    -- defensivo (dato escrito a mano o corrupto): maximo entero 1..999999999 (si no, la regla se ignora; nunca
+    -- excepcion ni maximo 0, que apartaria todo) y modo conocido
+    FROM (SELECT r.ord::int AS ord, r.value->>'mode' AS mode,
+                 CASE WHEN jsonb_typeof(r.value->'max_per_node_day') IN ('number', 'string')
+                           AND (r.value->>'max_per_node_day') ~ '^[0-9]{1,9}$'
+                      THEN (r.value->>'max_per_node_day')::int END AS mx,
                  ARRAY(SELECT c.id FROM public.cities c
                         WHERE c.account_id = v_account_id AND c.status = 'active'
                           AND c.id::text IN (SELECT jsonb_array_elements_text(
@@ -751,7 +757,8 @@ BEGIN
                                                          THEN ac.balance_cap_rules ELSE '[]'::jsonb END)
                                WITH ORDINALITY r(value, ord)
            WHERE ac.account_id = v_account_id) x
-   WHERE cardinality(x.ids) > 0 AND x.mx IS NOT NULL;
+   WHERE cardinality(x.ids) > 0 AND x.mx >= 1
+     AND x.mode IN ('only_between', 'except_between', 'exclude');
   SELECT count(*) INTO v_cap_rules FROM pg_temp.lb2_rules;
   -- Carga fija: filas que cuentan de los nodos de la ciudad en [max(inicio, hoy), fin] que NO estan en el calculo
   -- (enviadas, fence, fuera del filtro; las apartadas en la fase 0 ya no cuentan). n_out = de ellas, las que un
@@ -790,7 +797,7 @@ BEGIN
             JOIN pg_temp.lb2_rules r ON COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, r.ids, r.mode), false)
            WHERE s.cap_on) u
    GROUP BY u.node_id, u.d, u.rule_id;
-  -- 6C: 'pobox' a cancelar y avisos por (nodo, dia) que siguen por encima ('unfix' / 'outside').
+  -- 6C: 'pobox' a cancelar y avisos por (nodo, dia) que siguen por encima ('unfix' / 'outside' / 'weekly').
   CREATE TEMP TABLE pg_temp.lb2_cancel (id uuid PRIMARY KEY) ON COMMIT DROP;
   CREATE TEMP TABLE pg_temp.lb2_capwarn (node_id uuid, d date, kind text, PRIMARY KEY (node_id, d, kind)) ON COMMIT DROP;
   -- Comprobacion al colocar una fila (nodo N, dia D, ciudad destino X): se descarta si alguna regla cuya ruta
@@ -1351,9 +1358,17 @@ BEGIN
   --      +1, -1, +2...) del mismo mes, dentro de su plan y del periodo, con el destino disponible y sin superar
   --      ninguna regla (una 'compensation' ademas sin otra 'compensation' ese dia en su origen ni en su destino);
   --   3. si no hay dia, apartarla al registro (deferred_samples, motivo 'daily_cap'; nunca una con dependientes);
-  --   4. lo que siga por encima se avisa: 'outside' si hay filas que solo deja fuera el filtro, si no 'unfix'.
+  --   4. lo que siga por encima se avisa: 'outside' si hay filas que solo deja fuera el filtro, si no 'unfix'
+  --      (politica semanal: 'weekly', sin pasos 1-3).
   -- Una test letter del plan nunca se cancela.
+  -- Politica semanal: el reparto pone todas las filas de un tramo en su primer dia (por diseno), asi que un tope por
+  -- dia no tiene sentido: no se cancela, mueve ni aparta nada; solo se avisa (over_cap_weekly_policy).
   IF p_enforce_caps AND v_cap_rules > 0 THEN
+    -- Indices y estadisticas solo cuando hay pasada: cada busqueda por (nodo, dia) va por indice.
+    CREATE INDEX ON pg_temp.lb2_ship (new_cell);
+    CREATE INDEX ON pg_temp.lb2_ship (cur_node, fecha);
+    ANALYZE pg_temp.lb2_ship;
+    ANALYZE pg_temp.lb2_capn;
     FOR v_cap IN
       SELECT k.node_id, k.d, k.rule_id, r.ids, r.mode, r.maxn
         FROM pg_temp.lb2_capn k
@@ -1362,6 +1377,11 @@ BEGIN
        WHERE k.n > r.maxn AND k.d BETWEEN GREATEST(p_start_date, v_today) AND p_end_date
        ORDER BY k.d, n.node_code, k.node_id, k.rule_id
     LOOP
+      IF v_date_policy = 'weekly' THEN
+        INSERT INTO pg_temp.lb2_capwarn (node_id, d, kind) VALUES (v_cap.node_id, v_cap.d, 'weekly')
+        ON CONFLICT DO NOTHING;
+        CONTINUE;
+      END IF;
       LOOP
         SELECT k.n INTO v_cn FROM pg_temp.lb2_capn k
          WHERE k.node_id = v_cap.node_id AND k.d = v_cap.d AND k.rule_id = v_cap.rule_id;
@@ -1390,11 +1410,13 @@ BEGIN
 
         -- 1b. 'pobox' pendiente del calculo en ese nodo y dia dentro de la regla: se cancela.
         v_mv_id := NULL;
+        -- posicion = celda nueva (no congeladas) o la actual (congeladas); dos busquedas por indice
         SELECT s.id, s.dest_city INTO v_mv_id, v_mv_dcity
           FROM pg_temp.lb2_ship s
-          LEFT JOIN pg_temp.lb2_cells c ON c.cell_id = s.new_cell AND NOT s.frozen
          WHERE s.is_pobox AND s.cap_on
-           AND COALESCE(c.node_id, s.cur_node) = v_cap.node_id AND COALESCE(c.cell_date, s.fecha) = v_cap.d
+           AND ((NOT s.frozen AND s.new_cell IN (SELECT c.cell_id FROM pg_temp.lb2_cells c
+                                                  WHERE c.node_id = v_cap.node_id AND c.cell_date = v_cap.d))
+                OR ((s.frozen OR s.new_cell IS NULL) AND s.cur_node = v_cap.node_id AND s.fecha = v_cap.d))
            AND COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, v_cap.ids, v_cap.mode), false)
            AND NOT EXISTS (SELECT 1 FROM pg_temp.lb2_reint ri WHERE ri.pb_id = s.id)
            AND NOT EXISTS (SELECT 1 FROM public.material_hold m WHERE m.allocation_plan_detail_id = s.id)
@@ -1495,8 +1517,9 @@ BEGIN
       END LOOP;
     END LOOP;
     SELECT count(DISTINCT (node_id, d)) FILTER (WHERE kind = 'unfix'),
-           count(DISTINCT (node_id, d)) FILTER (WHERE kind = 'outside')
-      INTO v_cap_unfix, v_cap_outside
+           count(DISTINCT (node_id, d)) FILTER (WHERE kind = 'outside'),
+           count(DISTINCT (node_id, d)) FILTER (WHERE kind = 'weekly')
+      INTO v_cap_unfix, v_cap_outside, v_cap_weekly
       FROM pg_temp.lb2_capwarn;
     -- Las apartadas por tope cuentan como las de la fase 0 (registro, totales y escritura 7.0).
     v_def_removed := v_def_removed + v_cap_deferred;
@@ -1768,7 +1791,9 @@ BEGIN
             FROM pg_temp.lb2_ship WHERE def_blocked HAVING count(*) > 0
           UNION ALL
           -- topes: (nodo, dia) que siguen por encima tras la pasada 6C; detail = "NODO dd/mm"
-          SELECT jsonb_build_object('code', CASE WHEN w.kind = 'unfix' THEN 'over_cap_unfixable' ELSE 'over_cap_outside_filter' END,
+          SELECT jsonb_build_object('code', CASE w.kind WHEN 'unfix' THEN 'over_cap_unfixable'
+                                                        WHEN 'weekly' THEN 'over_cap_weekly_policy'
+                                                        ELSE 'over_cap_outside_filter' END,
                                     'count', count(DISTINCT (w.node_id, w.d)),
                                     'detail', string_agg(DISTINCT n.node_code || ' ' || to_char(w.d, 'DD/MM'), ', '
                                                          ORDER BY n.node_code || ' ' || to_char(w.d, 'DD/MM')))
@@ -1825,7 +1850,7 @@ BEGIN
     -- topes diarios por nodo: reglas vigentes y pasada 6C (solo con p_enforce_caps)
     'caps', jsonb_build_object('rules', v_cap_rules, 'pobox_cancelled', v_cap_cancelled, 'plan_moved', v_cap_moved,
                                'plan_deferred', v_cap_deferred, 'over_cap_unfixable', v_cap_unfix,
-                               'over_cap_outside_filter', v_cap_outside),
+                               'over_cap_outside_filter', v_cap_outside, 'over_cap_weekly_policy', v_cap_weekly),
     'message', CASE WHEN v_total = 0 AND v_pb_created = 0 AND v_reint = 0 THEN 'No shipments found in the specified period'
                     ELSE format('Balanced %s shipments across nodes', v_movements_count) END,
     'error', NULL);
