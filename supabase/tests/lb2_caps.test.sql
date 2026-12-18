@@ -401,3 +401,163 @@ SELECT pg_temp.fail_if(count(*) <> 1, 'K11 la fila ->N5 de N1 pasa al 9/3 con da
  WHERE destination_node_id = 'b5000000-0000-0000-0000-000000000005' AND reassignment_reason = 'daily_cap'
    AND fecha_programada = '2027-03-09' AND origin_node_id = 'b1000000-0000-0000-0000-000000000001';
 ROLLBACK;
+
+-- p_n filas con id fijo (p_id) de p_o a p_d el dia p_date (para fijar que fila sale de una celda: 6a ordena por id).
+CREATE FUNCTION pg_temp.mkid(p_id text, p_o text, p_d text, p_date date, p_status text DEFAULT 'pending',
+                             p_plan text DEFAULT 'cc000000-0000-0000-0000-000000000001')
+RETURNS void LANGUAGE sql AS $$
+  INSERT INTO public.allocation_plan_details
+    (id, account_id, plan_id, origin_node_id, destination_node_id, fecha_programada, status, generation_source)
+  SELECT p_id::uuid, 'a0000000-0000-0000-0000-000000000001', p_plan::uuid, o.id, d.id, p_date, p_status, 'plan'
+    FROM public.nodes o, public.nodes d WHERE o.auto_id = p_o AND d.auto_id = p_d;
+$$;
+-- (nodo, dia) con mas filas que cuentan para {C1} except_between que p_max.
+CREATE FUNCTION pg_temp.over(p_max int) RETURNS bigint LANGUAGE sql AS $$
+  SELECT count(*) FROM (SELECT a.origin_node_id, a.fecha_programada FROM public.allocation_plan_details a
+                          JOIN public.nodes d ON d.id = a.destination_node_id
+                         WHERE a.status <> 'cancelled' AND d.city_id <> 'c1000000-0000-0000-0000-000000000001'
+                         GROUP BY 1, 2 HAVING count(*) > p_max) x;
+$$;
+-- Fixture K12/K13: 12 filas en 6 celdas (objetivo 2 por celda). N1 8/3 tiene 3 (2 ->N2 dentro de C1 y la de id
+-- mayor ->N4, que cuenta); N2 8/3 tiene 1 ->N4 (en el tope 1). La equidad mueve la ->N4 de N1 8/3 a N2 8/3.
+CREATE FUNCTION pg_temp.k12() RETURNS void LANGUAGE sql AS $$
+  SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000001', 'N1', 'N2', '2027-03-08');
+  SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000002', 'N1', 'N2', '2027-03-08');
+  SELECT pg_temp.mkid('dfffffff-0000-0000-0000-000000000003', 'N1', 'N4', '2027-03-08');
+  SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000004', 'N2', 'N4', '2027-03-08');
+  SELECT pg_temp.mk('N3', 'N1', '2027-03-08', 2);
+  SELECT pg_temp.mk('N1', 'N2', '2027-03-09', 2);
+  SELECT pg_temp.mk('N2', 'N3', '2027-03-09', 2);
+  SELECT pg_temp.mk('N3', 'N1', '2027-03-09', 2);
+$$;
+
+-- ===== K12 (R10): ciudad que cumple + regla {C1} except_between 1; llamada posicional de 5 argumentos (agente de
+-- operaciones, sin pasada 6C) aplicando: la equidad no lleva la fila ->N4 a N2 8/3 (ya en el tope); se queda en
+-- su celda original y ningun (nodo, dia) supera el tope.
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rule_c1();
+SELECT pg_temp.k12();
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 0, 'K12 la ciudad cumple antes');
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := public.rpc_balance_city_v2('c1000000-0000-0000-0000-000000000001', '2027-03-08', '2027-03-09', true, NULL);
+  PERFORM pg_temp.fail_if((r->>'success')::boolean IS DISTINCT FROM true, 'K12 success: ' || r::text);
+  PERFORM pg_temp.fail_if((r->>'movements_count')::int IS DISTINCT FROM 0, 'K12 nada se mueve: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'plan_moved')::int IS DISTINCT FROM 0
+                          OR (r->'caps'->>'plan_deferred')::int IS DISTINCT FROM 0, 'K12 sin pasada 6C: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 0, 'K12 ningun (nodo, dia) por encima del tope tras aplicar');
+SELECT pg_temp.fail_if(count(*) <> 1, 'K12 la fila ->N4 sigue en N1 8/3 sin reasignar')
+  FROM public.allocation_plan_details
+ WHERE id = 'dfffffff-0000-0000-0000-000000000003' AND origin_node_id = 'b1000000-0000-0000-0000-000000000001'
+   AND fecha_programada = '2027-03-08' AND reassigned_at IS NULL;
+ROLLBACK;
+
+-- ===== K13: el mismo caso sin reglas => la equidad la mueve exactamente como antes (N1 8/3 -> N2 8/3).
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.k12();
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := public.rpc_balance_city_v2('c1000000-0000-0000-0000-000000000001', '2027-03-08', '2027-03-09', true, NULL);
+  PERFORM pg_temp.fail_if((r->>'movements_count')::int IS DISTINCT FROM 1, 'K13 una fila movida: ' || r::text);
+  PERFORM pg_temp.fail_if((r->'caps'->>'rules')::int IS DISTINCT FROM 0, 'K13 sin reglas: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 1, 'K13 la fila ->N4 pasa a N2 8/3 (rebalancing)')
+  FROM public.allocation_plan_details
+ WHERE id = 'dfffffff-0000-0000-0000-000000000003' AND origin_node_id = 'b2000000-0000-0000-0000-000000000002'
+   AND fecha_programada = '2027-03-08' AND reassignment_reason = 'rebalancing';
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 1, 'K13 sin reglas N2 8/3 queda con 2 ->C2');
+ROLLBACK;
+
+-- ===== K14: 6P mover respeta el tope. POBOX on, {C1} except_between 1, plan MarApr27, periodo 31/3..1/4. El 31/3
+-- N1 ->N4 (id menor: la primera candidata a mover), N2 ->N3 y N3 ->N1; el 1/4 queda sin cubrir (la equidad es por
+-- mes) y N1 ya tiene ese dia una 'notified' ->N5 (sin panelista activo: cuenta para el tope, no cubre el dia).
+-- POBOX no mueve la de N1 (N1 1/4 en el tope para C1->C2) y mueve la de N2 (ruta dentro de C1, no cuenta).
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rule_c1();
+UPDATE public.account_config SET pobox_enabled = true WHERE account_id = 'a0000000-0000-0000-0000-000000000001';
+SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000001', 'N1', 'N4', '2027-03-31', 'pending', 'cc000000-0000-0000-0000-000000000004');
+SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000002', 'N2', 'N3', '2027-03-31', 'pending', 'cc000000-0000-0000-0000-000000000004');
+SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000003', 'N3', 'N1', '2027-03-31', 'pending', 'cc000000-0000-0000-0000-000000000004');
+SELECT pg_temp.mkid('d0000000-0000-0000-0000-000000000009', 'N1', 'N5', '2027-04-01', 'notified', 'cc000000-0000-0000-0000-000000000004');
+UPDATE public.panelists SET status = 'inactive' WHERE id = 'e5000000-0000-0000-0000-000000000005';
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := public.rpc_balance_city_v2('c1000000-0000-0000-0000-000000000001', '2027-03-31', '2027-04-01', true, NULL);
+  PERFORM pg_temp.fail_if((r->'pobox'->>'days_moved')::int IS DISTINCT FROM 1, 'K14 pobox days_moved = 1: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 1, 'K14 la de N1 ->N4 sigue el 31/3')
+  FROM public.allocation_plan_details
+ WHERE id = 'd0000000-0000-0000-0000-000000000001' AND fecha_programada = '2027-03-31' AND reassigned_at IS NULL;
+SELECT pg_temp.fail_if(count(*) <> 1, 'K14 la de N2 ->N3 pasa al 1/4 (pobox_move)')
+  FROM public.allocation_plan_details
+ WHERE id = 'd0000000-0000-0000-0000-000000000002' AND fecha_programada = '2027-04-01' AND reassignment_reason = 'pobox_move';
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 0, 'K14 ningun (nodo, dia) por encima del tope');
+ROLLBACK;
+
+-- ===== K15: 6R (reintroduccion) respeta el tope. {C1} except_between 1; N1 tiene 1 fila ->N4 el 8/3 y el 9/3 (en el
+-- tope los dos dias). Anotacion pendiente N1 ->N4: su origen N1 es valido ambos dias (solo puede ir a N1) => no
+-- se coloca y espera con no_capacity. Control: con N1 9/3 ->N2 (no cuenta) se coloca el 9/3.
+CREATE FUNCTION pg_temp.k15(p_n1_9_dest text) RETURNS void LANGUAGE sql AS $$
+  SELECT pg_temp.mk('N1', 'N4', '2027-03-08');
+  SELECT pg_temp.mk('N1', p_n1_9_dest, '2027-03-09');
+  SELECT pg_temp.mk('N2', 'N3', d), pg_temp.mk('N3', 'N1', d) FROM unnest(ARRAY['2027-03-08','2027-03-09']::date[]) d;
+  INSERT INTO public.deferred_samples (account_id, plan_id, origin_city_id, dest_city_id, origin_node_id, destination_node_id,
+                                       fecha_programada, reason, row_snapshot)
+  VALUES ('a0000000-0000-0000-0000-000000000001', 'cc000000-0000-0000-0000-000000000001', 'c1000000-0000-0000-0000-000000000001',
+          'c2000000-0000-0000-0000-000000000002', 'b1000000-0000-0000-0000-000000000001', 'b4000000-0000-0000-0000-000000000004',
+          '2027-03-05', 'origin_no_panelist', '{}');
+$$;
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rule_c1();
+SELECT pg_temp.k15('N4');
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := pg_temp.bal();
+  PERFORM pg_temp.fail_if((r->'deferred'->>'reintroduced')::int IS DISTINCT FROM 0, 'K15 no se reintroduce: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 1, 'K15 la anotacion sigue pendiente con no_capacity')
+  FROM public.deferred_samples WHERE status = 'pending' AND waiting_reason = 'no_capacity';
+SELECT pg_temp.fail_if(count(*) <> 0, 'K15 ninguna compensation creada')
+  FROM public.allocation_plan_details WHERE generation_source = 'compensation';
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 0, 'K15 ningun (nodo, dia) por encima del tope');
+ROLLBACK;
+BEGIN;
+\ir fixtures/incident_city.sql
+\ir fixtures/no_incident_triggers.sql
+SELECT set_config('request.jwt.claim.sub','99000000-0000-0000-0000-000000000099', true);
+SELECT pg_temp.extra();
+SELECT pg_temp.rule_c1();
+SELECT pg_temp.k15('N2');
+DO $$
+DECLARE r jsonb;
+BEGIN
+  r := pg_temp.bal();
+  PERFORM pg_temp.fail_if((r->'deferred'->>'reintroduced')::int IS DISTINCT FROM 1, 'K15 control: se reintroduce: ' || r::text);
+END $$;
+SELECT pg_temp.fail_if(count(*) <> 1, 'K15 control: compensation en N1 9/3')
+  FROM public.allocation_plan_details
+ WHERE generation_source = 'compensation' AND origin_node_id = 'b1000000-0000-0000-0000-000000000001'
+   AND fecha_programada = '2027-03-09';
+SELECT pg_temp.fail_if(pg_temp.over(1) <> 0, 'K15 control: ningun (nodo, dia) por encima del tope');
+ROLLBACK;

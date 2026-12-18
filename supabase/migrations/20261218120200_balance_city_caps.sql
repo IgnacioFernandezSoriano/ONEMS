@@ -8,7 +8,8 @@
 --     POBOX: el "dia cubierto" sigue contando todas las filas de la ciudad; solo crea en planes del producto y hacia
 --     ciudades con ruta permitida. La reintroduccion solo coloca anotaciones dentro del filtro.
 --   * Topes: lb2_rules (reglas de la cuenta sin ciudades inexistentes/inactivas; las vacias se descartan) y
---     lb2_capn (conteo por nodo, dia y regla). Restriccion al colocar en 6R (sustitucion y extra), 6P mover y
+--     lb2_capn (conteo por nodo, dia y regla). 6E: la equidad no lleva ninguna fila a un (nodo, dia) en su maximo
+--     (se revierte a su celda original; con o sin p_enforce_caps; politica diaria). Restriccion al colocar en 6R (sustitucion y extra), 6P mover y
 --     6P crear. Pasada 6C (solo con p_enforce_caps): cancelar 'pobox', mover 'plan'/'compensation' al dia mas
 --     cercano con hueco del mismo mes y apartar (deferred_samples, motivo 'daily_cap') si no hay; avisos
 --     over_cap_unfixable / over_cap_outside_filter. Politica semanal: la pasada 6C solo avisa (over_cap_weekly_policy).
@@ -127,6 +128,7 @@ DECLARE
   v_mv_capon       boolean;
   v_cap            record;
   v_cn             integer;
+  v_eq             record;   -- 6E: fila movida por la equidad
 BEGIN
   SELECT c.account_id, COALESCE(a.timezone, 'UTC'), c.balance_rotation_offset
     INTO v_account_id, v_tz, v_offset
@@ -739,26 +741,10 @@ BEGIN
   -- Reglas de la cuenta sin ciudades inexistentes o inactivas; una regla que se queda sin ciudades se descarta
   -- (nunca significa "todas las rutas").
   CREATE TEMP TABLE pg_temp.lb2_rules (rule_id integer PRIMARY KEY, ids uuid[], mode text, maxn integer) ON COMMIT DROP;
+  -- Lectura defensiva compartida con la RPC de lectura por dia (balance_cap_rules_clean, migracion 20261218120000):
+  -- regla mal formada (maximo no entero >= 1, modo desconocido, city_ids no array...) => se ignora, nunca excepcion.
   INSERT INTO pg_temp.lb2_rules
-  SELECT x.ord, x.ids, x.mode, x.mx
-    -- defensivo (dato escrito a mano o corrupto): maximo entero 1..999999999 (si no, la regla se ignora; nunca
-    -- excepcion ni maximo 0, que apartaria todo) y modo conocido
-    FROM (SELECT r.ord::int AS ord, r.value->>'mode' AS mode,
-                 CASE WHEN jsonb_typeof(r.value->'max_per_node_day') IN ('number', 'string')
-                           AND (r.value->>'max_per_node_day') ~ '^[0-9]{1,9}$'
-                      THEN (r.value->>'max_per_node_day')::int END AS mx,
-                 ARRAY(SELECT c.id FROM public.cities c
-                        WHERE c.account_id = v_account_id AND c.status = 'active'
-                          AND c.id::text IN (SELECT jsonb_array_elements_text(
-                                               CASE WHEN jsonb_typeof(r.value->'city_ids') = 'array'
-                                                    THEN r.value->'city_ids' ELSE '[]'::jsonb END))) AS ids
-            FROM public.account_config ac
-            CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(ac.balance_cap_rules) = 'array'
-                                                         THEN ac.balance_cap_rules ELSE '[]'::jsonb END)
-                               WITH ORDINALITY r(value, ord)
-           WHERE ac.account_id = v_account_id) x
-   WHERE cardinality(x.ids) > 0 AND x.mx >= 1
-     AND x.mode IN ('only_between', 'except_between', 'exclude');
+  SELECT cr.rule_no, cr.ids, cr.mode, cr.maxn FROM public.balance_cap_rules_clean(v_account_id) cr;
   SELECT count(*) INTO v_cap_rules FROM pg_temp.lb2_rules;
   -- Carga fija: filas que cuentan de los nodos de la ciudad en [max(inicio, hoy), fin] que NO estan en el calculo
   -- (enviadas, fence, fuera del filtro; las apartadas en la fase 0 ya no cuentan). n_out = de ellas, las que un
@@ -787,16 +773,64 @@ BEGIN
     node_id uuid, d date, rule_id integer, n integer NOT NULL DEFAULT 0, n_out integer NOT NULL DEFAULT 0,
     PRIMARY KEY (node_id, d, rule_id)
   ) ON COMMIT DROP;
-  INSERT INTO pg_temp.lb2_capn (node_id, d, rule_id, n, n_out)
-  SELECT u.node_id, u.d, u.rule_id, sum(u.n)::int, sum(u.n_out)::int
-    FROM (SELECT b.node_id, b.d, b.rule_id, b.n, b.n_out FROM pg_temp.lb2_capbase b
-          UNION ALL
-          SELECT COALESCE(c.node_id, s.cur_node), COALESCE(c.cell_date, s.fecha), r.rule_id, 1, 0
-            FROM pg_temp.lb2_ship s
-            LEFT JOIN pg_temp.lb2_cells c ON c.cell_id = s.new_cell AND NOT s.frozen
-            JOIN pg_temp.lb2_rules r ON COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, r.ids, r.mode), false)
-           WHERE s.cap_on) u
-   GROUP BY u.node_id, u.d, u.rule_id;
+  -- 6E. La equidad no puede romper un tope (R10). Con reglas y politica diaria (semanal: el tope por dia no se
+  -- aplica, R7) el conteo parte de la posicion ORIGINAL de cada fila del calculo; despues, una a una (por dia
+  -- nuevo, nodo nuevo, id), cada fila que la equidad cambia de (nodo, dia) se acepta solo si en su (nodo, dia)
+  -- nuevo ninguna regla de su ruta esta ya en su maximo (entonces el conteo pasa del sitio original al nuevo); si
+  -- no, se REVIERTE: se queda en su celda original (o, sin celda original valida, congelada donde esta). Asi un
+  -- (nodo, dia) que cumplia sigue cumpliendo y uno que no cumplia no empeora; con o sin p_enforce_caps (el agente
+  -- de operaciones llama sin la pasada 6C). Sin reglas no se hace nada y la equidad queda exactamente igual.
+  IF v_cap_rules > 0 AND v_date_policy IS DISTINCT FROM 'weekly' THEN
+    INSERT INTO pg_temp.lb2_capn (node_id, d, rule_id, n, n_out)
+    SELECT u.node_id, u.d, u.rule_id, sum(u.n)::int, sum(u.n_out)::int
+      FROM (SELECT b.node_id, b.d, b.rule_id, b.n, b.n_out FROM pg_temp.lb2_capbase b
+            UNION ALL
+            SELECT s.cur_node, s.fecha, r.rule_id, 1, 0
+              FROM pg_temp.lb2_ship s
+              JOIN pg_temp.lb2_rules r ON COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, r.ids, r.mode), false)
+             WHERE s.cap_on) u
+     GROUP BY u.node_id, u.d, u.rule_id;
+    FOR v_eq IN
+      SELECT s.id, s.cur_node, s.fecha, s.cur_cell, s.dest_city, c.node_id AS nn, c.cell_date AS nd
+        FROM pg_temp.lb2_ship s
+        JOIN pg_temp.lb2_cells c ON c.cell_id = s.new_cell
+       WHERE NOT s.frozen AND s.cap_on
+         AND (c.node_id <> s.cur_node OR c.cell_date <> s.fecha)
+         AND EXISTS (SELECT 1 FROM pg_temp.lb2_rules r
+                      WHERE COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, r.ids, r.mode), false))
+       ORDER BY c.cell_date, c.valid_rank, s.id
+    LOOP
+      IF EXISTS (SELECT 1 FROM pg_temp.lb2_capn k JOIN pg_temp.lb2_rules r ON r.rule_id = k.rule_id
+                  WHERE k.node_id = v_eq.nn AND k.d = v_eq.nd AND k.n >= r.maxn
+                    AND COALESCE(public.balance_route_allowed(p_city_id, v_eq.dest_city, r.ids, r.mode), false)) THEN
+        IF v_eq.cur_cell IS NOT NULL THEN
+          UPDATE pg_temp.lb2_ship SET new_cell = cur_cell WHERE id = v_eq.id;
+        ELSE
+          UPDATE pg_temp.lb2_ship SET new_cell = NULL, frozen = true WHERE id = v_eq.id;
+        END IF;
+      ELSE
+        UPDATE pg_temp.lb2_capn k SET n = k.n - 1
+          FROM pg_temp.lb2_rules r
+         WHERE r.rule_id = k.rule_id AND k.node_id = v_eq.cur_node AND k.d = v_eq.fecha
+           AND COALESCE(public.balance_route_allowed(p_city_id, v_eq.dest_city, r.ids, r.mode), false);
+        INSERT INTO pg_temp.lb2_capn AS k (node_id, d, rule_id, n)
+        SELECT v_eq.nn, v_eq.nd, r.rule_id, 1 FROM pg_temp.lb2_rules r
+         WHERE COALESCE(public.balance_route_allowed(p_city_id, v_eq.dest_city, r.ids, r.mode), false)
+        ON CONFLICT (node_id, d, rule_id) DO UPDATE SET n = k.n + 1;
+      END IF;
+    END LOOP;
+  ELSE
+    INSERT INTO pg_temp.lb2_capn (node_id, d, rule_id, n, n_out)
+    SELECT u.node_id, u.d, u.rule_id, sum(u.n)::int, sum(u.n_out)::int
+      FROM (SELECT b.node_id, b.d, b.rule_id, b.n, b.n_out FROM pg_temp.lb2_capbase b
+            UNION ALL
+            SELECT COALESCE(c.node_id, s.cur_node), COALESCE(c.cell_date, s.fecha), r.rule_id, 1, 0
+              FROM pg_temp.lb2_ship s
+              LEFT JOIN pg_temp.lb2_cells c ON c.cell_id = s.new_cell AND NOT s.frozen
+              JOIN pg_temp.lb2_rules r ON COALESCE(public.balance_route_allowed(p_city_id, s.dest_city, r.ids, r.mode), false)
+             WHERE s.cap_on) u
+     GROUP BY u.node_id, u.d, u.rule_id;
+  END IF;
   -- 6C: 'pobox' a cancelar y avisos por (nodo, dia) que siguen por encima ('unfix' / 'outside' / 'weekly').
   CREATE TEMP TABLE pg_temp.lb2_cancel (id uuid PRIMARY KEY) ON COMMIT DROP;
   CREATE TEMP TABLE pg_temp.lb2_capwarn (node_id uuid, d date, kind text, PRIMARY KEY (node_id, d, kind)) ON COMMIT DROP;
