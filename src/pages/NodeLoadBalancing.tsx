@@ -13,6 +13,9 @@ import { useAccountConfig } from '../hooks/useAccountConfig';
 import { workingDowsFromSchedule, type DatePolicy } from '../lib/workingDays';
 import { cityIdsToApply, isCityFailed } from '../lib/balanceViews';
 import { isUsablePeriod } from '../lib/dateRange';
+import { CitySelector } from '../components/allocation-plans/CitySelector';
+import type { BalanceFilter } from '../lib/balanceCaps';
+import type { CityFilterMode } from '../lib/allocationPlanCalculator';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { ClHelpLink } from '@/components/carrier-link/ClHelpLink';
@@ -86,9 +89,22 @@ export default function NodeLoadBalancing() {
   }, [startDate, endDate]);
   const datesPending = isUsablePeriod(startDate, endDate) && (startDate !== applied.start || endDate !== applied.end);
 
+  // Filtro (ciudades + producto): lo que se edita (draft) y lo que se consulta (appliedFilter, solo al pulsar Aplicar).
+  const [draftCities, setDraftCities] = useState<Set<string>>(new Set());
+  const [draftMode, setDraftMode] = useState<CityFilterMode>('only_between');
+  const [draftProduct, setDraftProduct] = useState<string>('');
+  const [appliedFilter, setAppliedFilter] = useState<BalanceFilter | null>(null);
+  const draftFilter = (): BalanceFilter | null =>
+    draftCities.size === 0 && !draftProduct
+      ? null
+      : { cityIds: Array.from(draftCities), mode: draftMode, productId: draftProduct || null };
+  const sameFilter = (a: BalanceFilter | null, b: BalanceFilter | null) =>
+    JSON.stringify(a && { ...a, cityIds: [...a.cityIds].sort() }) === JSON.stringify(b && { ...b, cityIds: [...b.cityIds].sort() });
+  const filterPending = !sameFilter(draftFilter(), appliedFilter);
+
   const { loadData, dayData, citySummaries, loading, error, refetch, previewBalanceV2, applyBalanceV2, previewAll, applyAll } =
     useNodeLoadBalancing(profile?.account_id || undefined, applied.start, applied.end, referenceLoad, deviationPercent,
-      fenceUntil);
+      fenceUntil, appliedFilter);
 
   const { summary: deferredSummary } = useDeferredSamples();
   const deferredByCity = useMemo(
@@ -100,7 +116,7 @@ export default function NodeLoadBalancing() {
 
   const { weeklySchedule, setWorkingDay } = useAccountConfig();
   const { account: accountPolicy, cities: cityPolicies, poboxShares, updateAccountPolicy, updateCityPolicy,
-    savePoboxShares, effectiveFor, capRules, saveCapRules, selectorCities, regions: selectorRegions } = useBalancePolicies();
+    savePoboxShares, effectiveFor, capRules, saveCapRules, products, selectorCities, regions: selectorRegions } = useBalancePolicies();
   const [scales, setScales] = useState<Record<string, LoadScale>>({});
   const dayDataByCity = useMemo(() => {
     const m = new Map<string, NodeDayLoad[]>();
@@ -379,6 +395,10 @@ export default function NodeLoadBalancing() {
     setReferenceLoad(63);
     setDeviationPercent(20);
     setFenceUntil(endOfCurrentWeek());
+    setDraftCities(new Set());
+    setDraftMode('only_between');
+    setDraftProduct('');
+    setAppliedFilter(null);
   };
 
   // Month names for buttons
@@ -742,8 +762,47 @@ export default function NodeLoadBalancing() {
               </div>
             </div>
 
+            {/* Ciudades y producto */}
+            <div className="pt-4 border-t border-gray-200 space-y-4">
+              <CitySelector
+                cities={selectorCities}
+                regions={selectorRegions}
+                classOf={(c) => c.classification ?? 'B'}
+                selected={draftCities}
+                onChange={setDraftCities}
+                mode={draftMode}
+                onModeChange={setDraftMode}
+                keyPrefix="lb2.filter.city_filter."
+                radioName="lb2-filter-mode"
+              />
+              <div>
+                <label htmlFor="lb2-filter-product" className="block text-sm font-medium text-gray-700 mb-1">
+                  {t('lb2.filter.product_label')}
+                </label>
+                <select
+                  id="lb2-filter-product"
+                  value={draftProduct}
+                  onChange={(e) => setDraftProduct(e.target.value)}
+                  disabled={applying}
+                  className="disabled:opacity-50 block w-full md:w-1/2 border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                >
+                  <option value="">{t('lb2.filter.all_products')}</option>
+                  {products.map((p) => (
+                    <option key={p.id} value={p.id}>{p.code} — {p.description}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
             {/* Action Buttons */}
             <div className="flex items-center gap-2 pt-2">
+              <button
+                onClick={() => setAppliedFilter(draftFilter())}
+                disabled={applying || !filterPending || (draftCities.size === 0 && !draftProduct && !appliedFilter)}
+                className="disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                {t('common.apply')}
+              </button>
               <button
                 onClick={handleResetFilters}
                   disabled={applying}
@@ -755,6 +814,21 @@ export default function NodeLoadBalancing() {
           </div>
         )}
       </div>
+
+      {appliedFilter && (
+        <div className="bg-blue-50 border border-blue-200 text-blue-900 text-sm rounded-lg px-4 py-2">
+          {t('lb2.filter.active_summary', {
+            mode: appliedFilter.cityIds.length > 0 ? t(`lb2.filter.city_filter.mode_${appliedFilter.mode}`) : '—',
+            count: appliedFilter.cityIds.length,
+            product: appliedFilter.productId
+              ? (() => {
+                  const p = products.find((x) => x.id === appliedFilter.productId);
+                  return p ? `${p.code} — ${p.description}` : '';
+                })()
+              : t('lb2.filter.all_products'),
+          })}
+        </div>
+      )}
 
       {/* KPI Cards */}
       {citySummaries.length > 0 && (

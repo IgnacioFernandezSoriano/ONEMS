@@ -218,6 +218,28 @@ const CityBody: React.FC<{ item: BalanceCityResult }> = ({ item }) => {
         </div>
       )}
 
+      {/* Topes diarios */}
+      {r.caps && r.caps.rules > 0 && (
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <h3 className="font-semibold text-red-900 mb-3">{t('lb2.caps.preview_title')}</h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {([
+              ['pobox_cancelled', r.caps.pobox_cancelled],
+              ['plan_moved', r.caps.plan_moved],
+              ['plan_deferred', r.caps.plan_deferred],
+              ['over_cap_unfixable', r.caps.over_cap_unfixable],
+              ['over_cap_outside_filter', r.caps.over_cap_outside_filter],
+              ['over_cap_weekly_policy', r.caps.over_cap_weekly_policy ?? 0],
+            ] as const).map(([k, v]) => (
+              <div key={k}>
+                <div className="text-sm text-red-700">{t(`lb2.caps.preview.${k}`)}</div>
+                <div className="text-2xl font-bold text-red-900">{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Muestras por compensar */}
       {r.deferred && (
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">

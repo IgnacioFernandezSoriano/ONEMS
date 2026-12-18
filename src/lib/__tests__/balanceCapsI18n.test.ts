@@ -16,12 +16,22 @@ const KEYS = [
   ...CITY_FILTER.map(k => `city_filter.${k}`),
 ].map(k => `lb2.caps.${k}`)
 
+const FILTER_KEYS = [
+  'lb2.filter.product_label', 'lb2.filter.all_products', 'lb2.filter.active_summary',
+  ...CITY_FILTER.map(k => `lb2.filter.city_filter.${k}`),
+  'lb2.caps.preview_title',
+  ...['pobox_cancelled', 'plan_moved', 'plan_deferred', 'over_cap_unfixable', 'over_cap_outside_filter',
+    'over_cap_weekly_policy'].map(k => `lb2.caps.preview.${k}`),
+  'lb2.warning.over_cap_unfixable', 'lb2.warning.over_cap_outside_filter', 'lb2.warning.over_cap_weekly_policy',
+  'lb2.caps.over_cap_cell',
+]
+
 describe('lb2.caps i18n', () => {
   it('every key exists in the 5 CSV files', () => {
     for (const lang of ['en', 'es', 'fr', 'ar', 'pt']) {
       const csv = readFileSync(resolve(__dirname, `../../../public/locales/${lang}.csv`), 'utf8')
       const keys = new Set(csv.split('\r\n').map(l => l.split(',')[0]))
-      const missing = KEYS.filter(k => !keys.has(k))
+      const missing = [...KEYS, ...FILTER_KEYS].filter(k => !keys.has(k))
       expect({ lang, missing }).toEqual({ lang, missing: [] })
     }
   })

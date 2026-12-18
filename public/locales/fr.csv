@@ -6105,3 +6105,37 @@ allocation_plans.study_status_running,"En cours"
 allocation_plans.study_status_done,"Terminé"
 allocation_plans.study_status_failed,"Échoué"
 account_config.calendar_applies_always,"Les jours fériés et l’horaire hebdomadaire s’appliquent toujours au plan de dépôt : aucune lettre test n’est programmée les jours non ouvrés. Le mode de calcul ne modifie que la mesure des délais d’acheminement."
+lb2.filter.product_label,Produit
+lb2.filter.all_products,Tous les produits
+lb2.filter.active_summary,"Filtre actif : {mode}, {count} villes, produit {product}"
+lb2.filter.city_filter.title,Villes
+lb2.filter.city_filter.selected_count,{selected} sur {total} sélectionnées
+lb2.filter.city_filter.search_placeholder,Rechercher une ville par nom ou code...
+lb2.filter.city_filter.select_all,Toutes
+lb2.filter.city_filter.select_none,Aucune
+lb2.filter.city_filter.invert,Inverser
+lb2.filter.city_filter.select_results,Sélectionner les résultats ({count})
+lb2.filter.city_filter.unselect_results,Désélectionner les résultats ({count})
+lb2.filter.city_filter.by_region,Sélectionner par région...
+lb2.filter.city_filter.by_class,Par classe :
+lb2.filter.city_filter.remove_city,Retirer {city}
+lb2.filter.city_filter.no_results,Aucune ville ne correspond à la recherche.
+lb2.filter.city_filter.mode_label,Quels envois de test sont affichés et équilibrés
+lb2.filter.city_filter.mode_only_between,Uniquement les routes entre elles
+lb2.filter.city_filter.mode_only_between_help,Affiche et équilibre uniquement les envois de test envoyés d'une ville sélectionnée vers une autre ville sélectionnée.
+lb2.filter.city_filter.mode_except_between,Toutes les routes sauf entre elles
+lb2.filter.city_filter.mode_except_between_help,Affiche et équilibre tous les envois de test sauf ceux envoyés entre les villes sélectionnées.
+lb2.filter.city_filter.mode_exclude,Les exclure complètement
+lb2.filter.city_filter.mode_exclude_help,Affiche et équilibre uniquement les envois de test qui ne partent pas d'une ville sélectionnée et n'y arrivent pas.
+lb2.filter.city_filter.none_selected_hint,Aucune ville sélectionnée : sélectionnez-en au moins une.
+lb2.caps.preview_title,Plafonds quotidiens
+lb2.caps.preview.pobox_cancelled,Envois de test POBOX annulés
+lb2.caps.preview.plan_moved,Envois de test du plan déplacés
+lb2.caps.preview.plan_deferred,Envois de test du plan reportés
+lb2.caps.preview.over_cap_unfixable,Jours de nœud encore au-dessus du plafond
+lb2.caps.preview.over_cap_outside_filter,Jours de nœud au-dessus du plafond à cause des envois hors filtre
+lb2.caps.preview.over_cap_weekly_policy,Jours de nœud au-dessus du plafond (politique hebdomadaire)
+lb2.warning.over_cap_unfixable,Certains jours de nœud restent au-dessus du plafond quotidien et n'ont pas pu être corrigés.
+lb2.warning.over_cap_outside_filter,"Certains jours de nœud dépassent le plafond quotidien à cause d'envois de test hors filtre, qui n'ont pas été modifiés."
+lb2.warning.over_cap_weekly_policy,"Cette ville utilise la politique de dates hebdomadaire : les plafonds quotidiens ne sont pas corrigés, {count} jours de nœud dépassent le plafond."
+lb2.caps.over_cap_cell,Au-dessus du plafond quotidien

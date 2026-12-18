@@ -6105,3 +6105,37 @@ allocation_plans.study_status_running,"قيد التنفيذ"
 allocation_plans.study_status_done,"مكتمل"
 allocation_plans.study_status_failed,"فشل"
 account_config.calendar_applies_always,"تُطبَّق العطل الرسمية والجدول الأسبوعي دائمًا على خطة الإيداع: لا تُجدوَل رسائل اختبار في أيام العطل. يغيّر وضع الحساب طريقة قياس مدة النقل فقط."
+lb2.filter.product_label,المنتج
+lb2.filter.all_products,كل المنتجات
+lb2.filter.active_summary,المرشح نشط: {mode}، {count} مدينة، المنتج {product}
+lb2.filter.city_filter.title,المدن
+lb2.filter.city_filter.selected_count,{selected} من {total} محددة
+lb2.filter.city_filter.search_placeholder,ابحث عن مدينة بالاسم أو الرمز...
+lb2.filter.city_filter.select_all,الكل
+lb2.filter.city_filter.select_none,لا شيء
+lb2.filter.city_filter.invert,عكس
+lb2.filter.city_filter.select_results,تحديد النتائج ({count})
+lb2.filter.city_filter.unselect_results,إلغاء تحديد النتائج ({count})
+lb2.filter.city_filter.by_region,تحديد حسب المنطقة...
+lb2.filter.city_filter.by_class,حسب الفئة:
+lb2.filter.city_filter.remove_city,إزالة {city}
+lb2.filter.city_filter.no_results,لا توجد مدينة تطابق البحث.
+lb2.filter.city_filter.mode_label,عناصر الاختبار التي تُعرض وتُوازن
+lb2.filter.city_filter.mode_only_between,المسارات بينها فقط
+lb2.filter.city_filter.mode_only_between_help,يعرض ويوازن فقط عناصر الاختبار المرسلة من مدينة محددة إلى مدينة محددة أخرى.
+lb2.filter.city_filter.mode_except_between,جميع المسارات ما عدا بينها
+lb2.filter.city_filter.mode_except_between_help,يعرض ويوازن كل عناصر الاختبار باستثناء المرسلة بين المدن المحددة.
+lb2.filter.city_filter.mode_exclude,استبعادها بالكامل
+lb2.filter.city_filter.mode_exclude_help,يعرض ويوازن فقط عناصر الاختبار التي لا تغادر مدينة محددة ولا تصل إليها.
+lb2.filter.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: حدد مدينة واحدة على الأقل.
+lb2.caps.preview_title,الحدود اليومية
+lb2.caps.preview.pobox_cancelled,عناصر اختبار POBOX الملغاة
+lb2.caps.preview.plan_moved,عناصر اختبار الخطة المنقولة
+lb2.caps.preview.plan_deferred,عناصر اختبار الخطة المؤجلة
+lb2.caps.preview.over_cap_unfixable,أيام العقد التي لا تزال فوق الحد
+lb2.caps.preview.over_cap_outside_filter,أيام العقد فوق الحد بسبب عناصر اختبار خارج المرشح
+lb2.caps.preview.over_cap_weekly_policy,أيام العقد فوق الحد (سياسة التواريخ الأسبوعية)
+lb2.warning.over_cap_unfixable,بعض أيام العقد لا تزال فوق الحد اليومي ولم يمكن تصحيحها.
+lb2.warning.over_cap_outside_filter,بعض أيام العقد تتجاوز الحد اليومي بسبب عناصر اختبار خارج المرشح لم يتم تعديلها.
+lb2.warning.over_cap_weekly_policy,تستخدم هذه المدينة سياسة التواريخ الأسبوعية: لا يتم تصحيح الحدود اليومية، و{count} من أيام العقد فوق الحد.
+lb2.caps.over_cap_cell,فوق الحد اليومي

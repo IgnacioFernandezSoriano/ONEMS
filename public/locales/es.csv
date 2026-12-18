@@ -6113,3 +6113,37 @@ allocation_plans.study_status_running,"En curso"
 allocation_plans.study_status_done,"Terminado"
 allocation_plans.study_status_failed,"Fallido"
 account_config.calendar_applies_always,"Los festivos y el horario semanal se aplican siempre al plan de envíos: no se programan cartas de prueba en días no laborables. El modo de cálculo solo cambia cómo se miden los tiempos de tránsito."
+lb2.filter.product_label,Producto
+lb2.filter.all_products,Todos los productos
+lb2.filter.active_summary,"Filtro activo: {mode}, {count} ciudades, producto {product}"
+lb2.filter.city_filter.title,Ciudades
+lb2.filter.city_filter.selected_count,{selected} de {total} seleccionadas
+lb2.filter.city_filter.search_placeholder,Buscar ciudad por nombre o código...
+lb2.filter.city_filter.select_all,Todas
+lb2.filter.city_filter.select_none,Ninguna
+lb2.filter.city_filter.invert,Invertir
+lb2.filter.city_filter.select_results,Marcar resultados ({count})
+lb2.filter.city_filter.unselect_results,Desmarcar resultados ({count})
+lb2.filter.city_filter.by_region,Marcar por región...
+lb2.filter.city_filter.by_class,Por clase:
+lb2.filter.city_filter.remove_city,Quitar {city}
+lb2.filter.city_filter.no_results,Ninguna ciudad coincide con la búsqueda.
+lb2.filter.city_filter.mode_label,Qué muestras se muestran y se balancean
+lb2.filter.city_filter.mode_only_between,Solo rutas entre ellas
+lb2.filter.city_filter.mode_only_between_help,Muestra y balancea solo las muestras enviadas de una ciudad seleccionada a otra ciudad seleccionada.
+lb2.filter.city_filter.mode_except_between,Todas las rutas menos entre ellas
+lb2.filter.city_filter.mode_except_between_help,Muestra y balancea todas las muestras salvo las enviadas entre las ciudades seleccionadas.
+lb2.filter.city_filter.mode_exclude,Excluirlas del todo
+lb2.filter.city_filter.mode_exclude_help,Muestra y balancea solo las muestras que ni salen de ni llegan a una ciudad seleccionada.
+lb2.filter.city_filter.none_selected_hint,Ninguna ciudad seleccionada: selecciona al menos una.
+lb2.caps.preview_title,Topes diarios
+lb2.caps.preview.pobox_cancelled,Muestras POBOX canceladas
+lb2.caps.preview.plan_moved,Muestras del plan movidas
+lb2.caps.preview.plan_deferred,Muestras del plan aplazadas
+lb2.caps.preview.over_cap_unfixable,Días de nodo aún por encima del tope
+lb2.caps.preview.over_cap_outside_filter,Días de nodo por encima del tope por muestras fuera del filtro
+lb2.caps.preview.over_cap_weekly_policy,Días de nodo por encima del tope (política semanal)
+lb2.warning.over_cap_unfixable,Algunos días de nodo siguen por encima del tope diario y no se pudieron corregir.
+lb2.warning.over_cap_outside_filter,"Algunos días de nodo superan el tope diario por muestras fuera del filtro, que no se tocaron."
+lb2.warning.over_cap_weekly_policy,"Esta ciudad usa la política de fechas semanal: los topes diarios no se corrigen, {count} días de nodo superan el tope."
+lb2.caps.over_cap_cell,Por encima del tope diario

@@ -6113,3 +6113,37 @@ allocation_plans.study_status_running,"Running"
 allocation_plans.study_status_done,"Done"
 allocation_plans.study_status_failed,"Failed"
 account_config.calendar_applies_always,"Holidays and the weekly schedule always apply to the posting plan: no test letters are scheduled on non-working days. The calculation mode only changes how transit times are measured."
+lb2.filter.product_label,Product
+lb2.filter.all_products,All products
+lb2.filter.active_summary,"Filter active: {mode}, {count} cities, product {product}"
+lb2.filter.city_filter.title,Cities
+lb2.filter.city_filter.selected_count,{selected} of {total} selected
+lb2.filter.city_filter.search_placeholder,Search city by name or code...
+lb2.filter.city_filter.select_all,All
+lb2.filter.city_filter.select_none,None
+lb2.filter.city_filter.invert,Invert
+lb2.filter.city_filter.select_results,Select results ({count})
+lb2.filter.city_filter.unselect_results,Unselect results ({count})
+lb2.filter.city_filter.by_region,Select by region...
+lb2.filter.city_filter.by_class,By class:
+lb2.filter.city_filter.remove_city,Remove {city}
+lb2.filter.city_filter.no_results,No city matches the search.
+lb2.filter.city_filter.mode_label,Which test items are shown and balanced
+lb2.filter.city_filter.mode_only_between,Only routes between them
+lb2.filter.city_filter.mode_only_between_help,Shows and balances only test items sent from one selected city to another selected city.
+lb2.filter.city_filter.mode_except_between,All routes except between them
+lb2.filter.city_filter.mode_except_between_help,Shows and balances every test item except those sent between the selected cities.
+lb2.filter.city_filter.mode_exclude,Exclude them completely
+lb2.filter.city_filter.mode_exclude_help,Shows and balances only test items that neither leave from nor arrive at a selected city.
+lb2.filter.city_filter.none_selected_hint,No cities selected: select at least one city.
+lb2.caps.preview_title,Daily caps
+lb2.caps.preview.pobox_cancelled,POBOX test items cancelled
+lb2.caps.preview.plan_moved,Plan test items moved
+lb2.caps.preview.plan_deferred,Plan test items deferred
+lb2.caps.preview.over_cap_unfixable,Node-days still above the cap
+lb2.caps.preview.over_cap_outside_filter,Node-days above the cap caused by test items outside the filter
+lb2.caps.preview.over_cap_weekly_policy,Node-days above the cap (weekly date policy)
+lb2.warning.over_cap_unfixable,Some node-days remain above the daily cap and could not be fixed.
+lb2.warning.over_cap_outside_filter,"Some node-days are above the daily cap because of test items outside the filter, which were not touched."
+lb2.warning.over_cap_weekly_policy,"This city uses the weekly date policy: daily caps are not corrected, {count} node-days are above the cap."
+lb2.caps.over_cap_cell,Above the daily cap
