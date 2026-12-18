@@ -20,7 +20,7 @@
 
 - Trabajo en la rama `feat/balanceo-topes-filtros` (worktree `C:\Users\fernandezi\projects\ONEMS_wt_topes`), creada desde `origin/develop`.
 - Una sola BD real: `onems-dev` (`sehbnpgzqljrsqimwyuz`). **Ninguna escritura en ella sin confirmación explícita del usuario** (solo en la Task 8). Todo lo anterior se valida en el Postgres local `127.0.0.1:5433` con `bash supabase/tests/run_tests.sh`.
-- Migraciones forward-only, con nombre `2026121812XXXX_*.sql`. No tocar el baseline ni migraciones existentes.
+- Migraciones forward-only, con nombre `2026121815XXXX_*.sql`. No tocar el baseline ni migraciones existentes.
 - Cambiar la firma de una función = `DROP FUNCTION` de la firma vieja + `CREATE` + `REVOKE ALL ... FROM PUBLIC, anon; GRANT EXECUTE ... TO authenticated, service_role;`. Nunca `CREATE OR REPLACE` con parámetros nuevos, porque deja dos versiones.
 - `rpc_balance_city_v2` conserva el guard de cuenta y `PERFORM public.require_edit(v_account_id, 'load_balancing');`. Las setters RPC nuevas usan el mismo patrón que `rpc_set_pobox_product_shares` (`20261119100200_account_access_writes.sql:562-566`).
 - Carrier Link queda fuera: no se toca `cl_*` ni `ClQuotaBalancing.tsx`.
@@ -45,7 +45,7 @@
 ### Task 1: Almacenamiento de reglas y helper de ruta (SQL)
 
 **Files:**
-- Create: `supabase/migrations/20261218120000_balance_cap_rules.sql`
+- Create: `supabase/migrations/20261218150000_balance_cap_rules.sql`
 - Create: `supabase/tests/lb2_cap_rules.sql`
 - Modify: `src/lib/__tests__/migrationsSafeUpdate.test.ts` (añadir `20261218` al regex de ficheros vigilados)
 
@@ -83,7 +83,7 @@
 ### Task 2: RPCs de lectura con filtros y marca de tope superado
 
 **Files:**
-- Create: `supabase/migrations/20261218120100_balance_load_filters.sql`
+- Create: `supabase/migrations/20261218150100_balance_load_filters.sql`
 - Create: `supabase/tests/lb2_load_filters.sql`
 
 **Interfaces:**
@@ -114,7 +114,7 @@
 ### Task 3: Motor — filtros y topes en `rpc_balance_city_v2`
 
 **Files:**
-- Create: `supabase/migrations/20261218120200_balance_city_caps.sql`
+- Create: `supabase/migrations/20261218150200_balance_city_caps.sql`
 - Create: `supabase/tests/lb2_caps.sql`
 
 **Interfaces:**
@@ -283,7 +283,7 @@
   - `bash supabase/tests/run_tests.sh` (todos) → PASA;
   - `npm test`, `npm run lint`, `npm run build` → PASAN.
 - [ ] **Step 3: Comprobar las huellas en vivo (solo lectura).** Leer de `sehbnpgzqljrsqimwyuz` (Management API o CLI) el md5 de `rpc_balance_city_v2(uuid,date,date,boolean,date)` y los cuerpos vivos de las 3 RPCs de lectura. Si difieren del repo, PARAR e informar al usuario.
-- [ ] **Step 4: PEDIR CONFIRMACIÓN EXPLÍCITA AL USUARIO**, nombrando `onems-dev` / `sehbnpgzqljrsqimwyuz` y las 3 migraciones. Solo con su sí, aplicarlas en orden (`20261218120000`, `…120100`, `…120200`).
+- [ ] **Step 4: PEDIR CONFIRMACIÓN EXPLÍCITA AL USUARIO**, nombrando `onems-dev` / `sehbnpgzqljrsqimwyuz` y las 3 migraciones. Solo con su sí, aplicarlas en orden (`20261218150000`, `…120100`, `…120200`).
 - [ ] **Step 5:** Tras aplicarlas, en vivo y solo lectura, comprobar:
   - `rpc_get_balance_cap_rules` devuelve `[]` para Kenya;
   - una vista previa (`p_apply_changes=false`) de una ciudad de Kenya devuelve `caps.rules=0` y el mismo `movements_count` que antes.

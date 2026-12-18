@@ -165,11 +165,12 @@ ALTER TABLE public.deferred_samples
                     'receipt_before_sent', 'received_wrong_city', 'daily_cap')) NOT VALID;
 ALTER TABLE public.deferred_samples VALIDATE CONSTRAINT deferred_samples_reason_check;
 
+-- 'removed_from_plan' exists in production via 20261204155353_plan_delete_keeps_sent (another branch); keep it.
 ALTER TABLE public.allocation_plan_details DROP CONSTRAINT IF EXISTS allocation_plan_details_cancellation_reason_check;
 ALTER TABLE public.allocation_plan_details ADD CONSTRAINT allocation_plan_details_cancellation_reason_check
   CHECK (cancellation_reason IS NULL OR cancellation_reason IN
          ('pobox_absent_unavailable', 'pobox_absent_no_visit', 'receipt_before_sent', 'received_wrong_city',
-          'not_received_timeout', 'daily_cap')) NOT VALID;
+          'not_received_timeout', 'removed_from_plan', 'daily_cap')) NOT VALID;
 ALTER TABLE public.allocation_plan_details VALIDATE CONSTRAINT allocation_plan_details_cancellation_reason_check;
 
 ALTER TABLE public.allocation_plan_details DROP CONSTRAINT IF EXISTS allocation_plan_details_reassignment_reason_check;

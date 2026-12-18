@@ -741,7 +741,7 @@ BEGIN
   -- Reglas de la cuenta sin ciudades inexistentes o inactivas; una regla que se queda sin ciudades se descarta
   -- (nunca significa "todas las rutas").
   CREATE TEMP TABLE pg_temp.lb2_rules (rule_id integer PRIMARY KEY, ids uuid[], mode text, maxn integer) ON COMMIT DROP;
-  -- Lectura defensiva compartida con la RPC de lectura por dia (balance_cap_rules_clean, migracion 20261218120000):
+  -- Lectura defensiva compartida con la RPC de lectura por dia (balance_cap_rules_clean, migracion 20261218150000):
   -- regla mal formada (maximo no entero >= 1, modo desconocido, city_ids no array...) => se ignora, nunca excepcion.
   INSERT INTO pg_temp.lb2_rules
   SELECT cr.rule_no, cr.ids, cr.mode, cr.maxn FROM public.balance_cap_rules_clean(v_account_id) cr;
