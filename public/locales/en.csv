@@ -4034,6 +4034,10 @@ hc.account_form.report_weekly_help,Analyses the last 7 days.
 hc.account_form.report_month_day,Day of the month
 hc.account_form.report_monthly_help,Analyses from the same day of the previous month until yesterday. In shorter months it is sent on the last day.
 hc.account_form.report_weekdays_required,Select at least one day of the week for the weekly report.
+hc.account_form.report_extra_cc,Additional recipients (copy)
+hc.account_form.report_extra_cc_help,"Extra email addresses that receive the report in copy, besides the standard roles. Separate them with commas (max. {max})."
+hc.account_form.report_extra_cc_invalid,Invalid email address(es): {emails}
+hc.account_form.report_extra_cc_too_many,"Too many additional recipients: max. {max}."
 hc.account_form.status,Status
 hc.account_form.cancel,Cancel
 hc.account_form.saving,Saving...
