@@ -3203,6 +3203,7 @@ lb2.deferred.reason.dest_no_panelist,لا يوجد مشارك في عقدة ال
 lb2.deferred.reason.no_valid_day,لا يوجد يوم صالح في الخطة
 lb2.deferred.reason.pobox_absent_unavailable,احتمال تأخر الاستلام بسبب غياب المشارك
 lb2.deferred.reason.pobox_absent_no_visit,احتمال تأخر الاستلام: لم يزر المشارك صندوق البريد في اليوم السابق
+lb2.deferred.reason.daily_cap,تم بلوغ الحد اليومي للعقدة
 lb2.deferred.empty,لا توجد بعائث اختبار مطلوب تعويضها.
 lb2.deferred.badge_tooltip,بعائث اختبار مطلوب تعويضها في انتظار إعادة إدراجها
 lb2.warning.deferred_removed,بعائث اختبار أزيلت من الخطة وسجلت كبعائث مطلوب تعويضها.
@@ -3221,6 +3222,45 @@ lb2.pobox_shares_total,المجموع: {total}%
 lb2.pobox_shares_sum_error,يجب أن يكون مجموع النسب 100 (أو الكل 0).
 lb2.pobox_shares_saved,تم حفظ التوزيع.
 lb2.pobox_shares_no_products,لا توجد منتجات بخطة نشطة.
+lb2.caps.title,الحدود اليومية لكل عقدة
+lb2.caps.help,يحدد عدد عناصر الاختبار التي يمكن للعقدة (المشارك) إرسالها يوميًا. تنطبق كل قاعدة على المدن التي تختارها؛ ولا ينقل التوازن أبدًا عنصرًا من الخطة بسبب حد، بل يزيل فقط عناصر الحشو POBOX.
+lb2.caps.add_rule,إضافة قاعدة
+lb2.caps.edit_rule,تعديل القاعدة
+lb2.caps.delete_rule,حذف القاعدة
+lb2.caps.col_cities,المدن
+lb2.caps.col_mode,يحتسب
+lb2.caps.col_max,الحد الأقصى لكل عقدة ويوم
+lb2.caps.max_label,الحد الأقصى لعناصر الاختبار لكل عقدة ويوم
+lb2.caps.empty,لا توجد حدود: يمكن للعقد إرسال أي عدد من عناصر الاختبار يوميًا.
+lb2.caps.save,حفظ
+lb2.caps.cancel,إلغاء
+lb2.caps.delete_confirm,هل تريد حذف قاعدة الحد هذه؟
+lb2.caps.saved,تم حفظ قواعد الحد.
+lb2.caps.error.no_cities,حدد مدينة واحدة على الأقل للقاعدة.
+lb2.caps.error.invalid_max,يجب أن يكون الحد الأقصى عددًا صحيحًا يساوي 1 أو أكثر.
+lb2.caps.error.invalid_mode,وضع المسارات غير صالح.
+lb2.caps.error.city_not_in_account,مدينة محددة لا تنتمي إلى هذا الحساب.
+lb2.caps.error.invalid_rules,قواعد الحد غير صالحة.
+lb2.caps.city_filter.title,مدن القاعدة
+lb2.caps.city_filter.selected_count,{selected} من {total} محددة
+lb2.caps.city_filter.search_placeholder,ابحث عن مدينة بالاسم أو الرمز...
+lb2.caps.city_filter.select_all,الكل
+lb2.caps.city_filter.select_none,لا شيء
+lb2.caps.city_filter.invert,عكس
+lb2.caps.city_filter.select_results,تحديد النتائج ({count})
+lb2.caps.city_filter.unselect_results,إلغاء تحديد النتائج ({count})
+lb2.caps.city_filter.by_region,تحديد حسب المنطقة...
+lb2.caps.city_filter.by_class,حسب الفئة:
+lb2.caps.city_filter.remove_city,إزالة {city}
+lb2.caps.city_filter.no_results,لا توجد مدينة تطابق البحث.
+lb2.caps.city_filter.mode_label,عناصر الاختبار التي يحتسبها الحد
+lb2.caps.city_filter.mode_only_between,المسارات بينها فقط
+lb2.caps.city_filter.mode_only_between_help,يحتسب فقط عناصر الاختبار المرسلة من مدينة محددة إلى مدينة محددة أخرى.
+lb2.caps.city_filter.mode_except_between,جميع المسارات ما عدا بينها
+lb2.caps.city_filter.mode_except_between_help,يحتسب كل عناصر الاختبار باستثناء المرسلة بين المدن المحددة.
+lb2.caps.city_filter.mode_exclude,استبعادها بالكامل
+lb2.caps.city_filter.mode_exclude_help,يحتسب فقط عناصر الاختبار التي لا تغادر مدينة محددة ولا تصل إليها.
+lb2.caps.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: حدد مدينة واحدة على الأقل.
 help_center.doc.load_balancing.title,موازنة عبء عمل المشاركين
 help_center.doc.load_balancing.desc,ما هي الموازنة، وكيفية استخدام الشاشة خطوة بخطوة، وكيف يحدد ONEMS يوم كل بعيثة اختبار وعقدتها.
 lb2.level.normal,عادي
@@ -6070,3 +6110,38 @@ allocation_plans.study_status_running,"قيد التنفيذ"
 allocation_plans.study_status_done,"مكتمل"
 allocation_plans.study_status_failed,"فشل"
 account_config.calendar_applies_always,"تُطبَّق العطل الرسمية والجدول الأسبوعي دائمًا على خطة الإيداع: لا تُجدوَل رسائل اختبار في أيام العطل. يغيّر وضع الحساب طريقة قياس مدة النقل فقط."
+lb2.filter.product_label,المنتج
+lb2.filter.all_products,كل المنتجات
+lb2.filter.active_summary,المرشح نشط: {mode}، {count} مدينة، المنتج {product}
+lb2.filter.city_filter.title,المدن
+lb2.filter.city_filter.selected_count,{selected} من {total} محددة
+lb2.filter.city_filter.search_placeholder,ابحث عن مدينة بالاسم أو الرمز...
+lb2.filter.city_filter.select_all,الكل
+lb2.filter.city_filter.select_none,لا شيء
+lb2.filter.city_filter.invert,عكس
+lb2.filter.city_filter.select_results,تحديد النتائج ({count})
+lb2.filter.city_filter.unselect_results,إلغاء تحديد النتائج ({count})
+lb2.filter.city_filter.by_region,تحديد حسب المنطقة...
+lb2.filter.city_filter.by_class,حسب الفئة:
+lb2.filter.city_filter.remove_city,إزالة {city}
+lb2.filter.city_filter.no_results,لا توجد مدينة تطابق البحث.
+lb2.filter.city_filter.mode_label,عناصر الاختبار التي تُعرض وتُوازن
+lb2.filter.city_filter.mode_only_between,المسارات بينها فقط
+lb2.filter.city_filter.mode_only_between_help,يعرض ويوازن فقط عناصر الاختبار المرسلة من مدينة محددة إلى مدينة محددة أخرى.
+lb2.filter.city_filter.mode_except_between,جميع المسارات ما عدا بينها
+lb2.filter.city_filter.mode_except_between_help,يعرض ويوازن كل عناصر الاختبار باستثناء المرسلة بين المدن المحددة.
+lb2.filter.city_filter.mode_exclude,استبعادها بالكامل
+lb2.filter.city_filter.mode_exclude_help,يعرض ويوازن فقط عناصر الاختبار التي لا تغادر مدينة محددة ولا تصل إليها.
+lb2.filter.city_filter.none_selected_hint,لم يتم تحديد أي مدينة: لا يوجد مرشح للمدن.
+lb2.caps.preview_title,الحدود اليومية
+lb2.caps.preview.pobox_cancelled,عناصر اختبار POBOX الملغاة
+lb2.caps.preview.plan_moved,عناصر اختبار الخطة المنقولة
+lb2.caps.preview.plan_deferred,عناصر اختبار الخطة المؤجلة
+lb2.caps.preview.over_cap_unfixable,أيام العقد التي لا تزال فوق الحد
+lb2.caps.preview.over_cap_outside_filter,أيام العقد فوق الحد بسبب عناصر اختبار خارج المرشح
+lb2.caps.preview.over_cap_weekly_policy,أيام العقد فوق الحد (سياسة التواريخ الأسبوعية)
+lb2.warning.over_cap_unfixable,بعض أيام العقد لا تزال فوق الحد اليومي ولم يمكن تصحيحها.
+lb2.warning.over_cap_outside_filter,بعض أيام العقد تتجاوز الحد اليومي بسبب عناصر اختبار خارج المرشح لم يتم تعديلها.
+lb2.warning.over_cap_weekly_policy,تستخدم هذه المدينة سياسة التواريخ الأسبوعية: لا يتم تصحيح الحدود اليومية، و{count} من أيام العقد فوق الحد.
+lb2.caps.over_cap_cell,فوق الحد اليومي
+lb2.caps.preview.over_cap_total,أيام العقد فوق الحد

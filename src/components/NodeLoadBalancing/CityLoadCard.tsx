@@ -320,7 +320,11 @@ export const CityLoadCard: React.FC<CityLoadCardProps> = ({
                         const bg = r?.is_unavailable ? UNAVAILABLE_CLASS : shaded ? 'bg-gray-100' : '';
                         const conflict = isConflict(r);
                         return (
-                          <td key={c.day} className={`px-2 py-2 text-center min-w-[2.5rem] ${bg}`}>
+                          <td
+                            key={c.day}
+                            className={`px-2 py-2 text-center min-w-[2.5rem] ${bg} ${r?.over_cap ? 'ring-2 ring-inset ring-red-500' : ''}`}
+                            title={r?.over_cap ? t('lb2.caps.over_cap_cell') : undefined}
+                          >
                             {r ? (
                               <span className={conflict ? 'text-red-700 font-semibold' : 'text-gray-900'}>
                                 {r.shipment_count}

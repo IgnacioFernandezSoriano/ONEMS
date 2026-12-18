@@ -4,6 +4,7 @@ import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { runForCities } from '../lib/balanceAll'
 import { fetchAllPages } from '../lib/fetchAllPages'
 import { useLatestRequest } from '../lib/latestRequest'
+import { filterToRpcParams, type BalanceFilter } from '../lib/balanceCaps'
 
 export interface NodeLoadData {
   account_id: string;
@@ -72,10 +73,12 @@ export interface NodeDayLoad {
   pending_count: number;
   is_working_day: boolean;
   is_unavailable: boolean;
+  /** El nodo supera su tope diario ese dia */
+  over_cap?: boolean;
 }
 
 export interface BalanceWarning {
-  code: 'no_valid_cell' | 'origin_equals_destination' | 'pobox_uncovered' | 'deferred_removed' | 'deferred_blocked' | string;
+  code: 'no_valid_cell' | 'origin_equals_destination' | 'pobox_uncovered' | 'deferred_removed' | 'deferred_blocked' | 'over_cap_unfixable' | 'over_cap_outside_filter' | 'over_cap_weekly_policy' | string;
   count: number;
   detail: string | null;
 }
@@ -105,6 +108,16 @@ export interface BalanceDeferred {
   blocked?: number;
   by_reason?: { origin_no_panelist?: number; dest_no_panelist?: number; no_valid_day?: number };
   waiting_by_reason?: Record<string, number>;
+}
+
+export interface BalanceCaps {
+  rules: number;
+  pobox_cancelled: number;
+  plan_moved: number;
+  plan_deferred: number;
+  over_cap_unfixable: number;
+  over_cap_outside_filter: number;
+  over_cap_weekly_policy?: number;
 }
 
 export interface PendingCity {
@@ -137,6 +150,8 @@ export interface BalanceResult {
   policy?: BalancePolicyInfo;
   pobox?: BalancePobox;
   deferred?: BalanceDeferred;
+  /** Resultado de los topes diarios (solo si hay reglas) */
+  caps?: BalanceCaps;
   /** Ultimo dia congelado (yyyy-MM-dd): de hoy a esta fecha el balanceo no toca nada. null = sin fence */
   fence_until?: string | null;
   message: string;
@@ -150,12 +165,16 @@ export const useNodeLoadBalancing = (
   referenceLoad: number = 6,
   deviationPercent: number = 20,
   /** Fence (yyyy-MM-dd): de hoy a esta fecha el balanceo no toca nada. Vacio = sin fence */
-  fenceUntil: string = ''
+  fenceUntil: string = '',
+  /** Filtro de ciudades/producto (null = sin filtro) */
+  filter: BalanceFilter | null = null
 ) => {
   const effectiveAccountId = useEffectiveAccountId()
   const beginLoad = useLatestRequest()
   // Use effectiveAccountId if available, otherwise fall back to passed accountId
   const activeAccountId = effectiveAccountId || accountId
+  const filterParams = filterToRpcParams(filter)
+  const filterKey = JSON.stringify(filterParams)
 
   const [loadData, setLoadData] = useState<NodeLoadData[]>([]);
   const [citySummaries, setCitySummaries] = useState<CityLoadSummary[]>([]);
@@ -193,7 +212,8 @@ export const useNodeLoadBalancing = (
           p_start_date: startDate,
           p_end_date: endDate,
           p_reference_load: referenceLoad,
-          p_deviation_percent: deviationPercent
+          p_deviation_percent: deviationPercent,
+          ...filterParams
         });
       if (isStale()) return;
 
@@ -214,7 +234,8 @@ export const useNodeLoadBalancing = (
             .rpc('rpc_get_node_load_by_day', {
               p_account_id: activeAccountId,
               p_start_date: startDate,
-              p_end_date: endDate
+              p_end_date: endDate,
+              ...filterParams
             })
             .order('city_name')
             .order('node_code')
@@ -330,6 +351,8 @@ export const useNodeLoadBalancing = (
         p_end_date: endDate,
         p_apply_changes: apply,
         p_fence_until: fenceUntil || null,
+        p_enforce_caps: true,
+        ...filterParams,
       });
       if (rpcError) throw rpcError;
       return data as BalanceResult;
@@ -353,6 +376,7 @@ export const useNodeLoadBalancing = (
       p_account_id: activeAccountId,
       p_start_date: startDate,
       p_end_date: endDate,
+      ...filterParams,
     });
     if (rpcError) throw rpcError;
     return (data as PendingCity[]) || [];
@@ -391,7 +415,7 @@ export const useNodeLoadBalancing = (
 
   useEffect(() => {
     fetchLoadData();
-  }, [activeAccountId, startDate, endDate, referenceLoad, deviationPercent, beginLoad]);
+  }, [activeAccountId, startDate, endDate, referenceLoad, deviationPercent, filterKey, beginLoad]);
 
   return {
     loadData,

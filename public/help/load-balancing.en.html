@@ -232,6 +232,8 @@
       <a href="#screen">Where it is and what it shows</a>
       <a href="#policies">Balancing policies</a>
       <a href="#filters">Period and criteria</a>
+      <a href="#filters-city-product">City and product filters</a>
+      <a href="#caps">Daily caps per node</a>
       <a href="#city-card">Each city card</a>
       <a href="#deferred">Test items to compensate</a>
       <h3>How to do it</h3>
@@ -357,6 +359,59 @@
       </table></div>
       <div class="callout info">The reference and the tolerance <strong>are only used to colour and warn</strong>. The balancing calculation does not use them: it always shares the test items equally among the valid nodes.</div>
       <p><span class="btn">Reset</span> goes back to the initial values, including the fence.</p>
+    </section>
+
+    <section id="filters-city-product">
+      <h2>City and product filters</h2>
+      <p>On top of the period and criteria there is an optional filter that limits <strong>what is shown and what is balanced</strong>, including <strong>Balance all cities</strong>. It has two parts:</p>
+      <ul>
+        <li><strong>Cities</strong>: pick the cities and one of three modes, the same as in the Posting Plan Generator:
+          <ul>
+            <li><strong>Only routes between them</strong>: only test items sent from a chosen city to another chosen city are shown and balanced.</li>
+            <li><strong>All routes except between them</strong>: everything is shown and balanced except what is sent between the chosen cities.</li>
+            <li><strong>Exclude them completely</strong>: only test items that neither leave from nor arrive at a chosen city are shown and balanced.</li>
+          </ul>
+        </li>
+        <li><strong>Product</strong>: one specific product or <em>All products</em>.</li>
+      </ul>
+      <p>The filter takes effect only when you press the <span class="btn">Apply</span> button. While it is active, a summary says so (<em>Filter active: mode, n cities, product</em>).</p>
+      <div class="callout info"><strong>Caps always count everything.</strong> With a filter active, test items outside it are never touched. If one of them makes a node exceed its cap, the preview reports it as <em>Node-days above the cap caused by test items outside the filter</em> and it is not corrected.</div>
+    </section>
+
+    <section id="caps">
+      <h2>Daily caps per node</h2>
+      <p>A <strong>cap</strong> limits how many test items a node (panelist) can send on the same day. Caps are defined as rules in the <strong>Daily caps per node</strong> section of the screen (<span class="btn">Add rule</span> button).</p>
+      <p>Each rule has:</p>
+      <ul>
+        <li><strong>Cities</strong>: the cities it applies to, with the same three modes as above.</li>
+        <li><strong>Counts</strong> (which routes the cap counts): <em>Only routes between them</em>, <em>All routes except between them</em> or <em>Exclude them completely</em>.</li>
+        <li><strong>Max per node and day</strong>: a whole number of 1 or more. The maximum applies to each node, not to the city.</li>
+      </ul>
+      <p>Rules are <strong>per account</strong> and are <strong>always</strong> enforced when balancing from the screen, with or without a filter.</p>
+      <h3>What counts toward a cap</h3>
+      <p>The <strong>non-cancelled</strong> test items of <strong>active</strong> plans count, for any product, <strong>including those already sent</strong>.</p>
+      <h3>What happens when a day is over the cap</h3>
+      <ol class="steps">
+        <li>The <strong>POBOX filler items</strong> of that day are cancelled.</li>
+        <li>Plan test items move to the <strong>nearest day with room</strong>, within the same month and the plan.</li>
+        <li>If there is no room, they go to <a href="#deferred">Test items to compensate</a> (deferred).</li>
+      </ol>
+      <ul>
+        <li>Plan test items are <strong>never deleted</strong>. POBOX <strong>never creates filler</strong> on a node and day that are already at the cap.</li>
+        <li>In cities with the <strong>Weekly</strong> date policy, caps are only reported, not corrected (<em>Node-days above the cap (weekly date policy)</em>).</li>
+        <li>The daily operations agent respects caps when filling POBOX days, but never moves or defers plan items.</li>
+      </ul>
+      <p>In the day view, node-days over the cap are marked in <strong>red</strong> (<em>Above the daily cap</em>). The preview shows the <strong>Daily caps</strong> counters: <em>POBOX test items cancelled</em>, <em>Plan test items moved</em>, <em>Plan test items deferred</em>, <em>Node-days still above the cap</em> and <em>Node-days above the cap</em>. The same counters appear in the Balance all cities table.</p>
+      <h3>Example: Kenya</h3>
+      <p>In Kenya, each panelist in the Nairobi metropolitan area should send at most 1 test item per day inside the metro area and 1 per day outside it. Two rules are created with the Nairobi metropolitan cities:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Rule</th><th>Counts</th><th>Max per node and day</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Only routes between them</td><td>1</td></tr>
+          <tr><td>2</td><td>All routes except between them</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok">Result: each metro panelist sends at most 1 per day inside the metro area and 1 per day outside it, and every other panelist at most 1 per day.</div>
     </section>
 
     <section id="city-card">

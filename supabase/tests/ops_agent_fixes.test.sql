@@ -254,7 +254,9 @@ BEGIN
   BEGIN
     BEGIN
       EXECUTE $f$CREATE OR REPLACE FUNCTION public.rpc_balance_city_v2(p_city_id uuid, p_start_date date, p_end_date date,
-                   p_apply_changes boolean DEFAULT false, p_fence_until date DEFAULT NULL) RETURNS jsonb LANGUAGE sql
+                   p_apply_changes boolean DEFAULT false, p_fence_until date DEFAULT NULL,
+                   p_city_filter_ids uuid[] DEFAULT NULL, p_city_filter_mode text DEFAULT NULL, p_product_id uuid DEFAULT NULL,
+                   p_enforce_caps boolean DEFAULT false) RETURNS jsonb LANGUAGE sql
                    AS 'SELECT jsonb_build_object(''success'', false, ''error'', ''City not found'')'$f$;
       PERFORM public.ops_fix_r3_preview('t0ken-de-prueba', 'Acc', 'City2');
       RAISE EXCEPTION 'FAIL: preview con success:false aceptada';

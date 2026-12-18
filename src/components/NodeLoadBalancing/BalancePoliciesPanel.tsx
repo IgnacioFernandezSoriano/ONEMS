@@ -3,6 +3,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { DatePolicy } from '../../lib/workingDays';
 import type { PoboxProductShare } from '../../hooks/useBalancePolicies';
 import { PoboxProductShares } from './PoboxProductShares';
+import { CapRulesSection } from './CapRulesSection';
+import type { CapRule } from '../../lib/balanceCaps';
+import type { City } from '../../lib/types';
 
 interface BalancePoliciesPanelProps {
   workingDows: Set<number>;
@@ -25,6 +28,11 @@ interface BalancePoliciesPanelProps {
   onSavePoboxShares: (shares: { product_id: string; pct: number }[]) => Promise<{ success: boolean; error?: string }>;
   /** Modo consulta: controles de politica bloqueados y sin balanceo ni guardado */
   readOnly?: boolean;
+  /** Topes diarios por nodo */
+  capRules: CapRule[];
+  onSaveCapRules: (rules: CapRule[]) => Promise<{ success: boolean; error?: string }>;
+  cities: City[];
+  regions: Array<{ id: string; name: string }>;
 }
 
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -46,6 +54,10 @@ export function BalancePoliciesPanel({
   poboxShares,
   onSavePoboxShares,
   readOnly = false,
+  capRules,
+  onSaveCapRules,
+  cities,
+  regions,
 }: BalancePoliciesPanelProps) {
   const { t } = useTranslation();
   const running = !!balancingAll;
@@ -174,6 +186,8 @@ export function BalancePoliciesPanel({
       </div>
 
       {pobox && <PoboxProductShares shares={poboxShares} onSave={onSavePoboxShares} locked={lockedAll} readOnly={readOnly} />}
+
+      <CapRulesSection rules={capRules} cities={cities} regions={regions} onSave={onSaveCapRules} locked={lockedAll} readOnly={readOnly} />
     </section>
   );
 }

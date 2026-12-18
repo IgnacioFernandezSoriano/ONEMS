@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,Sin panelista en el nodo de destino
 lb2.deferred.reason.no_valid_day,Sin día válido en el plan
 lb2.deferred.reason.pobox_absent_unavailable,Posible retraso de recepción por vacaciones del panelista
 lb2.deferred.reason.pobox_absent_no_visit,Posible retraso de recepción: el panelista no fue al apartado el día anterior
+lb2.deferred.reason.daily_cap,Tope diario por nodo alcanzado
 lb2.deferred.empty,No hay ítems de prueba por compensar.
 lb2.deferred.badge_tooltip,Ítems de prueba por compensar pendientes de reintroducir
 lb2.warning.deferred_removed,Ítems de prueba quitados del plan y anotados como ítems por compensar.
@@ -3229,6 +3230,45 @@ lb2.pobox_shares_total,Total: {total}%
 lb2.pobox_shares_sum_error,Los porcentajes deben sumar 100 (o todos 0).
 lb2.pobox_shares_saved,Reparto guardado.
 lb2.pobox_shares_no_products,No hay productos con plan activo.
+lb2.caps.title,Topes diarios por nodo
+lb2.caps.help,"Limita cuántas muestras puede enviar un nodo (panelista) por día. Cada regla se aplica a las ciudades que elijas; el balanceo nunca mueve una muestra del plan por un tope, solo quita las muestras de relleno POBOX."
+lb2.caps.add_rule,Añadir regla
+lb2.caps.edit_rule,Editar regla
+lb2.caps.delete_rule,Borrar regla
+lb2.caps.col_cities,Ciudades
+lb2.caps.col_mode,Cuenta
+lb2.caps.col_max,Máximo por nodo y día
+lb2.caps.max_label,Máximo de muestras por nodo y día
+lb2.caps.empty,Sin topes: los nodos pueden enviar cualquier número de muestras por día.
+lb2.caps.save,Guardar
+lb2.caps.cancel,Cancelar
+lb2.caps.delete_confirm,¿Borrar esta regla de tope?
+lb2.caps.saved,Reglas de tope guardadas.
+lb2.caps.error.no_cities,Selecciona al menos una ciudad para la regla.
+lb2.caps.error.invalid_max,El máximo debe ser un número entero de 1 o más.
+lb2.caps.error.invalid_mode,El modo de rutas no es válido.
+lb2.caps.error.city_not_in_account,Una ciudad seleccionada no pertenece a esta cuenta.
+lb2.caps.error.invalid_rules,Las reglas de tope no son válidas.
+lb2.caps.city_filter.title,Ciudades de la regla
+lb2.caps.city_filter.selected_count,{selected} de {total} seleccionadas
+lb2.caps.city_filter.search_placeholder,Buscar ciudad por nombre o código...
+lb2.caps.city_filter.select_all,Todas
+lb2.caps.city_filter.select_none,Ninguna
+lb2.caps.city_filter.invert,Invertir
+lb2.caps.city_filter.select_results,Marcar resultados ({count})
+lb2.caps.city_filter.unselect_results,Desmarcar resultados ({count})
+lb2.caps.city_filter.by_region,Marcar por región...
+lb2.caps.city_filter.by_class,Por clase:
+lb2.caps.city_filter.remove_city,Quitar {city}
+lb2.caps.city_filter.no_results,Ninguna ciudad coincide con la búsqueda.
+lb2.caps.city_filter.mode_label,Qué muestras cuenta el tope
+lb2.caps.city_filter.mode_only_between,Solo rutas entre ellas
+lb2.caps.city_filter.mode_only_between_help,Cuenta solo las muestras enviadas de una ciudad seleccionada a otra ciudad seleccionada.
+lb2.caps.city_filter.mode_except_between,Todas las rutas menos entre ellas
+lb2.caps.city_filter.mode_except_between_help,Cuenta todas las muestras salvo las enviadas entre las ciudades seleccionadas.
+lb2.caps.city_filter.mode_exclude,Excluirlas del todo
+lb2.caps.city_filter.mode_exclude_help,Cuenta solo las muestras que ni salen de ni llegan a una ciudad seleccionada.
+lb2.caps.city_filter.none_selected_hint,Ninguna ciudad seleccionada: selecciona al menos una.
 help_center.doc.load_balancing.title,Equilibrado de carga
 help_center.doc.load_balancing.desc,"Qué es el equilibrado, cómo usar la pantalla paso a paso y cómo decide ONEMS el día y el nodo de cada ítem de prueba."
 lb2.level.normal,Normal
@@ -6078,3 +6118,38 @@ allocation_plans.study_status_running,"En curso"
 allocation_plans.study_status_done,"Terminado"
 allocation_plans.study_status_failed,"Fallido"
 account_config.calendar_applies_always,"Los festivos y el horario semanal se aplican siempre al plan de envíos: no se programan cartas de prueba en días no laborables. El modo de cálculo solo cambia cómo se miden los tiempos de tránsito."
+lb2.filter.product_label,Producto
+lb2.filter.all_products,Todos los productos
+lb2.filter.active_summary,"Filtro activo: {mode}, {count} ciudades, producto {product}"
+lb2.filter.city_filter.title,Ciudades
+lb2.filter.city_filter.selected_count,{selected} de {total} seleccionadas
+lb2.filter.city_filter.search_placeholder,Buscar ciudad por nombre o código...
+lb2.filter.city_filter.select_all,Todas
+lb2.filter.city_filter.select_none,Ninguna
+lb2.filter.city_filter.invert,Invertir
+lb2.filter.city_filter.select_results,Marcar resultados ({count})
+lb2.filter.city_filter.unselect_results,Desmarcar resultados ({count})
+lb2.filter.city_filter.by_region,Marcar por región...
+lb2.filter.city_filter.by_class,Por clase:
+lb2.filter.city_filter.remove_city,Quitar {city}
+lb2.filter.city_filter.no_results,Ninguna ciudad coincide con la búsqueda.
+lb2.filter.city_filter.mode_label,Qué muestras se muestran y se balancean
+lb2.filter.city_filter.mode_only_between,Solo rutas entre ellas
+lb2.filter.city_filter.mode_only_between_help,Muestra y balancea solo las muestras enviadas de una ciudad seleccionada a otra ciudad seleccionada.
+lb2.filter.city_filter.mode_except_between,Todas las rutas menos entre ellas
+lb2.filter.city_filter.mode_except_between_help,Muestra y balancea todas las muestras salvo las enviadas entre las ciudades seleccionadas.
+lb2.filter.city_filter.mode_exclude,Excluirlas del todo
+lb2.filter.city_filter.mode_exclude_help,Muestra y balancea solo las muestras que ni salen de ni llegan a una ciudad seleccionada.
+lb2.filter.city_filter.none_selected_hint,Ninguna ciudad seleccionada: sin filtro de ciudades.
+lb2.caps.preview_title,Topes diarios
+lb2.caps.preview.pobox_cancelled,Muestras POBOX canceladas
+lb2.caps.preview.plan_moved,Muestras del plan movidas
+lb2.caps.preview.plan_deferred,Muestras del plan aplazadas
+lb2.caps.preview.over_cap_unfixable,Días de nodo aún por encima del tope
+lb2.caps.preview.over_cap_outside_filter,Días de nodo por encima del tope por muestras fuera del filtro
+lb2.caps.preview.over_cap_weekly_policy,Días de nodo por encima del tope (política semanal)
+lb2.warning.over_cap_unfixable,Algunos días de nodo siguen por encima del tope diario y no se pudieron corregir.
+lb2.warning.over_cap_outside_filter,"Algunos días de nodo superan el tope diario por muestras fuera del filtro, que no se tocaron."
+lb2.warning.over_cap_weekly_policy,"Esta ciudad usa la política de fechas semanal: los topes diarios no se corrigen, {count} días de nodo superan el tope."
+lb2.caps.over_cap_cell,Por encima del tope diario
+lb2.caps.preview.over_cap_total,Días de nodo sobre el tope

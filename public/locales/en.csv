@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,No panellist at destination node
 lb2.deferred.reason.no_valid_day,No valid day in the plan
 lb2.deferred.reason.pobox_absent_unavailable,Possible late receipt: panellist on leave
 lb2.deferred.reason.pobox_absent_no_visit,Possible late receipt: panellist did not visit the PO box the day before
+lb2.deferred.reason.daily_cap,Daily cap per node reached
 lb2.deferred.empty,There are no test items to compensate.
 lb2.deferred.badge_tooltip,Test items to compensate waiting to be reintroduced
 lb2.warning.deferred_removed,Test items removed from the plan and recorded as test items to compensate.
@@ -3229,6 +3230,45 @@ lb2.pobox_shares_total,Total: {total}%
 lb2.pobox_shares_sum_error,Percentages must add up to 100 (or all 0).
 lb2.pobox_shares_saved,Split saved.
 lb2.pobox_shares_no_products,No products with an active plan.
+lb2.caps.title,Daily caps per node
+lb2.caps.help,"Limit how many test items a node (panellist) can send per day. A rule applies to the cities you choose; balancing never moves a plan test item because of a cap, it only removes POBOX filler items."
+lb2.caps.add_rule,Add rule
+lb2.caps.edit_rule,Edit rule
+lb2.caps.delete_rule,Delete rule
+lb2.caps.col_cities,Cities
+lb2.caps.col_mode,Counts
+lb2.caps.col_max,Max per node and day
+lb2.caps.max_label,Maximum test items per node and day
+lb2.caps.empty,No caps: nodes can send any number of test items per day.
+lb2.caps.save,Save
+lb2.caps.cancel,Cancel
+lb2.caps.delete_confirm,Delete this cap rule?
+lb2.caps.saved,Cap rules saved.
+lb2.caps.error.no_cities,Select at least one city for the rule.
+lb2.caps.error.invalid_max,The maximum must be a whole number of 1 or more.
+lb2.caps.error.invalid_mode,The route mode is not valid.
+lb2.caps.error.city_not_in_account,A selected city does not belong to this account.
+lb2.caps.error.invalid_rules,The cap rules are not valid.
+lb2.caps.city_filter.title,Cities of the rule
+lb2.caps.city_filter.selected_count,{selected} of {total} selected
+lb2.caps.city_filter.search_placeholder,Search city by name or code...
+lb2.caps.city_filter.select_all,All
+lb2.caps.city_filter.select_none,None
+lb2.caps.city_filter.invert,Invert
+lb2.caps.city_filter.select_results,Select results ({count})
+lb2.caps.city_filter.unselect_results,Unselect results ({count})
+lb2.caps.city_filter.by_region,Select by region...
+lb2.caps.city_filter.by_class,By class:
+lb2.caps.city_filter.remove_city,Remove {city}
+lb2.caps.city_filter.no_results,No city matches the search.
+lb2.caps.city_filter.mode_label,Which test items the limit counts
+lb2.caps.city_filter.mode_only_between,Only routes between them
+lb2.caps.city_filter.mode_only_between_help,Counts only test items sent from one selected city to another selected city.
+lb2.caps.city_filter.mode_except_between,All routes except between them
+lb2.caps.city_filter.mode_except_between_help,Counts every test item except those sent between the selected cities.
+lb2.caps.city_filter.mode_exclude,Exclude them completely
+lb2.caps.city_filter.mode_exclude_help,Counts only test items that neither leave from nor arrive at a selected city.
+lb2.caps.city_filter.none_selected_hint,No cities selected: select at least one city.
 help_center.doc.load_balancing.title,Workload balancing
 help_center.doc.load_balancing.desc,"What workload balancing is, how to use the screen step by step and how ONEMS decides the day and node of each test item."
 lb2.level.normal,Normal
@@ -6078,3 +6118,38 @@ allocation_plans.study_status_running,"Running"
 allocation_plans.study_status_done,"Done"
 allocation_plans.study_status_failed,"Failed"
 account_config.calendar_applies_always,"Holidays and the weekly schedule always apply to the posting plan: no test letters are scheduled on non-working days. The calculation mode only changes how transit times are measured."
+lb2.filter.product_label,Product
+lb2.filter.all_products,All products
+lb2.filter.active_summary,"Filter active: {mode}, {count} cities, product {product}"
+lb2.filter.city_filter.title,Cities
+lb2.filter.city_filter.selected_count,{selected} of {total} selected
+lb2.filter.city_filter.search_placeholder,Search city by name or code...
+lb2.filter.city_filter.select_all,All
+lb2.filter.city_filter.select_none,None
+lb2.filter.city_filter.invert,Invert
+lb2.filter.city_filter.select_results,Select results ({count})
+lb2.filter.city_filter.unselect_results,Unselect results ({count})
+lb2.filter.city_filter.by_region,Select by region...
+lb2.filter.city_filter.by_class,By class:
+lb2.filter.city_filter.remove_city,Remove {city}
+lb2.filter.city_filter.no_results,No city matches the search.
+lb2.filter.city_filter.mode_label,Which test items are shown and balanced
+lb2.filter.city_filter.mode_only_between,Only routes between them
+lb2.filter.city_filter.mode_only_between_help,Shows and balances only test items sent from one selected city to another selected city.
+lb2.filter.city_filter.mode_except_between,All routes except between them
+lb2.filter.city_filter.mode_except_between_help,Shows and balances every test item except those sent between the selected cities.
+lb2.filter.city_filter.mode_exclude,Exclude them completely
+lb2.filter.city_filter.mode_exclude_help,Shows and balances only test items that neither leave from nor arrive at a selected city.
+lb2.filter.city_filter.none_selected_hint,No cities selected: no city filter applied.
+lb2.caps.preview_title,Daily caps
+lb2.caps.preview.pobox_cancelled,POBOX test items cancelled
+lb2.caps.preview.plan_moved,Plan test items moved
+lb2.caps.preview.plan_deferred,Plan test items deferred
+lb2.caps.preview.over_cap_unfixable,Node-days still above the cap
+lb2.caps.preview.over_cap_outside_filter,Node-days above the cap caused by test items outside the filter
+lb2.caps.preview.over_cap_weekly_policy,Node-days above the cap (weekly date policy)
+lb2.warning.over_cap_unfixable,Some node-days remain above the daily cap and could not be fixed.
+lb2.warning.over_cap_outside_filter,"Some node-days are above the daily cap because of test items outside the filter, which were not touched."
+lb2.warning.over_cap_weekly_policy,"This city uses the weekly date policy: daily caps are not corrected, {count} node-days are above the cap."
+lb2.caps.over_cap_cell,Above the daily cap
+lb2.caps.preview.over_cap_total,Node-days above the cap
