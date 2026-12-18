@@ -232,6 +232,8 @@
       <a href="#screen">Onde está e o que contém</a>
       <a href="#policies">Políticas de balanceamento</a>
       <a href="#filters">Período e critérios</a>
+      <a href="#filters-city-product">Filtros de cidades e produto</a>
+      <a href="#caps">Limites diários por nó</a>
       <a href="#city-card">O cartão de cada cidade</a>
       <a href="#deferred">Objetos de teste a compensar</a>
       <h3>Como fazer</h3>
@@ -357,6 +359,59 @@
       </table></div>
       <div class="callout info">A referência e a tolerância <strong>só servem para colorir e avisar</strong>. O cálculo do balanceamento não as usa: reparte sempre por igual entre os nós válidos.</div>
       <p><span class="btn">Repor</span> volta aos valores iniciais, incluindo o limite (fence).</p>
+    </section>
+
+    <section id="filters-city-product">
+      <h2>Filtros de cidades e produto</h2>
+      <p>Além do período e dos critérios, há um filtro opcional que limita <strong>o que se mostra e o que se equilibra</strong>, incluindo <strong>Equilibrar todas as cidades</strong>. Tem duas partes:</p>
+      <ul>
+        <li><strong>Cidades</strong>: escolha as cidades e um dos três modos, os mesmos do Gerador do plano de envios:
+          <ul>
+            <li><strong>Apenas rotas entre elas</strong>: só se mostram e equilibram os objetos de teste enviados de uma cidade escolhida para outra cidade escolhida.</li>
+            <li><strong>Todas as rotas exceto entre elas</strong>: mostra-se e equilibra-se tudo menos o que é enviado entre as cidades escolhidas.</li>
+            <li><strong>Excluí-las completamente</strong>: só se mostram e equilibram os que não saem de nem chegam a uma cidade escolhida.</li>
+          </ul>
+        </li>
+        <li><strong>Produto</strong>: um produto concreto ou <em>Todos os produtos</em>.</li>
+      </ul>
+      <p>O filtro só atua depois de premir o botão <span class="btn">Aplicar</span>. Enquanto está ativo, um resumo indica-o (<em>Filtro ativo: modo, n cidades, produto</em>).</p>
+      <div class="callout info"><strong>Os limites contam sempre tudo.</strong> Com um filtro ativo, os objetos de teste fora dele nunca são tocados. Se algum deles fizer um nó exceder o limite, a pré-visualização assinala-o como <em>Dias de nó acima do limite por amostras fora do filtro</em> e não é corrigido.</div>
+    </section>
+
+    <section id="caps">
+      <h2>Limites diários por nó</h2>
+      <p>Um <strong>limite</strong> restringe quantos objetos de teste um nó (painelista) pode enviar no mesmo dia. Definem-se como regras na secção <strong>Limites diários por nó</strong> do ecrã (botão <span class="btn">Adicionar regra</span>).</p>
+      <p>Cada regra tem:</p>
+      <ul>
+        <li><strong>Cidades</strong>: as cidades a que se aplica, com os mesmos três modos acima.</li>
+        <li><strong>Conta</strong> (que rotas o limite conta): <em>Apenas rotas entre elas</em>, <em>Todas as rotas exceto entre elas</em> ou <em>Excluí-las completamente</em>.</li>
+        <li><strong>Máximo por nó e dia</strong>: um número inteiro de 1 ou mais. O máximo aplica-se a cada nó, não à cidade.</li>
+      </ul>
+      <p>As regras são <strong>por conta</strong> e aplicam-se <strong>sempre</strong> que se equilibra a partir do ecrã, com ou sem filtro.</p>
+      <h3>O que conta para um limite</h3>
+      <p>Contam os objetos de teste <strong>não cancelados</strong> dos planos <strong>ativos</strong>, de qualquer produto, <strong>incluindo os já enviados</strong>.</p>
+      <h3>O que acontece quando um dia excede o limite</h3>
+      <ol class="steps">
+        <li>Os <strong>objetos de enchimento POBOX</strong> desse dia são cancelados.</li>
+        <li>Os objetos de teste do plano passam para o <strong>dia mais próximo com espaço</strong>, dentro do mesmo mês e do plano.</li>
+        <li>Se não houver espaço, vão para <a href="#deferred">Objetos de teste a compensar</a> (adiados).</li>
+      </ol>
+      <ul>
+        <li>Os objetos de teste do plano <strong>nunca são apagados</strong>. O POBOX <strong>nunca cria enchimento</strong> num nó e dia que já estão no limite.</li>
+        <li>Nas cidades com a política de datas <strong>Semanal</strong>, os limites apenas são assinalados, não corrigidos (<em>Dias de nó acima do limite (política semanal)</em>).</li>
+        <li>O agente de operações diárias respeita os limites ao preencher dias POBOX, mas nunca move nem adia objetos do plano.</li>
+      </ul>
+      <p>Na vista do dia, os dias de nó acima do limite são marcados a <strong>vermelho</strong> (<em>Acima do limite diário</em>). A pré-visualização mostra os contadores de <strong>Limites diários</strong>: <em>Amostras POBOX canceladas</em>, <em>Amostras do plano movidas</em>, <em>Amostras do plano adiadas</em>, <em>Dias de nó ainda acima do limite</em> e <em>Dias de nó acima do limite</em>. Os mesmos contadores aparecem na tabela Equilibrar todas as cidades.</p>
+      <h3>Exemplo: Quénia</h3>
+      <p>No Quénia, cada painelista da área metropolitana de Nairobi deve enviar no máximo 1 objeto de teste por dia dentro da área metropolitana e 1 por dia fora dela. Criam-se duas regras com as cidades metropolitanas de Nairobi:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Regra</th><th>Conta</th><th>Máximo por nó e dia</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Apenas rotas entre elas</td><td>1</td></tr>
+          <tr><td>2</td><td>Todas as rotas exceto entre elas</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok">Resultado: cada painelista metropolitano envia no máximo 1 por dia dentro da área metropolitana e 1 por dia fora dela, e qualquer outro painelista no máximo 1 por dia.</div>
     </section>
 
     <section id="city-card">

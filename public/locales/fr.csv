@@ -3203,6 +3203,7 @@ lb2.deferred.reason.dest_no_panelist,Aucun panéliste au nœud de destination
 lb2.deferred.reason.no_valid_day,Aucun jour valide dans le plan
 lb2.deferred.reason.pobox_absent_unavailable,Réception possiblement tardive : panéliste absent
 lb2.deferred.reason.pobox_absent_no_visit,Réception possiblement tardive : le panéliste n'est pas passé à la boîte postale la veille
+lb2.deferred.reason.daily_cap,Plafond journalier par nœud atteint
 lb2.deferred.empty,Il n’y a aucun envoi-test à compenser.
 lb2.deferred.badge_tooltip,Envois-test à compenser en attente de réintroduction
 lb2.warning.deferred_removed,Envois-test retirés du plan et enregistrés comme envois-test à compenser.
@@ -3221,6 +3222,45 @@ lb2.pobox_shares_total,Total : {total} %
 lb2.pobox_shares_sum_error,Les pourcentages doivent totaliser 100 (ou tous à 0).
 lb2.pobox_shares_saved,Répartition enregistrée.
 lb2.pobox_shares_no_products,Aucun produit avec un plan actif.
+lb2.caps.title,Plafonds quotidiens par nœud
+lb2.caps.help,"Limite le nombre d'envois de test qu'un nœud (panéliste) peut envoyer par jour. Chaque règle s'applique aux villes choisies ; l'équilibrage ne déplace jamais un envoi du plan à cause d'un plafond, il retire seulement les envois de remplissage POBOX."
+lb2.caps.add_rule,Ajouter une règle
+lb2.caps.edit_rule,Modifier la règle
+lb2.caps.delete_rule,Supprimer la règle
+lb2.caps.col_cities,Villes
+lb2.caps.col_mode,Compte
+lb2.caps.col_max,Maximum par nœud et par jour
+lb2.caps.max_label,Maximum d'envois de test par nœud et par jour
+lb2.caps.empty,Aucun plafond : les nœuds peuvent envoyer autant d'envois de test qu'ils veulent par jour.
+lb2.caps.save,Enregistrer
+lb2.caps.cancel,Annuler
+lb2.caps.delete_confirm,Supprimer cette règle de plafond ?
+lb2.caps.saved,Règles de plafond enregistrées.
+lb2.caps.error.no_cities,Sélectionnez au moins une ville pour la règle.
+lb2.caps.error.invalid_max,Le maximum doit être un nombre entier supérieur ou égal à 1.
+lb2.caps.error.invalid_mode,Le mode de routes n'est pas valide.
+lb2.caps.error.city_not_in_account,Une ville sélectionnée n'appartient pas à ce compte.
+lb2.caps.error.invalid_rules,Les règles de plafond ne sont pas valides.
+lb2.caps.city_filter.title,Villes de la règle
+lb2.caps.city_filter.selected_count,{selected} sur {total} sélectionnées
+lb2.caps.city_filter.search_placeholder,Rechercher une ville par nom ou code...
+lb2.caps.city_filter.select_all,Toutes
+lb2.caps.city_filter.select_none,Aucune
+lb2.caps.city_filter.invert,Inverser
+lb2.caps.city_filter.select_results,Sélectionner les résultats ({count})
+lb2.caps.city_filter.unselect_results,Désélectionner les résultats ({count})
+lb2.caps.city_filter.by_region,Sélectionner par région...
+lb2.caps.city_filter.by_class,Par classe :
+lb2.caps.city_filter.remove_city,Retirer {city}
+lb2.caps.city_filter.no_results,Aucune ville ne correspond à la recherche.
+lb2.caps.city_filter.mode_label,Quels envois de test le plafond compte
+lb2.caps.city_filter.mode_only_between,Uniquement les routes entre elles
+lb2.caps.city_filter.mode_only_between_help,Compte uniquement les envois de test envoyés d'une ville sélectionnée vers une autre ville sélectionnée.
+lb2.caps.city_filter.mode_except_between,Toutes les routes sauf entre elles
+lb2.caps.city_filter.mode_except_between_help,Compte tous les envois de test sauf ceux envoyés entre les villes sélectionnées.
+lb2.caps.city_filter.mode_exclude,Les exclure complètement
+lb2.caps.city_filter.mode_exclude_help,Compte uniquement les envois de test qui ne partent pas d'une ville sélectionnée et n'y arrivent pas.
+lb2.caps.city_filter.none_selected_hint,Aucune ville sélectionnée : sélectionnez-en au moins une.
 help_center.doc.load_balancing.title,Équilibrage de la charge des panélistes
 help_center.doc.load_balancing.desc,"Ce qu'est l'équilibrage, comment utiliser l'écran pas à pas et comment ONEMS choisit le jour et le nœud de chaque envoi-test."
 lb2.level.normal,Normal
@@ -6070,3 +6110,38 @@ allocation_plans.study_status_running,"En cours"
 allocation_plans.study_status_done,"Terminé"
 allocation_plans.study_status_failed,"Échoué"
 account_config.calendar_applies_always,"Les jours fériés et l’horaire hebdomadaire s’appliquent toujours au plan de dépôt : aucune lettre test n’est programmée les jours non ouvrés. Le mode de calcul ne modifie que la mesure des délais d’acheminement."
+lb2.filter.product_label,Produit
+lb2.filter.all_products,Tous les produits
+lb2.filter.active_summary,"Filtre actif : {mode}, {count} villes, produit {product}"
+lb2.filter.city_filter.title,Villes
+lb2.filter.city_filter.selected_count,{selected} sur {total} sélectionnées
+lb2.filter.city_filter.search_placeholder,Rechercher une ville par nom ou code...
+lb2.filter.city_filter.select_all,Toutes
+lb2.filter.city_filter.select_none,Aucune
+lb2.filter.city_filter.invert,Inverser
+lb2.filter.city_filter.select_results,Sélectionner les résultats ({count})
+lb2.filter.city_filter.unselect_results,Désélectionner les résultats ({count})
+lb2.filter.city_filter.by_region,Sélectionner par région...
+lb2.filter.city_filter.by_class,Par classe :
+lb2.filter.city_filter.remove_city,Retirer {city}
+lb2.filter.city_filter.no_results,Aucune ville ne correspond à la recherche.
+lb2.filter.city_filter.mode_label,Quels envois de test sont affichés et équilibrés
+lb2.filter.city_filter.mode_only_between,Uniquement les routes entre elles
+lb2.filter.city_filter.mode_only_between_help,Affiche et équilibre uniquement les envois de test envoyés d'une ville sélectionnée vers une autre ville sélectionnée.
+lb2.filter.city_filter.mode_except_between,Toutes les routes sauf entre elles
+lb2.filter.city_filter.mode_except_between_help,Affiche et équilibre tous les envois de test sauf ceux envoyés entre les villes sélectionnées.
+lb2.filter.city_filter.mode_exclude,Les exclure complètement
+lb2.filter.city_filter.mode_exclude_help,Affiche et équilibre uniquement les envois de test qui ne partent pas d'une ville sélectionnée et n'y arrivent pas.
+lb2.filter.city_filter.none_selected_hint,Aucune ville sélectionnée : aucun filtre de ville appliqué.
+lb2.caps.preview_title,Plafonds quotidiens
+lb2.caps.preview.pobox_cancelled,Envois de test POBOX annulés
+lb2.caps.preview.plan_moved,Envois de test du plan déplacés
+lb2.caps.preview.plan_deferred,Envois de test du plan reportés
+lb2.caps.preview.over_cap_unfixable,Jours de nœud encore au-dessus du plafond
+lb2.caps.preview.over_cap_outside_filter,Jours de nœud au-dessus du plafond à cause des envois hors filtre
+lb2.caps.preview.over_cap_weekly_policy,Jours de nœud au-dessus du plafond (politique hebdomadaire)
+lb2.warning.over_cap_unfixable,Certains jours de nœud restent au-dessus du plafond quotidien et n'ont pas pu être corrigés.
+lb2.warning.over_cap_outside_filter,"Certains jours de nœud dépassent le plafond quotidien à cause d'envois de test hors filtre, qui n'ont pas été modifiés."
+lb2.warning.over_cap_weekly_policy,"Cette ville utilise la politique de dates hebdomadaire : les plafonds quotidiens ne sont pas corrigés, {count} jours de nœud dépassent le plafond."
+lb2.caps.over_cap_cell,Au-dessus du plafond quotidien
+lb2.caps.preview.over_cap_total,Jours de nœud au-dessus du plafond

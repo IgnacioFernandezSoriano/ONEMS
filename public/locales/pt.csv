@@ -3211,6 +3211,7 @@ lb2.deferred.reason.dest_no_panelist,Sem painelista no nó de destino
 lb2.deferred.reason.no_valid_day,Sem dia válido no plano
 lb2.deferred.reason.pobox_absent_unavailable,Possível receção tardia: painelista de baixa
 lb2.deferred.reason.pobox_absent_no_visit,Possível receção tardia: o painelista não visitou a caixa postal no dia anterior
+lb2.deferred.reason.daily_cap,Limite diário por nó atingido
 lb2.deferred.empty,Não há objetos de teste a compensar.
 lb2.deferred.badge_tooltip,Objetos de teste a compensar à espera de serem reintroduzidos
 lb2.warning.deferred_removed,Objetos de teste retirados do plano e registados como objetos de teste a compensar.
@@ -3229,6 +3230,45 @@ lb2.pobox_shares_total,Total: {total}%
 lb2.pobox_shares_sum_error,As percentagens têm de somar 100 (ou todas 0).
 lb2.pobox_shares_saved,Divisão guardada.
 lb2.pobox_shares_no_products,Sem produtos com plano ativo.
+lb2.caps.title,Limites diários por nó
+lb2.caps.help,"Limita quantas amostras um nó (painelista) pode enviar por dia. Cada regra aplica-se às cidades que escolher; o balanceamento nunca move uma amostra do plano por causa de um limite, apenas retira as amostras de enchimento POBOX."
+lb2.caps.add_rule,Adicionar regra
+lb2.caps.edit_rule,Editar regra
+lb2.caps.delete_rule,Eliminar regra
+lb2.caps.col_cities,Cidades
+lb2.caps.col_mode,Conta
+lb2.caps.col_max,Máximo por nó e dia
+lb2.caps.max_label,Máximo de amostras por nó e dia
+lb2.caps.empty,Sem limites: os nós podem enviar qualquer número de amostras por dia.
+lb2.caps.save,Guardar
+lb2.caps.cancel,Cancelar
+lb2.caps.delete_confirm,Eliminar esta regra de limite?
+lb2.caps.saved,Regras de limite guardadas.
+lb2.caps.error.no_cities,Selecione pelo menos uma cidade para a regra.
+lb2.caps.error.invalid_max,O máximo deve ser um número inteiro igual ou superior a 1.
+lb2.caps.error.invalid_mode,O modo de rotas não é válido.
+lb2.caps.error.city_not_in_account,Uma cidade selecionada não pertence a esta conta.
+lb2.caps.error.invalid_rules,As regras de limite não são válidas.
+lb2.caps.city_filter.title,Cidades da regra
+lb2.caps.city_filter.selected_count,{selected} de {total} selecionadas
+lb2.caps.city_filter.search_placeholder,Pesquisar cidade por nome ou código...
+lb2.caps.city_filter.select_all,Todas
+lb2.caps.city_filter.select_none,Nenhuma
+lb2.caps.city_filter.invert,Inverter
+lb2.caps.city_filter.select_results,Selecionar resultados ({count})
+lb2.caps.city_filter.unselect_results,Desmarcar resultados ({count})
+lb2.caps.city_filter.by_region,Selecionar por região...
+lb2.caps.city_filter.by_class,Por classe:
+lb2.caps.city_filter.remove_city,Remover {city}
+lb2.caps.city_filter.no_results,Nenhuma cidade corresponde à pesquisa.
+lb2.caps.city_filter.mode_label,Que amostras o limite conta
+lb2.caps.city_filter.mode_only_between,Apenas rotas entre elas
+lb2.caps.city_filter.mode_only_between_help,Conta apenas as amostras enviadas de uma cidade selecionada para outra cidade selecionada.
+lb2.caps.city_filter.mode_except_between,Todas as rotas exceto entre elas
+lb2.caps.city_filter.mode_except_between_help,Conta todas as amostras exceto as enviadas entre as cidades selecionadas.
+lb2.caps.city_filter.mode_exclude,Excluí-las completamente
+lb2.caps.city_filter.mode_exclude_help,Conta apenas as amostras que nem saem de nem chegam a uma cidade selecionada.
+lb2.caps.city_filter.none_selected_hint,Nenhuma cidade selecionada: selecione pelo menos uma.
 help_center.doc.load_balancing.title,Balanceamento da carga dos painelistas
 help_center.doc.load_balancing.desc,"O que é o balanceamento, como usar o ecrã passo a passo e como o ONEMS decide o dia e o nó de cada objeto de teste."
 lb2.level.normal,Normal
@@ -6078,3 +6118,38 @@ allocation_plans.study_status_running,"Em curso"
 allocation_plans.study_status_done,"Concluído"
 allocation_plans.study_status_failed,"Falhou"
 account_config.calendar_applies_always,"Os feriados e o horário semanal aplicam-se sempre ao plano de postagem: não são programadas cartas de teste em dias não úteis. O modo de cálculo só altera a forma de medir os tempos de trânsito."
+lb2.filter.product_label,Produto
+lb2.filter.all_products,Todos os produtos
+lb2.filter.active_summary,"Filtro ativo: {mode}, {count} cidades, produto {product}"
+lb2.filter.city_filter.title,Cidades
+lb2.filter.city_filter.selected_count,{selected} de {total} selecionadas
+lb2.filter.city_filter.search_placeholder,Pesquisar cidade por nome ou código...
+lb2.filter.city_filter.select_all,Todas
+lb2.filter.city_filter.select_none,Nenhuma
+lb2.filter.city_filter.invert,Inverter
+lb2.filter.city_filter.select_results,Selecionar resultados ({count})
+lb2.filter.city_filter.unselect_results,Desmarcar resultados ({count})
+lb2.filter.city_filter.by_region,Selecionar por região...
+lb2.filter.city_filter.by_class,Por classe:
+lb2.filter.city_filter.remove_city,Remover {city}
+lb2.filter.city_filter.no_results,Nenhuma cidade corresponde à pesquisa.
+lb2.filter.city_filter.mode_label,Que amostras são mostradas e equilibradas
+lb2.filter.city_filter.mode_only_between,Apenas rotas entre elas
+lb2.filter.city_filter.mode_only_between_help,Mostra e equilibra apenas as amostras enviadas de uma cidade selecionada para outra cidade selecionada.
+lb2.filter.city_filter.mode_except_between,Todas as rotas exceto entre elas
+lb2.filter.city_filter.mode_except_between_help,Mostra e equilibra todas as amostras exceto as enviadas entre as cidades selecionadas.
+lb2.filter.city_filter.mode_exclude,Excluí-las completamente
+lb2.filter.city_filter.mode_exclude_help,Mostra e equilibra apenas as amostras que nem saem de nem chegam a uma cidade selecionada.
+lb2.filter.city_filter.none_selected_hint,Nenhuma cidade selecionada: sem filtro de cidades.
+lb2.caps.preview_title,Limites diários
+lb2.caps.preview.pobox_cancelled,Amostras POBOX canceladas
+lb2.caps.preview.plan_moved,Amostras do plano movidas
+lb2.caps.preview.plan_deferred,Amostras do plano adiadas
+lb2.caps.preview.over_cap_unfixable,Dias de nó ainda acima do limite
+lb2.caps.preview.over_cap_outside_filter,Dias de nó acima do limite por amostras fora do filtro
+lb2.caps.preview.over_cap_weekly_policy,Dias de nó acima do limite (política semanal)
+lb2.warning.over_cap_unfixable,Alguns dias de nó continuam acima do limite diário e não puderam ser corrigidos.
+lb2.warning.over_cap_outside_filter,"Alguns dias de nó excedem o limite diário por amostras fora do filtro, que não foram alteradas."
+lb2.warning.over_cap_weekly_policy,"Esta cidade usa a política de datas semanal: os limites diários não são corrigidos, {count} dias de nó excedem o limite."
+lb2.caps.over_cap_cell,Acima do limite diário
+lb2.caps.preview.over_cap_total,Dias de nó acima do limite

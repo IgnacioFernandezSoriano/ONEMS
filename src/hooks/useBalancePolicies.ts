@@ -3,7 +3,9 @@ import { supabase } from '../lib/supabase'
 import { useEffectiveAccountId } from './useEffectiveAccountId'
 import { useLatestRequest } from '../lib/latestRequest'
 import { effectivePolicy, type DatePolicy } from '../lib/workingDays'
-import { isUsable, PARENT_STATUS } from '../lib/activeMasters'
+import { isUsable, usableOnly, PARENT_STATUS } from '../lib/activeMasters'
+import type { City } from '../lib/types'
+import type { CapRule } from '../lib/balanceCaps'
 
 export interface AccountBalancePolicy {
   date_policy: DatePolicy
@@ -29,6 +31,12 @@ export interface PoboxProductShare {
   inactive?: boolean
 }
 
+export interface BalanceProduct {
+  id: string
+  code: string
+  description: string | null
+}
+
 const DEFAULT_ACCOUNT_POLICY: AccountBalancePolicy = { date_policy: 'daily', pobox_enabled: false }
 
 export function useBalancePolicies() {
@@ -37,6 +45,10 @@ export function useBalancePolicies() {
   const [account, setAccount] = useState<AccountBalancePolicy | null>(null)
   const [cities, setCities] = useState<CityBalancePolicy[]>([])
   const [poboxShares, setPoboxShares] = useState<PoboxProductShare[]>([])
+  const [capRules, setCapRules] = useState<CapRule[]>([])
+  const [products, setProducts] = useState<BalanceProduct[]>([])
+  const [selectorCities, setSelectorCities] = useState<City[]>([])
+  const [regions, setRegions] = useState<Array<{ id: string; name: string }>>([])
   const [loading, setLoading] = useState(true)
 
   const refetch = useCallback(async () => {
@@ -45,16 +57,48 @@ export function useBalancePolicies() {
       setAccount(null)
       setCities([])
       setPoboxShares([])
+      setCapRules([])
+      setProducts([])
+      setSelectorCities([])
+      setRegions([])
       setLoading(false)
       return
     }
     setLoading(true)
+    // Ciudades activas y regiones para los selectores de ciudades (reglas de tope, filtro de balanceo).
+    // No bloquean el resto: si fallan, el selector queda vacio.
+    Promise.all([
+      supabase.from('cities').select(`*, ${PARENT_STATUS.cities}`).eq('status', 'active').eq('account_id', accountId).order('name'),
+      supabase.from('regions').select('id, name').eq('status', 'active').eq('account_id', accountId).order('name'),
+    ]).then(([cts, regs]) => {
+      if (isStale()) return
+      if (cts.error) console.warn('[useBalancePolicies] ciudades del selector no disponibles:', cts.error)
+      if (regs.error) console.warn('[useBalancePolicies] regiones no disponibles:', regs.error)
+      setSelectorCities(cts.error ? [] : usableOnly(cts.data as unknown as City[]))
+      setRegions(regs.error ? [] : ((regs.data as Array<{ id: string; name: string }> | null) ?? []))
+    })
     // Reparto de POBOX por producto (no bloquea el resto si la RPC aun no existe)
     Promise.all([
       supabase.rpc('rpc_get_pobox_product_shares', { p_account_id: accountId }),
-      supabase.from('products').select(`id, status, ${PARENT_STATUS.products}`).eq('account_id', accountId),
-    ]).then(([{ data, error }, prods]) => {
+      supabase.from('products').select(`id, code, description, status, ${PARENT_STATUS.products}`).eq('account_id', accountId),
+      supabase.rpc('rpc_get_balance_cap_rules', { p_account_id: accountId }),
+    ]).then(([{ data, error }, prods, caps]) => {
       if (isStale()) return
+      if (caps.error) console.warn('[useBalancePolicies] rpc_get_balance_cap_rules no disponible:', caps.error)
+      // Tolerante a un dato corrupto en la BD: solo un array de objetos (cada regla se pinta de forma defensiva)
+      setCapRules(caps.error || !Array.isArray(caps.data)
+        ? []
+        : (caps.data as unknown[]).filter((r): r is CapRule => !!r && typeof r === 'object' && !Array.isArray(r)))
+      if (!prods.error) {
+        setProducts(
+          (prods.data ?? [])
+            .filter(isUsable)
+            .map((p) => {
+              const r = p as unknown as BalanceProduct
+              return { id: r.id, code: r.code, description: r.description ?? null }
+            })
+        )
+      }
       if (error) console.warn('[useBalancePolicies] rpc_get_pobox_product_shares no disponible:', error)
       const shares = error ? [] : ((data as PoboxProductShare[] | null) ?? [])
       if (prods.error) {
@@ -155,10 +199,25 @@ export function useBalancePolicies() {
     return { success: true }
   }
 
+  /** Guarda las reglas de tope diario por nodo (sustituye el conjunto completo de la cuenta). */
+  const saveCapRules = async (rules: CapRule[]) => {
+    if (!accountId) return { success: false, error: 'No account selected' }
+    const { data, error } = await supabase.rpc('rpc_set_balance_cap_rules', {
+      p_account_id: accountId,
+      p_rules: rules.map((r) => ({ city_ids: r.city_ids, mode: r.mode, max_per_node_day: r.max_per_node_day })),
+    })
+    if (error) return { success: false, error: error.message }
+    const res = data as { success?: boolean; error?: string } | null
+    if (res && res.success === false) return { success: false, error: res.error ?? 'Error' }
+    await refetch()
+    return { success: true }
+  }
+
   const effectiveFor = (cityId: string): { datePolicy: DatePolicy; pobox: boolean } =>
     effectivePolicy(account ?? DEFAULT_ACCOUNT_POLICY, cities.find((c) => c.id === cityId))
 
   return {
-    account, cities, poboxShares, updateAccountPolicy, updateCityPolicy, savePoboxShares, effectiveFor, loading, refetch,
+    account, cities, poboxShares, updateAccountPolicy, updateCityPolicy, savePoboxShares, effectiveFor,
+    capRules, saveCapRules, products, selectorCities, regions, loading, refetch,
   }
 }

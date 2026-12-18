@@ -232,6 +232,8 @@
       <a href="#screen">Où le trouver et son contenu</a>
       <a href="#policies">Politiques d&rsquo;équilibrage</a>
       <a href="#filters">Période et critères</a>
+      <a href="#filters-city-product">Filtres de villes et de produit</a>
+      <a href="#caps">Plafonds quotidiens par nœud</a>
       <a href="#city-card">La carte de chaque ville</a>
       <a href="#deferred">Envois-test à compenser</a>
       <h3>Comment faire</h3>
@@ -357,6 +359,59 @@
       </table></div>
       <div class="callout info">La référence et la tolérance <strong>servent uniquement à colorer et à avertir</strong>. Le calcul de l&rsquo;équilibrage ne les utilise pas : il répartit toujours à parts égales entre les nœuds valides.</div>
       <p><span class="btn">Réinitialiser</span> rétablit les valeurs initiales, y compris le gel.</p>
+    </section>
+
+    <section id="filters-city-product">
+      <h2>Filtres de villes et de produit</h2>
+      <p>En plus de la période et des critères, un filtre facultatif limite <strong>ce qui est affiché et ce qui est équilibré</strong>, y compris <strong>Équilibrer toutes les villes</strong>. Il a deux parties :</p>
+      <ul>
+        <li><strong>Villes</strong> : choisissez les villes et l'un des trois modes, les mêmes que dans le Générateur du plan d'envois :
+          <ul>
+            <li><strong>Uniquement les routes entre elles</strong>: seuls les envois-test d'une ville choisie vers une autre ville choisie sont affichés et équilibrés.</li>
+            <li><strong>Toutes les routes sauf entre elles</strong>: tout est affiché et équilibré sauf ce qui est envoyé entre les villes choisies.</li>
+            <li><strong>Les exclure complètement</strong>: seuls les envois-test qui ne partent d'aucune ville choisie et n'y arrivent pas sont affichés et équilibrés.</li>
+          </ul>
+        </li>
+        <li><strong>Produit</strong> : un produit précis ou <em>Tous les produits</em>.</li>
+      </ul>
+      <p>Le filtre n'agit qu'après avoir appuyé sur le bouton <span class="btn">Appliquer</span>. Tant qu'il est actif, un résumé l'indique (<em>Filtre actif : mode, n villes, produit</em>).</p>
+      <div class="callout info"><strong>Les plafonds comptent toujours tout.</strong> Avec un filtre actif, les envois-test hors filtre ne sont jamais touchés. Si l'un d'eux fait dépasser son plafond à un nœud, l'aperçu le signale comme <em>Jours de nœud au-dessus du plafond à cause des envois hors filtre</em> et il n'est pas corrigé.</div>
+    </section>
+
+    <section id="caps">
+      <h2>Plafonds quotidiens par nœud</h2>
+      <p>Un <strong>plafond</strong> limite le nombre d'envois-test qu'un nœud (panéliste) peut envoyer le même jour. Les plafonds sont définis par des règles dans la section <strong>Plafonds quotidiens par nœud</strong> de l'écran (bouton <span class="btn">Ajouter une règle</span>).</p>
+      <p>Chaque règle comprend :</p>
+      <ul>
+        <li><strong>Villes</strong> : les villes concernées, avec les mêmes trois modes que ci-dessus.</li>
+        <li><strong>Compte</strong> (quelles routes le plafond compte) : <em>Uniquement les routes entre elles</em>, <em>Toutes les routes sauf entre elles</em> ou <em>Les exclure complètement</em>.</li>
+        <li><strong>Maximum par nœud et par jour</strong> : un nombre entier de 1 ou plus. Le maximum s'applique à chaque nœud, pas à la ville.</li>
+      </ul>
+      <p>Les règles sont <strong>par compte</strong> et sont <strong>toujours</strong> appliquées lors d'un équilibrage depuis l'écran, avec ou sans filtre.</p>
+      <h3>Ce qui compte pour un plafond</h3>
+      <p>Comptent les envois-test <strong>non annulés</strong> des plans <strong>actifs</strong>, de n'importe quel produit, <strong>y compris ceux déjà envoyés</strong>.</p>
+      <h3>Que se passe-t-il quand un jour dépasse le plafond</h3>
+      <ol class="steps">
+        <li>Les <strong>envois de remplissage POBOX</strong> de ce jour sont annulés.</li>
+        <li>Les envois-test du plan passent au <strong>jour le plus proche ayant de la place</strong>, dans le même mois et le plan.</li>
+        <li>S'il n'y a pas de place, ils vont dans <a href="#deferred">Envois-test à compenser</a> (reportés).</li>
+      </ol>
+      <ul>
+        <li>Les envois-test du plan ne sont <strong>jamais supprimés</strong>. POBOX <strong>ne crée jamais de remplissage</strong> sur un nœud et un jour déjà au plafond.</li>
+        <li>Dans les villes avec la politique de dates <strong>Hebdomadaire</strong>, les plafonds sont seulement signalés, pas corrigés (<em>Jours de nœud au-dessus du plafond (politique hebdomadaire)</em>).</li>
+        <li>L'agent des opérations quotidiennes respecte les plafonds lorsqu'il remplit les jours POBOX, mais ne déplace ni ne reporte jamais les envois du plan.</li>
+      </ul>
+      <p>Dans la vue du jour, les jours de nœud au-dessus du plafond sont marqués en <strong>rouge</strong> (<em>Au-dessus du plafond quotidien</em>). L'aperçu affiche les compteurs de <strong>Plafonds quotidiens</strong> : <em>Envois de test POBOX annulés</em>, <em>Envois de test du plan déplacés</em>, <em>Envois de test du plan reportés</em>, <em>Jours de nœud encore au-dessus du plafond</em> et <em>Jours de nœud au-dessus du plafond</em>. Les mêmes compteurs figurent dans le tableau Équilibrer toutes les villes.</p>
+      <h3>Exemple : Kenya</h3>
+      <p>Au Kenya, chaque panéliste de la zone métropolitaine de Nairobi doit envoyer au plus 1 envoi-test par jour dans la zone métropolitaine et 1 par jour en dehors. On crée deux règles avec les villes métropolitaines de Nairobi :</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Règle</th><th>Compte</th><th>Maximum par nœud et par jour</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Uniquement les routes entre elles</td><td>1</td></tr>
+          <tr><td>2</td><td>Toutes les routes sauf entre elles</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok">Résultat : chaque panéliste métropolitain envoie au plus 1 par jour dans la zone métropolitaine et 1 par jour en dehors, et tout autre panéliste au plus 1 par jour.</div>
     </section>
 
     <section id="city-card">
