@@ -33,6 +33,8 @@ export interface Account {
   ops_report_weekdays: number[]
   /** Mensual: día del mes (1-31; en meses más cortos, el último día). */
   ops_report_month_day: number | null
+  /** Correos extra que reciben el informe en copia, además de los roles estándar (minúsculas, máx. 20). */
+  ops_report_extra_cc: string[]
   timezone: string
   created_at: string
   updated_at: string
@@ -56,6 +58,7 @@ export type AccountReportSchedule = {
   ops_report_frequency: OpsReportFrequency
   ops_report_weekdays: number[]
   ops_report_month_day: number | null
+  ops_report_extra_cc: string[]
 }
 
 export type AccountFormData = {

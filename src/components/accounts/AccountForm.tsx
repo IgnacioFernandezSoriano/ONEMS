@@ -24,6 +24,15 @@ const WEEKDAYS: { iso: number; key: string }[] = [
 
 type Tab = 'general' | 'roles'
 
+// Correos extra del informe: mismo formato que exige la base (accounts_ops_report_extra_cc_check).
+const EMAIL_RE = /^[^@\s,]+@[^@\s,]+\.[^@\s,]+$/
+const MAX_EXTRA_CC = 20
+
+/** Separa por comas, punto y coma o saltos de línea; pasa a minúsculas y quita vacíos y duplicados. */
+function parseEmailList(text: string): string[] {
+  return [...new Set(text.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean))]
+}
+
 /** Formulario de cuenta del superadmin: pestaña General y pestaña Roles y accesos (contactos, matriz, roles). */
 export function AccountForm({ account, onSubmit, onCancel }: AccountFormProps) {
   const { t } = useTranslation();
@@ -68,6 +77,7 @@ function GeneralForm({ account, onSubmit, onCancel }: AccountFormProps) {
   const [reportFrequency, setReportFrequency] = useState<OpsReportFrequency>(account?.ops_report_frequency || 'never')
   const [reportWeekdays, setReportWeekdays] = useState<number[]>(account?.ops_report_weekdays || [])
   const [reportMonthDay, setReportMonthDay] = useState<number>(account?.ops_report_month_day || 1)
+  const [reportExtraCc, setReportExtraCc] = useState<string>((account?.ops_report_extra_cc || []).join(', '))
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -76,6 +86,16 @@ function GeneralForm({ account, onSubmit, onCancel }: AccountFormProps) {
     setError('')
     if (reportFrequency === 'weekly' && reportWeekdays.length === 0) {
       setError(t('hc.account_form.report_weekdays_required'))
+      return
+    }
+    const extraCc = parseEmailList(reportExtraCc)
+    const badEmails = extraCc.filter((x) => !EMAIL_RE.test(x))
+    if (badEmails.length > 0) {
+      setError(t('hc.account_form.report_extra_cc_invalid', { emails: badEmails.join(', ') }))
+      return
+    }
+    if (extraCc.length > MAX_EXTRA_CC) {
+      setError(t('hc.account_form.report_extra_cc_too_many', { max: MAX_EXTRA_CC }))
       return
     }
     setLoading(true)
@@ -89,6 +109,7 @@ function GeneralForm({ account, onSubmit, onCancel }: AccountFormProps) {
         ops_report_frequency: reportFrequency,
         ops_report_weekdays: reportFrequency === 'weekly' ? [...reportWeekdays].sort((a, b) => a - b) : [],
         ops_report_month_day: reportFrequency === 'monthly' ? reportMonthDay : null,
+        ops_report_extra_cc: extraCc,
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : t('hc.account_form.submit_error'))
@@ -216,6 +237,20 @@ function GeneralForm({ account, onSubmit, onCancel }: AccountFormProps) {
             <p className="text-xs text-gray-500 mt-1">{t('hc.account_form.report_monthly_help')}</p>
           </div>
         )}
+        <div>
+          <label htmlFor="ops_report_extra_cc" className="block text-sm font-medium mb-1">
+            {t('hc.account_form.report_extra_cc')}
+          </label>
+          <textarea
+            id="ops_report_extra_cc"
+            rows={2}
+            value={reportExtraCc}
+            onChange={(e) => setReportExtraCc(e.target.value)}
+            placeholder="name@example.com, other@example.org"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm"
+          />
+          <p className="text-xs text-gray-500 mt-1">{t('hc.account_form.report_extra_cc_help', { max: MAX_EXTRA_CC })}</p>
+        </div>
       </fieldset>
 
       {account && (

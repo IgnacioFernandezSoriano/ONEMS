@@ -4034,6 +4034,10 @@ hc.account_form.report_weekly_help,Analisa os últimos 7 dias.
 hc.account_form.report_month_day,Dia do mês
 hc.account_form.report_monthly_help,Analisa desde o mesmo dia do mês anterior até ontem. Nos meses mais curtos sai no último dia.
 hc.account_form.report_weekdays_required,Marque pelo menos um dia da semana para o relatório semanal.
+hc.account_form.report_extra_cc,Destinatários adicionais (cópia)
+hc.account_form.report_extra_cc_help,"E-mails extra que recebem o relatório em cópia, além das funções padrão. Separe-os com vírgulas (máx. {max})."
+hc.account_form.report_extra_cc_invalid,E-mail(s) inválido(s): {emails}
+hc.account_form.report_extra_cc_too_many,"Demasiados destinatários adicionais: máx. {max}."
 hc.account_form.status,Estado
 hc.account_form.cancel,Cancelar
 hc.account_form.saving,A guardar...
